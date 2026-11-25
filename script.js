@@ -1,119 +1,47 @@
 /* ============================================
-   GTACarsPH — LUXURY WEBSITE v2.0
-   Interactive Features
+   GTACarsPH — Website JS v3.0
+   Inventory driven by /data/inventory.json
+   Forms POST to n8n webhook. Mobile sticky bar.
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
 
   // ============================================
-  // SAMPLE INVENTORY DATA
+  // SITE CONFIG (placeholder-safe)
   // ============================================
-  window.carsInventory = [
-    {
-      id: 1,
-      brand: 'Toyota',
-      model: 'Fortuner 2.8L Q',
-      year: 2021,
-      price: 1680000,
-      mileage: 28000,
-      fuel: 'Diesel',
-      transmission: 'Automatic',
-      image: 'https://images.unsplash.com/photo-1623869675781-80aa3102a5d0?w=600&q=80',
-      badge: 'Featured',
-      description: 'Well-maintained Toyota Fortuner, one owner, full service history.'
-    },
-    {
-      id: 2,
-      brand: 'Honda',
-      model: 'Civic RS Turbo',
-      year: 2022,
-      price: 1250000,
-      mileage: 15000,
-      fuel: 'Gasoline',
-      transmission: 'Automatic',
-      image: 'https://images.unsplash.com/photo-1617897903246-719242758050?w=600&q=80',
-      badge: 'Featured',
-      description: 'Sporty Civic RS Turbo, low mileage, pristine condition.'
-    },
-    {
-      id: 3,
-      brand: 'Ford',
-      model: 'Ranger Wildtrak 2.0L',
-      year: 2020,
-      price: 1450000,
-      mileage: 35000,
-      fuel: 'Diesel',
-      transmission: 'Automatic',
-      image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80',
-      badge: 'Featured',
-      description: 'Ford Ranger Wildtrak, perfect for work and adventure.'
-    },
-    {
-      id: 4,
-      brand: 'Mitsubishi',
-      model: 'Montero Sport GT',
-      year: 2021,
-      price: 1580000,
-      mileage: 22000,
-      fuel: 'Diesel',
-      transmission: 'Automatic',
-      image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80',
-      badge: 'Sold',
-      description: 'Top-of-the-line Montero Sport with panoramic sunroof.'
-    },
-    {
-      id: 5,
-      brand: 'Nissan',
-      model: 'Navarra Pro-4X',
-      year: 2022,
-      price: 1390000,
-      mileage: 18000,
-      fuel: 'Diesel',
-      transmission: 'Automatic',
-      image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80',
-      badge: 'Featured',
-      description: 'Adventure-ready Navarra with off-road package.'
-    },
-    {
-      id: 6,
-      brand: 'Hyundai',
-      model: 'Tucson GLX',
-      year: 2023,
-      price: 1350000,
-      mileage: 8000,
-      fuel: 'Gasoline',
-      transmission: 'Automatic',
-      image: 'https://images.unsplash.com/photo-1617897903246-719242758050?w=600&q=80',
-      badge: 'Featured',
-      description: 'Brand new look, low mileage Tucson, like brand new!'
-    },
-    {
-      id: 7,
-      brand: 'Ford',
-      model: 'Everest Titanium 2.0L',
-      year: 2021,
-      price: 1850000,
-      mileage: 25000,
-      fuel: 'Diesel',
-      transmission: 'Automatic',
-      image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80',
-      badge: '',
-      description: 'Family SUV with 7 seats, premium sound system.'
-    },
-    {
-      id: 8,
-      brand: 'Toyota',
-      model: 'Hilux Conquest',
-      year: 2020,
-      price: 1250000,
-      mileage: 40000,
-      fuel: 'Diesel',
-      transmission: 'Manual',
-      image: 'https://images.unsplash.com/photo-1623869675781-80aa3102a5d0?w=600&q=80',
-      badge: '',
-      description: 'The legendary Hilux, built tough, ready for anything.'
-    }
-  ];
+  const SITE = {
+    webhookContact: 'https://hooks.placeholder.local/gtacarsph-contact',
+    webhookSell: 'https://hooks.placeholder.local/gtacarsph-sell',
+    messenger: 'https://m.me/GTACARSPH',
+    phone: '+639606303785',
+    privacy: 'privacy-policy.html'
+  };
+
+  // ============================================
+  // TRACKING EVENTS (GA4 + Meta Pixel)
+  // ============================================
+  function track(eventName, params) {
+    if (typeof gtag === 'function') gtag('event', eventName, params || {});
+    if (typeof fbq === 'function') fbq('trackCustom', eventName, params || {});
+  }
+
+  function bindTracking() {
+    document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+      a.addEventListener('click', () => track('call_click'));
+    });
+    document.querySelectorAll('a[href*="m.me/"], a[href*="messenger"]').forEach(a => {
+      a.addEventListener('click', () => track('messenger_click'));
+    });
+    document.querySelectorAll('[data-tracking="viber"]').forEach(a => {
+      a.addEventListener('click', () => track('viber_click'));
+    });
+    document.querySelectorAll('a[href*="car-"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const m = a.getAttribute('href').match(/car-([a-z0-9]+)/i);
+        track('inquire_click', { car_id: m ? m[1] : 'unknown' });
+      });
+    });
+  }
 
   // ============================================
   // HERO SLIDESHOW
@@ -121,12 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function initHeroSlideshow() {
     const slideshow = document.querySelector('.hero-slideshow');
     if (!slideshow) return;
-
     const slides = slideshow.querySelectorAll('.hero-slide');
     const dots = document.querySelectorAll('.hero-dot');
-    let current = 0;
-    let interval;
-
+    let current = 0, interval;
     function showSlide(index) {
       slides.forEach(s => s.classList.remove('active'));
       dots.forEach(d => d.classList.remove('active'));
@@ -134,82 +59,40 @@ document.addEventListener('DOMContentLoaded', () => {
       dots[index].classList.add('active');
       current = index;
     }
-
-    function nextSlide() {
-      showSlide((current + 1) % slides.length);
-    }
-
-    function startSlideshow() {
-      interval = setInterval(nextSlide, 6000);
-    }
-
-    function stopSlideshow() {
-      clearInterval(interval);
-    }
-
+    function nextSlide() { showSlide((current + 1) % slides.length); }
+    function startSlideshow() { interval = setInterval(nextSlide, 6000); }
+    function stopSlideshow() { clearInterval(interval); }
     if (dots.length) {
       dots.forEach(dot => {
         dot.addEventListener('click', () => {
           showSlide(parseInt(dot.dataset.index));
-          stopSlideshow();
-          startSlideshow();
+          stopSlideshow(); startSlideshow();
         });
       });
     }
-
     startSlideshow();
   }
 
   // ============================================
-  // HERO PARTICLES
-  // ============================================
-  function initParticles() {
-    const container = document.querySelector('.hero-particles');
-    if (!container) return;
-
-    for (let i = 0; i < 30; i++) {
-      const particle = document.createElement('div');
-      particle.className = 'particle';
-      particle.style.left = Math.random() * 100 + '%';
-      particle.style.animationDelay = Math.random() * 8 + 's';
-      particle.style.animationDuration = (8 + Math.random() * 4) + 's';
-      particle.style.width = (2 + Math.random() * 3) + 'px';
-      particle.style.height = particle.style.width;
-      container.appendChild(particle);
-    }
-  }
-
-  // ============================================
-  // NAVBAR SCROLL EFFECT
+  // NAVBAR / MOBILE MENU
   // ============================================
   function initNavbar() {
     const navbar = document.getElementById('navbar');
     if (!navbar) return;
-
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 80) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
     });
   }
 
-  // ============================================
-  // MOBILE MENU
-  // ============================================
   function initMobileMenu() {
     const toggle = document.querySelector('.menu-toggle');
     const navMenu = document.getElementById('navMenu');
     if (!toggle || !navMenu) return;
-
     toggle.addEventListener('click', () => {
       toggle.classList.toggle('active');
       navMenu.classList.toggle('open');
       document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
     });
-
-    // Close menu on link click
     navMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         toggle.classList.remove('active');
@@ -220,11 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================================
-  // SCROLL ANIMATIONS (AOS-style)
+  // SCROLL ANIMATIONS
   // ============================================
   function initScrollAnimations() {
     const elements = document.querySelectorAll('.animate-on-scroll');
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -232,11 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
           observer.unobserve(entry.target);
         }
       });
-    }, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    });
-
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
     elements.forEach(el => observer.observe(el));
   }
 
@@ -246,74 +124,164 @@ document.addEventListener('DOMContentLoaded', () => {
   function initBackToTop() {
     const btn = document.querySelector('.back-to-top');
     if (!btn) return;
-
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 500) {
-        btn.classList.add('visible');
-      } else {
-        btn.classList.remove('visible');
-      }
+      btn.classList.toggle('visible', window.scrollY > 500);
     });
-
-    btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   // ============================================
-  // INVENTORY RENDERER
+  // INVENTORY (JSON-driven)
   // ============================================
-  function renderInventory(cars, containerId = 'inventoryGrid') {
-    const container = document.getElementById(containerId);
-    if (!container || !cars) return;
+  let allCars = [];
 
+  async function loadInventory() {
+    try {
+      const res = await fetch('/data/inventory.json', { cache: 'no-store' });
+      const data = await res.json();
+      allCars = Array.isArray(data.units) ? data.units : [];
+    } catch (e) {
+      allCars = [];
+      console.warn('Inventory load failed:', e);
+    }
+  }
+
+  function carImage(car) {
+    if (car.photos && car.photos.length) return car.photos[0];
+    return 'images/ranger-1.webp';
+  }
+
+  function carCardHTML(car, opts) {
+    const { showLink = true } = opts || {};
+    const status = car.status || 'available';
+    const priceHTML = (car.price && status === 'available')
+      ? `<div class="car-card-price">₱${Number(car.price).toLocaleString()}</div>`
+      : (status === 'sold')
+        ? '<div class="car-card-price">Sold</div>'
+        : '<div class="car-card-price">Price on request</div>';
+    const badge = status === 'sold'
+      ? '<span class="car-card-badge sold">SOLD</span>'
+      : (car.badge ? `<span class="car-card-badge ${car.badge.toLowerCase().replace(/\s+/g,'-')}">${car.badge}</span>` : '');
+    const inquireHref = `${SITE.messenger}?ref=car-${car.id}`;
+    const linkBlock = showLink
+      ? `<div class="car-card-actions">
+            <a href="${inquireHref}" target="_blank" class="btn btn-primary btn-sm" data-inquire="${car.id}"><i class="fab fa-facebook-messenger"></i> Inquire</a>
+            <a href="tel:${SITE.phone}" class="btn btn-secondary btn-sm"><i class="fas fa-phone"></i> Call</a>
+          </div>`
+      : '';
+    return `
+      <div class="car-card animate-on-scroll ${status}">
+        <div class="car-card-image">
+          <picture>
+            <source srcset="${carImage(car)}" type="image/webp">
+            <img src="${carImage(car).replace(/\.webp$/, '.jpg')}" alt="${car.brand} ${car.model} ${car.year}" loading="lazy">
+          </picture>
+          ${badge}
+        </div>
+        <div class="car-card-body">
+          <h3 class="car-card-title">${car.brand || ''} ${car.model || ''} ${car.year || ''}</h3>
+          ${priceHTML}
+          <div class="car-card-specs">
+            ${car.year ? `<span class="car-card-spec"><i class="fas fa-calendar"></i> ${car.year}</span>` : ''}
+            ${car.km ? `<span class="car-card-spec"><i class="fas fa-tachometer-alt"></i> ${Number(car.km).toLocaleString()} km</span>` : ''}
+            ${car.fuel ? `<span class="car-card-spec"><i class="fas fa-gas-pump"></i> ${car.fuel}</span>` : ''}
+            ${car.transmission ? `<span class="car-card-spec"><i class="fas fa-cog"></i> ${car.transmission}</span>` : ''}
+          </div>
+          ${car.notes ? `<p style="font-size:0.8rem;color:var(--clr-text-muted);margin-bottom:1rem;">${car.notes}</p>` : ''}
+          ${linkBlock}
+        </div>
+      </div>`;
+  }
+
+  function renderInventory(cars, containerId = 'inventoryGrid', opts) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
     if (!cars.length) {
       container.innerHTML = `
         <div class="inventory-empty">
           <i class="fas fa-car"></i>
-          <h3>No Cars Found</h3>
-          <p>Try adjusting your filters to see more results.</p>
+          <h3>Checking our latest units</h3>
+          <p>Please message us for our currently available vehicles.</p>
+        </div>`;
+      return;
+    }
+    container.innerHTML = cars.map(c => carCardHTML(c, opts)).join('');
+    initScrollAnimations();
+    // update count
+    const cntEl = document.getElementById('resultCount');
+    if (cntEl) cntEl.textContent = cars.length;
+    bindTracking();
+  }
+
+  // Message-us fallback card when no confirmed units
+  function renderNoConfirmedInventory(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = `
+      <div class="inventory-empty">
+        <i class="fas fa-car"></i>
+        <h3>Message us for current units</h3>
+        <p>Our available vehicles are updated regularly on our Facebook page. Send us a message and we'll share what's in the shop now.</p>
+        <div style="margin-top:1.5rem; display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+          <a href="https://m.me/GTACARSPH" target="_blank" class="btn btn-primary"><i class="fab fa-facebook-messenger"></i> Message Us</a>
+          <a href="tel:${SITE.phone}" class="btn btn-secondary"><i class="fas fa-phone"></i> Call</a>
         </div>
-      `;
+      </div>`;
+    const cntEl = document.getElementById('resultCount');
+    if (cntEl) cntEl.textContent = '0';
+    bindTracking();
+  }
+
+  async function renderInventoryAll() {
+    const homeGrid = document.getElementById('inventoryGrid');
+    const isInventoryPage = document.getElementById('filterForm') && document.getElementById('filterBrand');
+    if (!homeGrid) return;
+
+    await loadInventory();
+    const available = allCars.filter(c => c.status !== 'sold');
+
+    if (homeGrid.classList.contains('home-featured')) {
+      // Homepage: Top Picks = top 6 available
+      if (!available.length) { renderNoConfirmedInventory('inventoryGrid'); return; }
+      renderInventory(available.slice(0, 6), 'inventoryGrid', { showLink: false });
       return;
     }
 
-    container.innerHTML = cars.map(car => `
-      <div class="car-card animate-on-scroll">
-        <div class="car-card-image">
-          <img src="${car.image}" alt="${car.brand} ${car.model}" loading="lazy">
-          ${car.badge ? `<span class="car-card-badge ${car.badge.toLowerCase()}">${car.badge}</span>` : ''}
-        </div>
-        <div class="car-card-body">
-          <h3 class="car-card-title">${car.brand} ${car.model}</h3>
-          <div class="car-card-price">₱${car.price.toLocaleString()}</div>
-          <div class="car-card-specs">
-            <span class="car-card-spec"><i class="fas fa-calendar"></i> ${car.year}</span>
-            <span class="car-card-spec"><i class="fas fa-tachometer-alt"></i> ${car.mileage.toLocaleString()} km</span>
-            <span class="car-card-spec"><i class="fas fa-gas-pump"></i> ${car.fuel}</span>
-            <span class="car-card-spec"><i class="fas fa-cog"></i> ${car.transmission}</span>
-          </div>
-          <p style="font-size:0.8rem;color:var(--clr-text-muted);margin-bottom:1rem;">${car.description}</p>
-          <div class="car-card-actions">
-            <a href="https://facebook.com/GTACARSPH" target="_blank" class="btn btn-primary btn-sm"><i class="fab fa-facebook-messenger"></i> Inquire</a>
-            <a href="tel:+639606303785" class="btn btn-secondary btn-sm"><i class="fas fa-phone"></i> Call</a>
-          </div>
-        </div>
-      </div>
-    `).join('');
-
-    // Re-observe new animated elements
-    initScrollAnimations();
+    if (isInventoryPage) {
+      if (!allCars.length) { renderNoConfirmedInventory('inventoryGrid'); return; }
+      renderInventory(allCars, 'inventoryGrid');
+      initInventoryFilters();
+    } else if (homeGrid) {
+      if (!available.length) {
+        // message us card
+        const grid = document.getElementById('inventoryGrid');
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:3rem 1rem;">
+            <a href="https://m.me/GTACARSPH" target="_blank" class="btn btn-primary"><i class="fab fa-facebook-messenger"></i> Message us for current units</a>
+          </div>`;
+      } else {
+        renderInventory(available.slice(0, 6), 'inventoryGrid', { showLink: false });
+      }
+    }
   }
 
-  // ============================================
-  // INVENTORY FILTERS
-  // ============================================
+  // Build brand/year filter options from data
   function initInventoryFilters() {
     const filterForm = document.getElementById('filterForm');
     if (!filterForm) return;
 
-    const allCars = window.carsInventory || [];
+    const brandSel = document.getElementById('filterBrand');
+    if (brandSel) {
+      const brands = [...new Set(allCars.map(c => c.brand).filter(Boolean))].sort();
+      brandSel.innerHTML = '<option value="all">All Brands</option>' +
+        brands.map(b => `<option value="${b}">${b}</option>`).join('');
+    }
+    const yearSel = document.getElementById('filterYear');
+    if (yearSel) {
+      const years = [...new Set(allCars.map(c => c.year).filter(Boolean))].sort((a,b)=>b-a);
+      yearSel.innerHTML = '<option value="all">All Years</option>' +
+        years.map(y => `<option value="${y}">${y}</option>`).join('');
+    }
 
     function applyFilters() {
       const brand = document.getElementById('filterBrand')?.value || 'all';
@@ -324,21 +292,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let filtered = allCars.filter(car => {
         if (brand !== 'all' && car.brand !== brand) return false;
-        if (car.price < minPrice || car.price > maxPrice) return false;
+        if (car.price && (car.price < minPrice || car.price > maxPrice)) return false;
         if (minYear && car.year < minYear) return false;
         if (fuel !== 'all' && car.fuel !== fuel) return false;
         return true;
       });
-
+      const grid = document.getElementById('inventoryGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="inventory-empty">
+            <i class="fas fa-car"></i>
+            <h3>No Cars Found</h3>
+            <p>Try adjusting your filters, or message us — we might have something coming in soon!</p>
+            <div style="margin-top:1rem;"><a href="https://m.me/GTACARSPH" target="_blank" class="btn btn-outline-gold">Message Us</a></div>
+          </div>`;
+        const cnt = document.getElementById('resultCount'); if (cnt) cnt.textContent = '0';
+        return;
+      }
       renderInventory(filtered);
     }
 
     filterForm.querySelectorAll('select, input').forEach(el => {
       el.addEventListener('change', applyFilters);
+      el.addEventListener('input', applyFilters);
     });
 
-    // Initial render
-    renderInventory(allCars);
+    // Reset button
+    filterForm.querySelector('[type="reset"]')?.addEventListener('click', () => {
+      setTimeout(applyFilters, 10);
+    });
+    applyFilters();
   }
 
   // ============================================
@@ -347,7 +330,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function initGallery() {
     const lightbox = document.getElementById('lightbox');
     if (!lightbox) return;
-
     const lightboxImg = lightbox.querySelector('img');
     const closeBtn = lightbox.querySelector('.lightbox-close');
     const prevBtn = lightbox.querySelector('.lightbox-prev');
@@ -355,55 +337,46 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBtns = document.querySelectorAll('.gallery-filter-btn');
     let currentIndex = 0;
 
-    function openLightbox(index) {
-      currentIndex = index;
-      const items = document.querySelectorAll('.gallery-item');
-      if (items[index]) {
-        const img = items[index].querySelector('img');
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
+    function visibleItems() {
+      return Array.from(document.querySelectorAll('.gallery-item')).filter(i => i.style.display !== 'none');
     }
-
+    function openLightbox(index) {
+      const items = visibleItems();
+      if (!items.length || !items[index]) return;
+      currentIndex = index;
+      const img = items[index].querySelector('img');
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
     function closeLightbox() {
       lightbox.classList.remove('active');
       document.body.style.overflow = '';
     }
-
-    function navigate(direction) {
-      const items = document.querySelectorAll('.gallery-item:not([style*="display: none"])');
+    function navigate(dir) {
+      const items = visibleItems();
       if (!items.length) return;
-      let newIndex = currentIndex + direction;
-      if (newIndex < 0) newIndex = items.length - 1;
-      if (newIndex >= items.length) newIndex = 0;
-      openLightbox(newIndex);
+      openLightbox((currentIndex + dir + items.length) % items.length);
     }
 
-    // Click on gallery items
-    document.querySelectorAll('.gallery-item').forEach((item, index) => {
-      item.addEventListener('click', () => openLightbox(index));
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const idx = visibleItems().indexOf(item);
+        openLightbox(idx);
+      });
     });
-
     closeBtn.addEventListener('click', closeLightbox);
     prevBtn.addEventListener('click', () => navigate(-1));
     nextBtn.addEventListener('click', () => navigate(1));
-
-    // Keyboard navigation
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', e => {
       if (!lightbox.classList.contains('active')) return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') navigate(-1);
       if (e.key === 'ArrowRight') navigate(1);
     });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
 
-    // Click outside image
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    // Gallery filters
     if (filterBtns.length) {
       filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -411,11 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.classList.add('active');
           const filter = btn.dataset.filter || 'all';
           document.querySelectorAll('.gallery-item').forEach(item => {
-            if (filter === 'all' || item.dataset.category === filter) {
-              item.style.display = '';
-            } else {
-              item.style.display = 'none';
-            }
+            item.style.display = (filter === 'all' || item.dataset.category === filter) ? '' : 'none';
           });
         });
       });
@@ -428,96 +397,144 @@ document.addEventListener('DOMContentLoaded', () => {
   function initCalculator() {
     const calcForm = document.getElementById('calcForm');
     if (!calcForm) return;
-
     function calculate() {
       const price = parseFloat(document.getElementById('calcPrice')?.value) || 0;
       const downPercent = parseFloat(document.getElementById('calcDown')?.value) || 20;
       const term = parseFloat(document.getElementById('calcTerm')?.value) || 60;
-      const rate = 0.08; // 8% annual interest
-
+      const rate = parseFloat(document.getElementById('calcRate')?.value) || 0.08;
       const downPayment = price * (downPercent / 100);
       const loanAmount = price - downPayment;
       const monthlyRate = rate / 12;
-      const monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
+      const monthlyPayment = monthlyRate
+        ? (loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, term))) / (Math.pow(1 + monthlyRate, term) - 1)
+        : loanAmount / term;
       const totalPayment = monthlyPayment * term;
-      const totalInterest = totalPayment - loanAmount;
-
       document.getElementById('calcMonthly').textContent = '₱' + Math.round(monthlyPayment).toLocaleString();
       document.getElementById('calcDownResult').textContent = '₱' + Math.round(downPayment).toLocaleString();
       document.getElementById('calcLoanAmount').textContent = '₱' + Math.round(loanAmount).toLocaleString();
-      document.getElementById('calcTotalInterest').textContent = '₱' + Math.round(totalInterest).toLocaleString();
+      document.getElementById('calcTotalInterest').textContent = '₱' + Math.round(totalPayment - loanAmount).toLocaleString();
       document.getElementById('calcTotalPayment').textContent = '₱' + Math.round(totalPayment).toLocaleString();
     }
-
     calcForm.querySelectorAll('input, select').forEach(el => {
       el.addEventListener('input', calculate);
       el.addEventListener('change', calculate);
     });
-
     calculate();
   }
 
   // ============================================
-  // CONTACT FORM (placeholder)
+  // FORM SUBMIT VIA WEBHOOK (POST)
   // ============================================
+  async function postForm(form, url, extraData = {}, isMultipart = false) {
+    let body;
+    const headers = {};
+    const fd = new FormData(form);
+    Object.entries(extraData).forEach(([k, v]) => {
+      if (v !== undefined && v !== null) fd.append(k, v);
+    });
+    if (isMultipart) {
+      body = fd; // FormData sets multipart boundary automatically (includes photos)
+      if (!form.querySelector('input[type="file"]')) {
+        // no photos: still can send JSON via multipart empty
+      }
+    } else {
+      const obj = {};
+      fd.forEach((v, k) => { obj[k] = v; });
+      body = JSON.stringify(obj);
+      headers['Content-Type'] = 'application/json';
+    }
+    const res = await fetch(url, { method: 'POST', headers, body, mode: 'cors' });
+    return res;
+  }
+
+  function formFeedback(form, btn, ok, okMsg, errMsg) {
+    btn.innerHTML = ok
+      ? `<i class="fas fa-check"></i> ${okMsg}`
+      : `<i class="fas fa-exclamation-triangle"></i> Please retry`;
+    btn.style.background = ok ? '#22c55e' : '#dc2626';
+    if (!ok) {
+      const wrapper = form.closest('.form-card, .contact-form, form');
+      let errBox = document.getElementById('formErrorBox');
+      if (!errBox) {
+        errBox = document.createElement('div');
+        errBox.id = 'formErrorBox';
+        errBox.style.cssText = 'margin-top:1rem;padding:1rem;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b;font-size:0.9rem;';
+        form.appendChild(errBox);
+      }
+      errBox.innerHTML = `${errMsg} <a href="https://m.me/GTACARSPH" target="_blank" style="color:#065fd4;font-weight:700;">Message us on Messenger</a>`;
+    }
+    setTimeout(() => {
+      btn.innerHTML = form.querySelector('button[type="submit"]')?.value !== '' ? originalHTML(form,btn) : '';
+    }, 4000);
+  }
+  function originalHTML(form, btn) { return btn.dataset.orig || 'Submit'; }
+
+  // CONTACT FORM
   function initContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
-
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
+      const consent = form.querySelector('[name="privacyConsent"]');
+      if (consent && !consent.checked) {
+        alert('Please agree to the Data Privacy Policy to continue.');
+        return;
+      }
       const btn = form.querySelector('button[type="submit"]');
-      const originalText = btn.innerHTML;
+      if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
       btn.disabled = true;
-
-      // Simulate send — replace with EmailJS or formspree
-      setTimeout(() => {
-        btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-        btn.style.background = '#22c55e';
-        form.reset();
-
-        setTimeout(() => {
-          btn.innerHTML = originalText;
-          btn.disabled = false;
-          btn.style.background = '';
-        }, 3000);
-      }, 1500);
+      try {
+        const res = await postForm(form, SITE.webhookContact, { source: 'contact-form' });
+        if (res.ok) {
+          formFeedback(form, btn, true, 'Message Sent!');
+          form.reset(); track('form_submit', { type: 'contact' });
+        } else {
+          formFeedback(form, btn, false, '', 'We could not send your message right now.');
+          track('form_submit', { type: 'contact', status: 'error' });
+        }
+      } catch (err) {
+        formFeedback(form, btn, false, '', 'We could not send your message right now.');
+        track('form_submit', { type: 'contact', status: 'error' });
+      }
+      btn.disabled = false;
     });
   }
 
-  // ============================================
-  // SELL CAR FORM (placeholder)
-  // ============================================
+  // SELL CAR FORM (multipart incl photos)
   function initSellForm() {
     const form = document.getElementById('sellForm');
     if (!form) return;
-
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
+      const consent = form.querySelector('[name="privacyConsent"]');
+      if (consent && !consent.checked) {
+        alert('Please agree to the Data Privacy Policy to continue.');
+        return;
+      }
       const btn = form.querySelector('button[type="submit"]');
-      const originalText = btn.innerHTML;
+      if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
       btn.disabled = true;
-
-      setTimeout(() => {
-        btn.innerHTML = '<i class="fas fa-check"></i> Submitted! We\'ll contact you!';
-        btn.style.background = '#22c55e';
-        form.reset();
-
-        setTimeout(() => {
-          btn.innerHTML = originalText;
-          btn.disabled = false;
-          btn.style.background = '';
-        }, 3000);
-      }, 1500);
+      try {
+        const res = await postForm(form, SITE.webhookSell, { source: 'sell-form' }, true);
+        if (res.ok) {
+          formFeedback(form, btn, true, 'Submitted! We\'ll contact you!');
+          form.reset(); track('form_submit', { type: 'sell' });
+        } else {
+          formFeedback(form, btn, false, '', 'We could not submit your car right now.');
+          track('form_submit', { type: 'sell', status: 'error' });
+        }
+      } catch (err) {
+        formFeedback(form, btn, false, '', 'We could not submit your car right now.');
+        track('form_submit', { type: 'sell', status: 'error' });
+      }
+      btn.disabled = false;
     });
   }
 
   // ============================================
-  // TESTIMONIALS DATA
+  // TESTIMONIALS DATA  (DO NOT MODIFY)
   // ============================================
   function renderTestimonials() {
     const container = document.getElementById('testimonialsGrid');
@@ -553,62 +570,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     document.querySelectorAll('.nav-links a').forEach(link => {
       const href = link.getAttribute('href');
-      if (href === currentPage || (currentPage === 'index.html' && (href === '#' || href === 'index.html' || href === ''))) {
+      if (href === currentPage || (currentPage === 'index.html' && (href === 'index.html' || href === ''))) {
         link.classList.add('active');
       }
     });
   }
 
   // ============================================
-  // CAROUSEL (for featured cars on mobile)
-  // ============================================
-  function initCarousel() {
-    const track = document.querySelector('.carousel-track');
-    if (!track) return;
-
-    let isDown = false;
-    let startX;
-    let scrollLeft;
-
-    track.addEventListener('mousedown', (e) => {
-      isDown = true;
-      startX = e.pageX - track.offsetLeft;
-      scrollLeft = track.scrollLeft;
-      track.style.cursor = 'grabbing';
-    });
-
-    track.addEventListener('mouseleave', () => {
-      isDown = false;
-      track.style.cursor = 'grab';
-    });
-
-    track.addEventListener('mouseup', () => {
-      isDown = false;
-      track.style.cursor = 'grab';
-    });
-
-    track.addEventListener('mousemove', (e) => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - track.offsetLeft;
-      const walk = (x - startX) * 2;
-      track.scrollLeft = scrollLeft - walk;
-    });
-  }
-
-  // ============================================
-  // SMOOTH SCROLL FOR ANCHOR LINKS
+  // SMOOTH SCROLL for anchors
   // ============================================
   function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
+      anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
         if (href === '#') return;
         e.preventDefault();
         const target = document.querySelector(href);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
       });
     });
   }
@@ -619,17 +597,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initMobileMenu();
   initHeroSlideshow();
-  initParticles();
   initScrollAnimations();
   initBackToTop();
-  initInventoryFilters();
+  renderInventoryAll();      // async, drives home + inventory page
   initGallery();
   initCalculator();
   initContactForm();
   initSellForm();
-  renderTestimonials();
+  renderTestimonials();      // untouched
   highlightActivePage();
-  initCarousel();
   initSmoothScroll();
+  bindTracking();
 
 });

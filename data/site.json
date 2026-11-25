@@ -1,0 +1,15 @@
+{
+  "site": "https://www.gtacarsph.com",
+  "webhook_contact": "https://hooks.placeholder.local/gtacarsph-contact",
+  "webhook_sell": "https://hooks.placeholder.local/gtacarsph-sell",
+  "ga4_id": "G-PLACEHOLDER",
+  "meta_pixel": "PLACEHOLDER",
+  "viber_number": "placeholder",
+  "phones": {
+    "primary": "+639606303785",
+    "primary_display": "0960-630-3785",
+    "secondary": "+639053684532",
+    "secondary_display": "0905-368-4532"
+  },
+  "messenger": "https://m.me/GTACARSPH"
+}
