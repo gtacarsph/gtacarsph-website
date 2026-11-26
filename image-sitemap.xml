@@ -1,331 +1,299 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://www.gtacarsph.com/admin-dashboard.html</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://www.gtacarsph.com/admin-login.html</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://www.gtacarsph.com/admin-register.html</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://www.gtacarsph.com/about.html</loc>
+    <loc>https://www.gtacarsph.com/cars-for-sale.html</loc>
     <lastmod>2026-11-26</lastmod>
     <image:image>
-      <image:loc>https://www.gtacarsph.com/images/ranger-1.webp</image:loc>
-      <image:title>GTACarsPH — Premium Used Cars Dealership in San Juan</image:title>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-restock-blue-matic.webp</image:loc>
+      <image:title>Ford Ecosport Restock Blue Matic</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-fiesta-ecoboost-red-candy-sports.webp</image:loc>
+      <image:title>Ford Fiesta Ecoboost Red Candy Sports</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-car-of-the-day.webp</image:loc>
+      <image:title>Ford Ecosport Car Of The Day</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-fiesta-sports-olive-mustard-chili.webp</image:loc>
+      <image:title>Ford Fiesta Sports Olive Mustard Chili</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-focus-sold-blue.webp</image:loc>
+      <image:title>Ford Focus Sold Blue</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-everest-reserved-manual-2018.webp</image:loc>
+      <image:title>Ford Everest Reserved Manual 2018</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-blue-turbo-available.webp</image:loc>
+      <image:title>Ford Ecosport Blue Turbo Available</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-2020-trend-ruby-red-new-arrival.webp</image:loc>
+      <image:title>Ford Ecosport 2020 Trend Ruby Red New Arrival</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-territory-titanium-fresh.webp</image:loc>
+      <image:title>Ford Territory Titanium Fresh</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-focus-pms-genuine-parts.webp</image:loc>
+      <image:title>Ford Focus Pms Genuine Parts</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-manual-release-day.webp</image:loc>
+      <image:title>Ford Ecosport Manual Release Day</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-titanium-sold-release.webp</image:loc>
+      <image:title>Ford Ecosport Titanium Sold Release</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.gtacarsph.com/gallery.html</loc>
     <lastmod>2026-11-26</lastmod>
     <image:image>
-      <image:loc>https://www.gtacarsph.com/images/ecosport-1.jpg</image:loc>
-      <image:title>Ford EcoSport in our showroom — San Juan</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/ecosport-2.jpg</image:loc>
-      <image:title>Ford EcoSport Titanium ready for delivery</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/territory-1.jpg</image:loc>
-      <image:title>Ford Territory showroom unit</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/everest-1.jpg</image:loc>
-      <image:title>Ford Everest in showroom</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/focus-1.jpg</image:loc>
-      <image:title>Ford Focus showroom unit</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/fiesta-1.jpg</image:loc>
-      <image:title>Ford Fiesta ready for sale</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/ranger-1.jpg</image:loc>
-      <image:title>Ford Ranger in the yard</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-1.jpg</image:loc>
-      <image:title>GTACarsPH part of Sir Dous &amp; Maam Jenny&#x27;s wedding event — San Juan</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-2.jpg</image:loc>
-      <image:title>GTACarsPH vehicle at Sir Dous &amp; Maam Jenny&#x27;s event</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-3.jpg</image:loc>
-      <image:title>GTACarsPH team &amp; happy couple celebration</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-4.jpg</image:loc>
-      <image:title>Ford vehicle at a special client event — GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-5.jpg</image:loc>
-      <image:title>GTACarsPH community celebration with clients</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-6.jpg</image:loc>
-      <image:title>Happy GTACarsPH clients at a milestone event</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-7.jpg</image:loc>
-      <image:title>GTACarsPH toast to Sir Dous &amp; Maam Jenny</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-1.jpg</image:loc>
-      <image:title>Client&#x27;s Ford completed an easy NCR-Bicol loop — GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-2.jpg</image:loc>
-      <image:title>Ford EcoSport long-distance ready after GTACarsPH refresh</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-3.jpg</image:loc>
-      <image:title>Sir Arlo&#x27;s Ford EcoSport after NCR-Bicol loop — no trouble</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-4.jpg</image:loc>
-      <image:title>GTACarsPH client happy with a long trip in their Ford</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-release-fiesta.jpg</image:loc>
-      <image:title>Happy client taking home a refreshed Ford Fiesta — GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-launion-1.jpg</image:loc>
-      <image:title>Sir Lau&#x27;s Ford reaching La Union safe — GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-launion-2.jpg</image:loc>
-      <image:title>GTACarsPH client road trip to La Union</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-launion-3.jpg</image:loc>
-      <image:title>Happy GTACarsPH client — La Union and safe</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-3yr-1.jpg</image:loc>
-      <image:title>Sir Jhon Michael&#x27;s EcoSport — 3 years with GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-3yr-2.jpg</image:loc>
-      <image:title>Loyal GTACarsPH client&#x27;s Ford EcoSport after 3 years</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-3yr-3.jpg</image:loc>
-      <image:title>Long-time GTACarsPH client — Mindanao-Luzon trips</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-sabado-1.jpg</image:loc>
-      <image:title>GTACarsPH Sabado hits — busy shop with clients</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-sabado-2.jpg</image:loc>
-      <image:title>Walk-in clients at GTACarsPH on a Saturday</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-sabado-3.jpg</image:loc>
-      <image:title>GTACarsPH full operation day with clients</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-sabado-4.jpg</image:loc>
-      <image:title>GTACarsPH weekend service with happy customers</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-fullhouse-1.jpg</image:loc>
-      <image:title>Full house Friday at GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-fullhouse-2.jpg</image:loc>
-      <image:title>GTACarsPH shop filled with client vehicles</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-fullhouse-3.jpg</image:loc>
-      <image:title>Busy day at GTACarsPH serving many clients</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/ecosport-1.jpg</image:loc>
-      <image:title>Ford EcoSport in our showroom — San Juan</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/ecosport-2.jpg</image:loc>
-      <image:title>Ford EcoSport Titanium ready for delivery</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/territory-1.jpg</image:loc>
-      <image:title>Ford Territory showroom unit</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/everest-1.jpg</image:loc>
-      <image:title>Ford Everest in showroom</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/focus-1.jpg</image:loc>
-      <image:title>Ford Focus showroom unit</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/fiesta-1.jpg</image:loc>
-      <image:title>Ford Fiesta ready for sale</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/ranger-1.jpg</image:loc>
-      <image:title>Ford Ranger in the yard</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-1.jpg</image:loc>
-      <image:title>GTACarsPH part of Sir Dous &amp; Maam Jenny&#x27;s wedding event — San Juan</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-2.jpg</image:loc>
-      <image:title>GTACarsPH vehicle at Sir Dous &amp; Maam Jenny&#x27;s event</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-3.jpg</image:loc>
-      <image:title>GTACarsPH team &amp; happy couple celebration</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-4.jpg</image:loc>
-      <image:title>Ford vehicle at a special client event — GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-5.jpg</image:loc>
-      <image:title>GTACarsPH community celebration with clients</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-6.jpg</image:loc>
-      <image:title>Happy GTACarsPH clients at a milestone event</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-7.jpg</image:loc>
-      <image:title>GTACarsPH toast to Sir Dous &amp; Maam Jenny</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-1.jpg</image:loc>
-      <image:title>Client&#x27;s Ford completed an easy NCR-Bicol loop — GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-2.jpg</image:loc>
-      <image:title>Ford EcoSport long-distance ready after GTACarsPH refresh</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-3.jpg</image:loc>
-      <image:title>Sir Arlo&#x27;s Ford EcoSport after NCR-Bicol loop — no trouble</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-4.jpg</image:loc>
-      <image:title>GTACarsPH client happy with a long trip in their Ford</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-release-fiesta.jpg</image:loc>
-      <image:title>Happy client taking home a refreshed Ford Fiesta — GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-launion-1.jpg</image:loc>
-      <image:title>Sir Lau&#x27;s Ford reaching La Union safe — GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-launion-2.jpg</image:loc>
-      <image:title>GTACarsPH client road trip to La Union</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-launion-3.jpg</image:loc>
-      <image:title>Happy GTACarsPH client — La Union and safe</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-3yr-1.jpg</image:loc>
-      <image:title>Sir Jhon Michael&#x27;s EcoSport — 3 years with GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-3yr-2.jpg</image:loc>
-      <image:title>Loyal GTACarsPH client&#x27;s Ford EcoSport after 3 years</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-3yr-3.jpg</image:loc>
-      <image:title>Long-time GTACarsPH client — Mindanao-Luzon trips</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-sabado-1.jpg</image:loc>
-      <image:title>GTACarsPH Sabado hits — busy shop with clients</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-sabado-2.jpg</image:loc>
-      <image:title>Walk-in clients at GTACarsPH on a Saturday</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-sabado-3.jpg</image:loc>
-      <image:title>GTACarsPH full operation day with clients</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-sabado-4.jpg</image:loc>
-      <image:title>GTACarsPH weekend service with happy customers</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-fullhouse-1.jpg</image:loc>
-      <image:title>Full house Friday at GTACarsPH</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-fullhouse-2.jpg</image:loc>
-      <image:title>GTACarsPH shop filled with client vehicles</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/client-fullhouse-3.jpg</image:loc>
-      <image:title>Busy day at GTACarsPH serving many clients</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/video-detail-ecosport.webp</image:loc>
-      <image:title>Ford EcoSport detailing — X-Films tint &amp; 3-step detail</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://www.gtacarsph.com/images/video-available-units.webp</image:loc>
-      <image:title>Available units at GTACarsPH — EcoSport &amp; Fiesta</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/video-sold-nueva-ecija.webp</image:loc>
-      <image:title>Sold — Fiesta bound for Nueva Ecija</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/video-focus-pms.webp</image:loc>
-      <image:title>Ford Focus PMS with genuine Ford parts</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/video-launion-fiesta.webp</image:loc>
-      <image:title>Winning Blue Ford Fiesta released — La Union bound</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/video-leyte-ecosport.webp</image:loc>
-      <image:title>Refreshed EcoSport released — Leyte bound</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.gtacarsph.com/images/video-mindoro-ecosport.webp</image:loc>
-      <image:title>EcoSport manual released — Mindoro bound</image:title>
+      <image:title>Video Available Units</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.gtacarsph.com/images/video-3rd-unit-everest.webp</image:loc>
-      <image:title>3rd unit of Sir from GTACarsPH — Ford Everest</image:title>
+      <image:title>Video 3Rd Unit Everest</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/video-detail-ecosport.webp</image:loc>
+      <image:title>Video Detail Ecosport</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/video-focus-pms.webp</image:loc>
+      <image:title>Video Focus Pms</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/video-leyte-ecosport.webp</image:loc>
+      <image:title>Video Leyte Ecosport</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/video-launion-fiesta.webp</image:loc>
+      <image:title>Video Launion Fiesta</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/video-mindoro-ecosport.webp</image:loc>
+      <image:title>Video Mindoro Ecosport</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-1.jpg</image:loc>
+      <image:title>Client Event Wedding 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-2.jpg</image:loc>
+      <image:title>Client Event Wedding 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-3.jpg</image:loc>
+      <image:title>Client Event Wedding 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-4.jpg</image:loc>
+      <image:title>Client Event Wedding 4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-5.jpg</image:loc>
+      <image:title>Client Event Wedding 5</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-6.jpg</image:loc>
+      <image:title>Client Event Wedding 6</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-event-wedding-7.jpg</image:loc>
+      <image:title>Client Event Wedding 7</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-1.jpg</image:loc>
+      <image:title>Client Trip Bicol 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-2.jpg</image:loc>
+      <image:title>Client Trip Bicol 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-3.jpg</image:loc>
+      <image:title>Client Trip Bicol 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-trip-bicol-4.jpg</image:loc>
+      <image:title>Client Trip Bicol 4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-release-fiesta.jpg</image:loc>
+      <image:title>Client Release Fiesta</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-launion-1.jpg</image:loc>
+      <image:title>Client Launion 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-launion-2.jpg</image:loc>
+      <image:title>Client Launion 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-launion-3.jpg</image:loc>
+      <image:title>Client Launion 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-3yr-1.jpg</image:loc>
+      <image:title>Client 3Yr 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-3yr-2.jpg</image:loc>
+      <image:title>Client 3Yr 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-3yr-3.jpg</image:loc>
+      <image:title>Client 3Yr 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-sabado-1.jpg</image:loc>
+      <image:title>Client Sabado 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-sabado-2.jpg</image:loc>
+      <image:title>Client Sabado 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-sabado-3.jpg</image:loc>
+      <image:title>Client Sabado 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-sabado-4.jpg</image:loc>
+      <image:title>Client Sabado 4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-fullhouse-1.jpg</image:loc>
+      <image:title>Client Fullhouse 1</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-fullhouse-2.jpg</image:loc>
+      <image:title>Client Fullhouse 2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/client-fullhouse-3.jpg</image:loc>
+      <image:title>Client Fullhouse 3</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/available-ford-units-ecosport-fiesta.webp</image:loc>
+      <image:title>Available Ford Units Ecosport Fiesta</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-fiesta-sold-nueva-ecija-delivery.webp</image:loc>
+      <image:title>Ford Fiesta Sold Nueva Ecija Delivery</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-shift-fork-servicing.webp</image:loc>
+      <image:title>Ford Shift Fork Servicing</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-fiesta-la-union-release-winning-blue.webp</image:loc>
+      <image:title>Ford Fiesta La Union Release Winning Blue</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecoboost-fiesta-ecosport-servicing.webp</image:loc>
+      <image:title>Ford Ecoboost Fiesta Ecosport Servicing</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-tint-sidings-detailing.webp</image:loc>
+      <image:title>Ford Ecosport Tint Sidings Detailing</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-unit-taillight-android-headunit-refresh.webp</image:loc>
+      <image:title>Ford Unit Taillight Android Headunit Refresh</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-transmission-repair-pinatow.webp</image:loc>
+      <image:title>Ford Ecosport Transmission Repair Pinatow</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-ecrv-valve-c1-charge.webp</image:loc>
+      <image:title>Ford Ecosport Ecrv Valve C1 Charge</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-timing-belt-waterpump.webp</image:loc>
+      <image:title>Ford Ecosport Timing Belt Waterpump</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-car-detailing-20-step-exterior-interior.webp</image:loc>
+      <image:title>Ford Car Detailing 20 Step Exterior Interior</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-clutch-pcm-repair.webp</image:loc>
+      <image:title>Ford Ecosport Clutch Pcm Repair</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-abs-module-repair-from-pangasinan.webp</image:loc>
+      <image:title>Ford Abs Module Repair From Pangasinan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-pms-change-oil-walk-in.webp</image:loc>
+      <image:title>Ford Pms Change Oil Walk In</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-pms-transmission-cooling-repair.webp</image:loc>
+      <image:title>Ford Pms Transmission Cooling Repair</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-pms-transmission-codes-diagnostics.webp</image:loc>
+      <image:title>Ford Pms Transmission Codes Diagnostics</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-repair-pms-full-shop.webp</image:loc>
+      <image:title>Ford Ecosport Repair Pms Full Shop</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-fiesta-2012-retiming-pms.webp</image:loc>
+      <image:title>Ford Fiesta 2012 Retiming Pms</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-everest-wedding-event-baguio-honeymoon.webp</image:loc>
+      <image:title>Ford Everest Wedding Event Baguio Honeymoon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-ecosport-fiesta-timing-belt-preventive.webp</image:loc>
+      <image:title>Ford Ecosport Fiesta Timing Belt Preventive</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-fiesta-sold-pristine-2014.webp</image:loc>
+      <image:title>Ford Fiesta Sold Pristine 2014</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-everest-north-south-delivery.webp</image:loc>
+      <image:title>Ford Everest North South Delivery</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/ford-fiesta-congrats-client.webp</image:loc>
+      <image:title>Ford Fiesta Congrats Client</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gtacarsph.com/images/video-sold-nueva-ecija.webp</image:loc>
+      <image:title>Video Sold Nueva Ecija</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.gtacarsph.com/images/video-ilocos-ecosport.webp</image:loc>
-      <image:title>Refreshed EcoSport — Ilocos bound</image:title>
+      <image:title>Video Ilocos Ecosport</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.gtacarsph.com/images/video-everyday-shop.webp</image:loc>
-      <image:title>Everyday at GTACarsPH — restock + PMS + repairs</image:title>
+      <image:title>Video Everyday Shop</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.gtacarsph.com/images/video-release-2units.webp</image:loc>
-      <image:title>Two Ford EcoSport released today — Trend AT + Titanium</image:title>
+      <image:title>Video Release 2Units</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.gtacarsph.com/images/video-baguio-launion.webp</image:loc>
-      <image:title>Unit release — Sir from Baguio to La Union</image:title>
+      <image:title>Video Baguio Launion</image:title>
     </image:image>
   </url>
 </urlset>

@@ -107,6 +107,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============================================
   function initScrollAnimations() {
     const elements = document.querySelectorAll('.animate-on-scroll');
+    if (!('IntersectionObserver' in window) || !elements.length) {
+      // No observer support or nothing to animate → force everything visible
+      elements.forEach(el => el.classList.add('visible'));
+      return;
+    }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -116,6 +121,16 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
     elements.forEach(el => observer.observe(el));
+    // Safety net: never leave content hidden. Force-reveal anything still
+    // invisible shortly after load in case the observer never fires.
+    setTimeout(() => {
+      document.querySelectorAll('.animate-on-scroll:not(.visible)').forEach(el => el.classList.add('visible'));
+    }, 900);
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.animate-on-scroll:not(.visible)').forEach(el => el.classList.add('visible'));
+      }, 300);
+    });
   }
 
   // ============================================
