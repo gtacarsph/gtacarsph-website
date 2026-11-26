@@ -776,6 +776,18 @@ function seededRandom(seed) {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     }
+    // Live FB fans — read from server-synced data/fb_stats.json (updated by cron sync_fb_stats.sh)
+    const fansEl = document.getElementById('statFans');
+    if (fansEl) {
+      fetch('/data/fb_stats.json', { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error('no stats'); return r.json(); })
+        .then(d => {
+          if (d && typeof d.fans === 'number' && d.fans > 0 && !d.baseline) {
+            fansEl.textContent = fmt(d.fans) + '+';
+          }
+        })
+        .catch(() => { /* keep baseline / sold-counter value */ });
+    }
   }
 
   updateAll();
