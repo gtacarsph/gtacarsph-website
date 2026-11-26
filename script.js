@@ -571,11 +571,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container) return;
 
     const testimonials = [
-      { name: 'Juan dela Cruz', role: 'Happy Customer', text: 'Bought a Honda Civic from GTACarsPH. Smooth transaction, no hidden issues. Highly recommend!', rating: 5 },
-      { name: 'Maria Santos', role: 'Return Customer', text: 'Second car ko na to sa kanila. Trustworthy at napaka-professional. Ford repair nila world-class!', rating: 5 },
-      { name: 'Carlos Mendoza', role: 'First-time Buyer', text: 'First time buying a used car, and GTACarsPH made it so easy. Got approved for financing in 2 days!', rating: 5 },
-      { name: 'Ana Reyes', role: 'Car Seller', text: 'Binenta ko sasakyan ko sa kanila. Fair price, cash agad. Walang sakit ng ulo!', rating: 5 },
-      { name: 'Dennis Tan', role: 'Ford Owner', text: 'Ford Focus ko pinaayos nila. ABS module repair — 3 days lang okay na! Sila lang nagawa nyan.', rating: 5 }
+      { name: 'Arlo', role: 'Sold Unit · NCR–Bicol Loop', text: 'Easy NCR–Bicol loop. Kulang pa daw 20 hours, non-stop naman walang patayan ng makina. Thank you Sir Arlo! Kilala na namin ang sarili naming unit — quality first.', rating: 5 },
+      { name: 'Deo', role: 'Sold Unit · 2 Weeks After Purchase', text: 'EcoSport na nabili 2 weeks ago, tumawag agad para sabihin — "Ang lupeeeeet ng kotse na nabili ko!" Yung ganyang feedback, hindi mo mabibili ang trust. Safe flight po Sir Deo.', rating: 5 },
+      { name: 'Jam', role: 'Loyal Client · Sold Unit 2017', text: 'Another flex from our client! Ford EcoSport 2017 released namin, solid pa rin kahit 3 years na. May clients tayong bumabalik hindi lang bumibili — yan ang Aftersales Level 1000.', rating: 5 },
+      { name: 'Jimo', role: 'Sold Unit · Ormoc–Leyte', text: '3x na Ormoc, Leyte–Manila vise versa, released 2 years ago, walang problema. Thank you Sir Jimo sa tiwala! Owned na at inaalagaang mabuti, tuloy ang biyahe.', rating: 5 },
+      { name: 'Ivan', role: 'Repair · ABS Module', text: 'ABS problem solved! Fresh na ulit ang ABS module ng Ford Fiesta ni Sir Ivan — no more error codes, ready na for long drive. Ito ang inaasahan sa GTA CarsPH.', rating: 5 },
+      { name: 'Deeno', role: 'Repair · ECV + Aircon', text: 'ECV replace at Freon — mas malamig pa daw ngayon salamat Sir Deeno! Simpleng sira, kayang-kaya. Hindi nga pala lahat ng sira ay transmission.', rating: 5 },
+      { name: 'Conrado', role: 'Sold Unit · 2016 Trend 15k mi', text: 'Pinakasariwa naming Ford EcoSport 2016 Trend, 15k mileage, bound to Kalinga. Thank you sa tiwala Sir Conrado, enjoy your refreshed unit! Kami na bahala sa lahat.', rating: 5 },
+      { name: 'Well', role: 'Sold Unit · Fast Deal', text: 'Ang bilis ng transaksyon! Test drive pa lang ni Sir Well, SOLD agad ang blue Ford Focus namin. Ganyan ka-solid ang tiwala sa GTACarsPH.', rating: 5 }
     ];
 
     container.innerHTML = testimonials.map(t => `
