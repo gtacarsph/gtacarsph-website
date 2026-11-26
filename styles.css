@@ -776,3 +776,39 @@ h1, h2, h3, h4, h5, h6 {
   .calculator-form { padding: 1.25rem; }
   .calc-results { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* ========== TESTIMONIALS CAROUSEL ========== */
+.testimonials-carousel { position: relative; max-width: 1100px; margin: 0 auto; padding: 0 2.2rem; }
+.tc-viewport { overflow: hidden; }
+.tc-track { display: flex; transition: transform .6s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.tc-slide { flex: 0 0 33.3333%; min-width: 33.3333%; padding: 0 0.5rem; box-sizing: border-box; }
+.testimonials-carousel .testimonial-card { height: 100%; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; }
+.tc-prev, .tc-next {
+  position: absolute; top: 40%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border-light); background: var(--bg); color: var(--blue);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,45,114,0.12); font-size: 0.9rem;
+  transition: background .25s, color .25s, transform .25s, box-shadow .25s;
+}
+.tc-prev:hover, .tc-next:hover { background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(0,45,114,0.35); }
+.tc-prev:hover { transform: translateY(-50%) scale(1.08); }
+.tc-next:hover { transform: translateY(-50%) scale(1.08); }
+.tc-prev { left: 0; } .tc-next { right: 0; }
+.tc-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.5rem; }
+.tc-dot {
+  width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0;
+  background: rgba(0,45,114,0.25); cursor: pointer; transition: all .3s;
+}
+.tc-dot.active { background: var(--blue); width: 24px; border-radius: 5px; }
+@media (max-width: 960px) {
+  .tc-slide { flex: 0 0 50%; min-width: 50%; }
+}
+@media (max-width: 560px) {
+  .tc-slide { flex: 0 0 100%; min-width: 100%; }
+  .testimonials-carousel { padding: 0 1.8rem; }
+}
+.testimonials-carousel .tc-slide { transition: opacity .4s ease; }
+
+/* ========== END TESTIMONIALS CAROUSEL ========== */

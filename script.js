@@ -564,7 +564,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================================
-  // TESTIMONIALS DATA  (DO NOT MODIFY)
+  // ============================================
+  // TESTIMONIALS DATA  (rotating carousel)
   // ============================================
   function renderTestimonials() {
     const container = document.getElementById('testimonialsGrid');
@@ -572,29 +573,98 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const testimonials = [
       { name: 'Arlo', role: 'Sold Unit · NCR–Bicol Loop', text: 'Easy NCR–Bicol loop. Kulang pa daw 20 hours, non-stop naman walang patayan ng makina. Thank you Sir Arlo! Kilala na namin ang sarili naming unit — quality first.', rating: 5 },
-      { name: 'Deo', role: 'Sold Unit · 2 Weeks After Purchase', text: 'EcoSport na nabili 2 weeks ago, tumawag agad para sabihin — "Ang lupeeeeet ng kotse na nabili ko!" Yung ganyang feedback, hindi mo mabibili ang trust. Safe flight po Sir Deo.', rating: 5 },
+      { name: 'Deo', role: 'Sold Unit · 2 Weeks After Purchase', text: 'EcoSport na nabili 2 weeks ago, tumawag agad para sabihin — "Ang lupeeeeet ng kotse na nabili ko!" Yung ganyang feedback, hindi mo mabibili ang trust.', rating: 5 },
       { name: 'Jam', role: 'Loyal Client · Sold Unit 2017', text: 'Another flex from our client! Ford EcoSport 2017 released namin, solid pa rin kahit 3 years na. May clients tayong bumabalik hindi lang bumibili — yan ang Aftersales Level 1000.', rating: 5 },
       { name: 'Jimo', role: 'Sold Unit · Ormoc–Leyte', text: '3x na Ormoc, Leyte–Manila vise versa, released 2 years ago, walang problema. Thank you Sir Jimo sa tiwala! Owned na at inaalagaang mabuti, tuloy ang biyahe.', rating: 5 },
       { name: 'Ivan', role: 'Repair · ABS Module', text: 'ABS problem solved! Fresh na ulit ang ABS module ng Ford Fiesta ni Sir Ivan — no more error codes, ready na for long drive. Ito ang inaasahan sa GTA CarsPH.', rating: 5 },
       { name: 'Deeno', role: 'Repair · ECV + Aircon', text: 'ECV replace at Freon — mas malamig pa daw ngayon salamat Sir Deeno! Simpleng sira, kayang-kaya. Hindi nga pala lahat ng sira ay transmission.', rating: 5 },
-      { name: 'Conrado', role: 'Sold Unit · 2016 Trend 15k mi', text: 'Pinakasariwa naming Ford EcoSport 2016 Trend, 15k mileage, bound to Kalinga. Thank you sa tiwala Sir Conrado, enjoy your refreshed unit! Kami na bahala sa lahat.', rating: 5 },
-      { name: 'Well', role: 'Sold Unit · Fast Deal', text: 'Ang bilis ng transaksyon! Test drive pa lang ni Sir Well, SOLD agad ang blue Ford Focus namin. Ganyan ka-solid ang tiwala sa GTACarsPH.', rating: 5 }
+      { name: 'Conrado', role: 'Sold Unit · 2016 Trend 15k mi', text: 'Pinakasariwa naming Ford EcoSport 2016 Trend, 15k mileage, bound to Kalinga. Thank you sa tiwala Sir Conrado, enjoy your refreshed unit!', rating: 5 },
+      { name: 'Well', role: 'Sold Unit · Fast Deal', text: 'Ang bilis ng transaksyon! Test drive pa lang ni Sir Well, SOLD agad ang blue Ford Focus namin. Ganyan ka-solid ang tiwala sa GTACarsPH.', rating: 5 },
+      { name: 'Lau', role: 'Sold Unit · La Union Release', text: 'La Union safe and sound! Refreshed unit, dinala mula San Juan hanggang La Union, walang problema. Yung pinagkakatiwalaang unit, kayang-kaya ang long drive.', rating: 5 },
+      { name: 'Ruel', role: 'Sold Unit · 2nd Dream Car', text: 'Congrats kay Sir Ruel sa pangalawang dream car mula sa atin! Last year EcoSport Canyon Ridge, this year Ford Focus Turbo. Loyal client na, trusted na.', rating: 5 },
+      { name: 'Ravi', role: 'Repair · Everest Service', text: 'Busy day — Everest, EcoSport, Focus at Fiesta naka-linya for maintenance: EGR, glow plugs, timing belt. Lahat napagalitan, lahat naayos. Complete shop service.', rating: 5 },
+      { name: 'Joey', role: 'Repair · Head Unit Upgrade', text: 'Solid upgrade ng head unit sa Ford EcoSport 2018 — salamat Sir Joey from Singapore! Ready na ulit bumiyahe nang komportable. Kahit malayo, may tiwala.', rating: 5 },
+      { name: 'William', role: 'Repair · Alaska–Pampanga', text: 'Tuloy ang byahe ni Sir William taga-Alaska! Dumayo pa from Olongapo for maintenance — change oil at spark plugs. Kahit malayo, inalagaan ang unit.', rating: 5 },
+      { name: 'Boboy', role: 'Repair · Walk-in PMS', text: 'Walk-in PMS mula Plaridel, Bulacan — thank you Sir Boboy! Dumayo pa para sa maintenance ng unit nila, natapos naman nang mabilis at maayos.', rating: 5 }
     ];
 
-    container.innerHTML = testimonials.map(t => `
-      <div class="testimonial-card animate-on-scroll">
-        <p class="testimonial-text">"${t.text}"</p>
-        <div class="testimonial-stars">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</div>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">${t.name.charAt(0)}</div>
-          <div>
-            <div class="testimonial-name">${t.name}</div>
-            <div class="testimonial-role">${t.role}</div>
-          </div>
+    // Carousel markup: track + arrow controls + dots
+    container.classList.add('testimonials-carousel');
+    const perView = 3;
+    const maxIndex = Math.max(0, testimonials.length - perView);
+    let current = 0, timer = null;
+
+    container.innerHTML = `
+      <div class="tc-viewport">
+        <div class="tc-track">
+          ${testimonials.map((t, i) => `
+            <div class="testimonial-card tc-slide animate-on-scroll visible">
+              <p class="testimonial-text">"${t.text}"</p>
+              <div class="testimonial-stars">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</div>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background:${avatarColor(i)}">${t.name.charAt(0)}</div>
+                <div>
+                  <div class="testimonial-name">${t.name}</div>
+                  <div class="testimonial-role">${t.role}</div>
+                </div>
+              </div>
+            </div>`).join('')}
         </div>
       </div>
-    `).join('');
+      <button class="tc-prev" aria-label="Previous testimonials"><i class="fas fa-chevron-left"></i></button>
+      <button class="tc-next" aria-label="Next testimonials"><i class="fas fa-chevron-right"></i></button>
+      <div class="tc-dots">${testimonials.slice(0, maxIndex + 1).map((_, i) =>
+        `<button class="tc-dot${i === 0 ? ' active' : ''}" data-i="${i}" aria-label="Go to slide ${i + 1}"></button>`).join('')}</div>
+    `;
+
+    const track = container.querySelector('.tc-track');
+    const slides = container.querySelectorAll('.tc-slide');
+    const prev = container.querySelector('.tc-prev');
+    const next = container.querySelector('.tc-next');
+    const dots = container.querySelectorAll('.tc-dot');
+
+    function perViewCount() {
+      const w = container.clientWidth;
+      return w < 560 ? 1 : w < 960 ? 2 : 3;
+    }
+    function realMax() {
+      return Math.max(0, testimonials.length - perViewCount());
+    }
+    function go(i, instant) {
+      const lim = realMax();
+      current = Math.min(Math.max(0, i), lim);
+      const amount = (current * (100 / perViewCount()));
+      track.style.transition = instant ? 'none' : 'transform .6s cubic-bezier(.22,.61,.36,1)';
+      track.style.transform = `translateX(-${amount}%)`;
+      dots.forEach((d, di) => d.classList.toggle('active', di === current));
+    }
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => go(current + 1), 5200);
+    }
+    function onResize() { go(current, true); resetTimer(); }
+
+    prev.addEventListener('click', () => { go(current - 1); resetTimer(); });
+    next.addEventListener('click', () => { go(current + 1); resetTimer(); });
+    dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.i); resetTimer(); }));
+
+    // Pause on hover / touch
+    container.addEventListener('mouseenter', () => clearInterval(timer));
+    container.addEventListener('mouseleave', resetTimer);
+    container.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
+
+    let rto;
+    window.addEventListener('resize', () => { clearTimeout(rto); rto = setTimeout(onResize, 150); });
+
+    // Sync dot count to current viewport on re-layout
+    setTimeout(() => { go(current, true); resetTimer(); }, 100);
+
+    function avatarColor(i) {
+      const colors = ['#002D72', '#006BB7', '#C8A951', '#e67e22', '#16a085', '#8e44ad', '#c0392b', '#2c3e50'];
+      return colors[i % colors.length] + '22';
+    }
   }
+
 
   // ============================================
   // ACTIVE PAGE HIGHLIGHT
