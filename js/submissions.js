@@ -83,7 +83,8 @@ function getSubmissionStats() {
     };
 }
 
-// Simulate email sending to info.gtacarsph@gmail.com
+// Records the prepared email in the admin dashboard log (localStorage).
+// NOTE: no actual email is sent from the browser — webmail requires a backend.
 function sendSubmissionEmail(submission) {
     const emailData = {
         to: 'info.gtacarsph@gmail.com',

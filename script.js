@@ -10,11 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // SITE CONFIG (placeholder-safe)
   // ============================================
   const SITE = {
-    webhookContact: 'https://hooks.placeholder.local/gtacarsph-contact',
-    webhookSell: 'https://hooks.placeholder.local/gtacarsph-sell',
-    messenger: 'https://m.me/GTACARSPH',
-    phone: '+639606303785',
-    privacy: 'privacy-policy.html'
+      webhookContact: '',  // real n8n webhook URL — set when available; empty = fall back to Messenger
+      webhookSell: '',     // real n8n webhook URL — set when available; empty = fall back to Messenger
+      messenger: 'https://m.me/GTACARSPH',
+      phone: '+639606303785',
+      privacy: 'privacy-policy.html'
   };
 
   // ============================================
@@ -426,6 +426,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // FORM SUBMIT VIA WEBHOOK (POST)
   // ============================================
   async function postForm(form, url, extraData = {}, isMultipart = false) {
+    // No webhook configured? Route the lead straight to Messenger so it is never lost.
+    if (!url) {
+      const fd = new FormData(form);
+      const rows = [];
+      ['name','email','phone','message','car','year','make','model','condition'].forEach(k => {
+        const v = fd.get(k);
+        if (v && String(v).trim()) rows.push(`${k}: ${v}`);
+      });
+      const text = encodeURIComponent('GTACarsPH website inquiry:\n' + rows.join('\n'));
+      window.open('https://m.me/GTACARSPH?text=' + text, '_blank', 'noopener');
+      return { ok: true };
+    }
     let body;
     const headers = {};
     const fd = new FormData(form);
@@ -434,9 +446,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     if (isMultipart) {
       body = fd; // FormData sets multipart boundary automatically (includes photos)
-      if (!form.querySelector('input[type="file"]')) {
-        // no photos: still can send JSON via multipart empty
-      }
     } else {
       const obj = {};
       fd.forEach((v, k) => { obj[k] = v; });

@@ -5,53 +5,12 @@
 
 const CARS_KEY = 'gtacarsph_cars';
 
-// Initialize with sample data if empty
+// Initialize with empty inventory (no fabricated/sample stock)
 function initCars() {
     const cars = JSON.parse(localStorage.getItem(CARS_KEY) || '[]');
     if (cars.length === 0) {
-        // Sample cars for demo
-        const sampleCars = [
-            {
-                id: '1',
-                brand: 'Toyota',
-                model: 'Vios',
-                year: 2020,
-                price: 580000,
-                description: 'Well-maintained, automatic, low mileage',
-                category: 'sedan',
-                status: 'available',
-                images: [],
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString()
-            },
-            {
-                id: '2',
-                brand: 'Honda',
-                model: 'City',
-                year: 2019,
-                price: 620000,
-                description: 'Fuel efficient, manual transmission',
-                category: 'sedan',
-                status: 'available',
-                images: [],
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString()
-            },
-            {
-                id: '3',
-                brand: 'Ford',
-                model: 'Ranger',
-                year: 2021,
-                price: 980000,
-                description: '4x4, diesel, well-maintained',
-                category: 'pickup',
-                status: 'available',
-                images: [],
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString()
-            }
-        ];
-        localStorage.setItem(CARS_KEY, JSON.stringify(sampleCars));
+        // Start clean — real units are entered via the dashboard. No demo/sample data.
+        localStorage.setItem(CARS_KEY, JSON.stringify([]));
     }
 }
 
