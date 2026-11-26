@@ -29,7 +29,7 @@
   --section-py: 5rem;
   --transition: 0.3s ease;
   --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -50,10 +50,24 @@ ul { list-style: none; }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.1;
   color: var(--blue-dark);
+  letter-spacing: 0.5px;
 }
+/* Automotive shop display headings — bold condensed, uppercase */
+.hero-title,
+.page-banner-title,
+.section-title,
+.section-label,
+.video-section-title h2 {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+/* Let shorter display headings get a touch more presence */
+.hero-title { font-weight: 800; }
+.section-title { font-weight: 800; }
 
 /* ===== Navbar ===== */
 .navbar {
@@ -81,6 +95,15 @@ h1, h2, h3, h4, h5, h6 {
 .hero-slideshow { position: absolute; inset: 0; z-index: 0; }
 .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s; background-size: cover; background-position: center; }
 .hero-slide.active { opacity: 1; }
+/* Ken-burns cinematic zoom on the active slide */
+.hero-slide.active {
+  animation: kenburns 9s ease-out forwards;
+  transform-origin: center;
+}
+@keyframes kenburns {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-1.5%, -1.5%); }
+}
 .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.3) 100%); }
 .hero-content { position: relative; z-index: 2; max-width: 700px; padding: 5rem 0 3rem; }
 .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--blue-glow); border: 1px solid var(--border); padding: 0.5rem 1.25rem; border-radius: var(--radius-full); font-size: 0.8rem; font-weight: 600; color: var(--blue); margin-bottom: 1.5rem; }
@@ -131,6 +154,8 @@ h1, h2, h3, h4, h5, h6 {
 .car-card:hover .car-card-image img { transform: scale(1.07); }
 .car-card-badge { position: absolute; top: 1rem; left: 1rem; background: var(--blue); color: #fff; padding: 0.3rem 0.8rem; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 .car-card-badge.sold { background: #e74c3c; }
+.car-card-badge.available { background: #16a34a; }
+.car-card-badge.sold, .car-card-badge.available { padding: 0.4rem 1rem; }
 .car-card-body { padding: 1.5rem; }
 .car-card-title { font-family: var(--font-body); font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 0.4rem; }
 .car-card-price { font-size: 1.3rem; font-weight: 700; color: var(--blue); margin-bottom: 1rem; }
@@ -688,4 +713,66 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: uppercase;
   letter-spacing: 4px;
   color: var(--blue-light);
+}
+
+/* ===== Finance Calculator (top-tier) ===== */
+.calculator-form {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 2rem;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.calc-field { min-width: 0; }
+.calc-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.calc-result-item {
+  background: linear-gradient(135deg, var(--blue-glow), var(--bg-secondary));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.calc-result-item:first-child {
+  background: linear-gradient(135deg, #006BB7, #002D72);
+}
+.calc-result-item:first-child .calc-result-value { color: #fff; }
+.calc-result-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.calc-result-item:first-child .calc-result-label { color: rgba(255,255,255,0.85); }
+.calc-result-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.calc-disclaimer {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+@media (max-width: 480px) {
+  .calculator-form { padding: 1.25rem; }
+  .calc-results { grid-template-columns: 1fr 1fr; }
 }

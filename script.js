@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : '<div class="car-card-price">Price on request</div>';
     const badge = status === 'sold'
       ? '<span class="car-card-badge sold">SOLD</span>'
-      : (car.badge ? `<span class="car-card-badge ${car.badge.toLowerCase().replace(/\s+/g,'-')}">${car.badge}</span>` : '');
+      : '<span class="car-card-badge available">AVAILABLE</span>';
     const inquireHref = `${SITE.messenger}?ref=car-${car.id}`;
     const linkBlock = showLink
       ? `<div class="car-card-actions">
