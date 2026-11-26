@@ -551,3 +551,21 @@ h1, h2, h3, h4, h5, h6 {
   .floating-buttons { display: none !important; }
 }
 
+
+/* ===== Videos ===== */
+.video-section-title { margin-top: 3rem; text-align: center; }
+.video-section-title h2 { font-size: clamp(1.4rem,3vw,1.8rem); margin-bottom: .4rem; }
+.video-section-title p { color: var(--text-muted); font-size: .9rem; max-width: 520px; margin: 0 auto; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.video-card { position: relative; border-radius: 14px; overflow: hidden; display: block; box-shadow: 0 4px 14px rgba(0,0,0,.18); background: #000; aspect-ratio: 9/16; transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease; }
+.video-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+.video-card img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .88; transition: opacity .2s ease, transform .3s ease; }
+.video-card:hover img { opacity: 1; transform: scale(1.04); }
+.video-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; color: #fff; background: rgba(0,0,0,.22); transition: background .2s ease; }
+.video-card:hover .video-play { background: rgba(0,0,0,.12); }
+.video-play i { font-size: 2.6rem; color: #fff; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+.video-badge { position: absolute; top: .5rem; left: .5rem; background: rgba(20,26,40,.85); color: #fff; font-size: .68rem; padding: 3px 8px; border-radius: 20px; backdrop-filter: blur(4px); }
+.video-title { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .7rem .7rem; font-size: .8rem; background: linear-gradient(180deg, transparent, rgba(0,0,0,.8)); color: #fff; line-height: 1.35; }
+.videos-caption { text-align: center; color: var(--text-muted); font-size: .85rem; margin-top: 1.5rem; }
+.videos-caption a { color: var(--blue); font-weight: 600; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .video-card:hover img { transform: none; } }
