@@ -11,7 +11,7 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/ecosport-1.webp"],
+      "photos": [],
       "status": "available",
       "badge": "New Look",
       "notes": "2020 EcoSport New Look (red), matic. Fully refreshed."
@@ -25,7 +25,7 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/ecosport-2.webp"],
+      "photos": [],
       "status": "available",
       "badge": "Titanium EcoBoost",
       "notes": "2019 EcoSport Titanium EcoBoost, matic. Restocked & available."
@@ -39,7 +39,7 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/ecosport-1.webp"],
+      "photos": [],
       "status": "available",
       "badge": "Black Edition",
       "notes": "2017 EcoSport Ti Brisbane Black Edition, matic. New clutch & shift fork (LUK) replaced."
@@ -53,7 +53,7 @@
       "transmission": "Manual",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/ecosport-2.webp"],
+      "photos": [],
       "status": "available",
       "badge": "MT Black Edition",
       "notes": "2017 EcoSport Trend MT Black Edition. Available & ready for refresh."
@@ -67,7 +67,7 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/ecosport-1.webp"],
+      "photos": [],
       "status": "available",
       "badge": "New Look",
       "notes": "2019 EcoSport New Look (blue), matic. Fully refreshed."
@@ -81,7 +81,7 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/ecosport-2.webp"],
+      "photos": [],
       "status": "available",
       "badge": "New Look",
       "notes": "2018 EcoSport New Look (silver), matic. Fully refreshed."
@@ -95,7 +95,7 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/focus-1.webp"],
+      "photos": [],
       "status": "available",
       "badge": "S EcoBoost",
       "notes": "2016 Focus S 1.5L EcoBoost Turbo. Restocked & available."
@@ -109,10 +109,10 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/fiesta-1.webp"],
+      "photos": [],
       "status": "available",
       "badge": "Sports",
-      "notes": "2016 Fiesta Sports (red), matic. Fully refreshed."     
+      "notes": "2016 Fiesta Sports (red), matic. Fully refreshed."
     },
     {
       "id": "fiesta-2015-ecoboost",
@@ -123,7 +123,7 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/fiesta-1.webp"],
+      "photos": [],
       "status": "available",
       "badge": "S EcoBoost Turbo",
       "notes": "2015 Fiesta S EcoBoost, turbo-charged, rare color. Restocked."
@@ -137,7 +137,7 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "",
-      "photos": ["images/territory-1.webp"],
+      "photos": [],
       "status": "available",
       "badge": "Titanium",
       "notes": "2022 Territory Titanium (bronze), matic. Restocked."
@@ -151,7 +151,7 @@
       "transmission": "Automatic",
       "fuel": "Diesel",
       "price": "",
-      "photos": ["images/everest-1.webp"],
+      "photos": [],
       "status": "available",
       "badge": "Trend",
       "notes": "2015 Everest Trend (next-gen look), complete keys & papers. Available soon."
@@ -165,7 +165,7 @@
       "transmission": "Automatic",
       "fuel": "Gasoline",
       "price": "285000",
-      "photos": ["images/focus-1.webp"],
+      "photos": [],
       "status": "available",
       "badge": "New Registration",
       "notes": "2013 Focus (Brisbane Brown) with new registration. ₱285,000."

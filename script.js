@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function carImage(car) {
     if (car.photos && car.photos.length) return car.photos[0];
-    return 'images/ranger-1.webp';
+    return '';
   }
 
   function carCardHTML(car, opts) {
@@ -172,10 +172,16 @@ document.addEventListener('DOMContentLoaded', () => {
     return `
       <div class="car-card animate-on-scroll ${status}">
         <div class="car-card-image">
-          <picture>
-            <source srcset="${carImage(car)}" type="image/webp">
-            <img src="${carImage(car).replace(/\.webp$/, '.jpg')}" alt="${car.brand} ${car.model} ${car.year}" loading="lazy">
-          </picture>
+          ${car.photos && car.photos.length
+            ? `<picture>
+                <source srcset="${car.photos[0]}" type="image/webp">
+                <img src="${car.photos[0].replace(/\.webp$/, '.jpg')}" alt="${car.brand} ${car.model} ${car.year}" loading="lazy">
+              </picture>`
+            : `<div class="car-card-image-placeholder">
+                <i class="fas fa-car-side"></i>
+                <span>Photos on request</span>
+                <small>Message us for actual unit photos</small>
+              </div>`}
           ${badge}
         </div>
         <div class="car-card-body">

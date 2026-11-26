@@ -9,3 +9,4 @@ Disallow: /blog/ecosport-resale-value.html
 Disallow: /blog/territory-common-issues.html
 
 Sitemap: https://www.gtacarsph.com/sitemap.xml
+Sitemap: https://www.gtacarsph.com/image-sitemap.xml
