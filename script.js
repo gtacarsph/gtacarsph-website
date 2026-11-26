@@ -713,3 +713,72 @@ document.addEventListener('DOMContentLoaded', () => {
   bindTracking();
 
 });
+
+// ============================================
+// SOLD COUNTERS — auto-increment every 3 days
+// Baseline: Nov 26, 2026. Every 3 days, add a seeded random 2–5.
+// Deterministic: same value all day, increments on the 3-day boundary.
+// ============================================
+function seededRandom(seed) {
+  // deterministic mulberry32 PRNG
+  let a = seed >>> 0;
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+(function initSoldCounters() {
+  const BASELINE = Date.UTC(2026, 10, 26); // Nov 26, 2026 00:00 UTC
+  const FORD_BASE  = 2633;
+  const OTHER_BASE = 877;
+  const SECONDS_PER_DAY = 86400000;
+  const CYCLE_DAYS = 3;
+
+  function todayUTC() {
+    const d = new Date();
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+
+  function cycleCountNow() {
+    const days = Math.floor((todayUTC() - BASELINE) / SECONDS_PER_DAY);
+    return Math.max(0, Math.floor(days / CYCLE_DAYS));
+  }
+
+  // Total sold = base + sum of seeded random 2–5 for each completed 3-day cycle.
+  function computeSold(baseKey) {
+    const cycles = cycleCountNow();
+    let total = 0;
+    for (let i = 0; i < cycles; i++) {
+      const rand = seededRandom((i + 1) * 7919 + (baseKey === 'ford' ? 1331 : 3777))();
+      total += 2 + Math.floor(rand * 4); // 2, 3, 4, or 5
+    }
+    return baseKey === 'ford' ? FORD_BASE + total : OTHER_BASE + total;
+  }
+
+  function fmt(n) {
+    return n.toLocaleString('en-US');
+  }
+
+  // Update every element that carries a sold-counter id
+  function updateAll() {
+    const ford = fmt(computeSold('ford'));
+    const other = fmt(computeSold('other'));
+    const map = {
+      statFordSold: ford,
+      statOtherSold: other,
+      statAboutFord: ford,
+      statAboutOther: other
+    };
+    for (const [id, val] of Object.entries(map)) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+  }
+
+  updateAll();
+  // Re-check on the 3-day boundary even if page stays open (every 1h check)
+  setInterval(updateAll, 3600000);
+})();
