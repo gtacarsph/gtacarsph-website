@@ -52,11 +52,11 @@ def build(u):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} | GTACarsPH - Used Car for Sale San Juan</title>
-<meta name="description" content="Buy {title} from GTACarsPH San Juan. {u.get('fuel','')} / {u.get('transmission','')}. {price}. Financing available. Call 0960-630-3785 or message us.">
+<title>{title} | GTACarsPH - Used Car for Sale Manila</title>
+<meta name="description" content="Buy {title} from GTACarsPH Manila. {u.get('fuel','')} / {u.get('transmission','')}. {price}. Financing available. Call 0960-630-3785 or message us.">
 <link rel="canonical" href="{base_url}/cars/{slug}.html">
 <meta property="og:title" content="{title} | GTACarsPH">
-<meta property="og:description" content="Quality pre-owned {title} in San Juan. Financing available.">
+<meta property="og:description" content="Quality pre-owned {title} in Manila. Financing available.">
 <meta property="og:image" content="{base_url}/{main_photo}">
 <meta property="og:url" content="{base_url}/cars/{slug}.html">
 <meta property="og:type" content="product">
@@ -101,7 +101,7 @@ def build(u):
 
 <section class="page-banner"><div class="container">
   <h1>{title}</h1>
-  <p>GTACarsPH - San Juan, Metro Manila</p>
+  <p>GTACarsPH - Manila, Metro Manila</p>
 </div></section>
 
 <section class="section"><div class="container">
