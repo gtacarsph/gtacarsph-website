@@ -486,3 +486,8 @@ html[data-theme="dark"] .gt-link.active{ color:#fff; }
 /* fix heading whitespace change from span replacement */
 .gt-feature-title{ display:block; }
 
+/* ---------- Catch-all tel touch targets (hero phone, bare links) ---------- */
+a[href^="tel"]:not(.btn):not(.floating-btn):not(.gt-qi-call):not(.sticky-action):not(.gt-mobile-call){
+  display:inline-flex; align-items:center; min-height:44px;
+}
+
