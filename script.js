@@ -440,11 +440,12 @@ document.addEventListener('DOMContentLoaded', () => {
         ? (loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, term))) / (Math.pow(1 + monthlyRate, term) - 1)
         : loanAmount / term;
       const totalPayment = monthlyPayment * term;
-      document.getElementById('calcMonthly').textContent = '₱' + Math.round(monthlyPayment).toLocaleString();
-      document.getElementById('calcDownResult').textContent = '₱' + Math.round(downPayment).toLocaleString();
-      document.getElementById('calcLoanAmount').textContent = '₱' + Math.round(loanAmount).toLocaleString();
-      document.getElementById('calcTotalInterest').textContent = '₱' + Math.round(totalPayment - loanAmount).toLocaleString();
-      document.getElementById('calcTotalPayment').textContent = '₱' + Math.round(totalPayment).toLocaleString();
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('calcMonthly', '₱' + Math.round(monthlyPayment).toLocaleString());
+      set('calcDownResult', '₱' + Math.round(downPayment).toLocaleString());
+      set('calcLoanAmount', '₱' + Math.round(loanAmount).toLocaleString());
+      set('calcTotalInterest', '₱' + Math.round(totalPayment - loanAmount).toLocaleString());
+      set('calcTotalPayment', '₱' + Math.round(totalPayment).toLocaleString());
     }
     calcForm.querySelectorAll('input, select').forEach(el => {
       el.addEventListener('input', calculate);

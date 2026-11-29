@@ -40,31 +40,225 @@
   "seller":{"@type":"AutoDealer","name":"GTACarsPH","url":"https://www.gtacarsph.com","telephone":"+63-960-630-3785","address":{"@type":"PostalAddress","streetAddress":"138 G. Reyes St., Brgy. Balong Bato","addressLocality":"San Juan City","addressRegion":"Metro Manila","postalCode":"1500","addressCountry":"PH"}}
 }
 </script>
+  <link rel="stylesheet" href="../premium.css?v=2">
+  <script src="../premium.js?v=2" defer></script>
 </head>
 <body>
-    <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="../index.html" class="logo">
-        <img src="../logo.jpg?v=4" alt="GTACarsPH Logo" class="logo-img">
-        <span>GTACarsPH</span>
+    
+  <!-- ===== PREMIUM FLOATING NAV (shared) ===== -->
+  <a class="gt-skip-link" href="#main">Skip to content</a>
+  <nav class="gt-nav premium-desktop" aria-label="Main navigation">
+    <div class="gt-nav-inner">
+      <a href="../index.html" class="gt-logo">
+        <img src="../logo.jpg?v=4" alt="GTACarsPH Logo" class="gt-logo-img">
+        <span class="gt-logo-text">GTACarsPH<small>BUY · SELL · REPAIR</small></span>
       </a>
-      <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
-      <ul class="nav-links" id="navMenu">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../cars-for-sale.html" class="active">Buy a Car</a></li>
-        <li><a href="../sell-car.html">Sell Your Car</a></li>
-        <li><a href="../financing.html">Financing</a></li>
-        <li><a href="../ford-repair.html">Ford Repair</a></li>
-        <li><a href="../happy-customers.html">Happy Customers</a></li>
-        <li><a href="../automotive-guides.html">Automotive Guides</a></li>
-        <li><a href="../vlogs/">Vlogs &amp; Stories</a></li>
-        <li><a href="../about.html">About Us</a></li>
-        <li><a href="../contact.html" class="nav-cta">Contact</a></li>
+      <ul class="gt-links" role="menubar">
+        <li class="gt-item">
+          <a class="gt-link" href="../index.html">Home</a>
+        </li>
+        <li class="gt-item">
+          <a class="gt-link active" href="../cars-for-sale.html" aria-haspopup="true">Buy a Car <i class="fas fa-chevron-down chev"></i></a>
+          <div class="gt-panel" role="menu">
+      <div class="gt-mega-wrap">
+        <div class="gt-mega-col">
+          <div class="gt-mega-head"><i class="fas fa-car"></i> Browse Vehicles</div>
+          <ul class="gt-mega-list">
+            <li><a href="../cars-for-sale.html"><i class="fas fa-car me-1" style="width:16px;color:var(--gt-pink)"></i> All Available Cars</a></li>
+            <li><a href="../cars-for-sale.html#newly-arrived"><i class="fas fa-clock me-1" style="width:16px;color:var(--gt-pink)"></i> Newly Arrived</a></li>
+            <li><a href="../sold-vehicles.html"><i class="fas fa-tag me-1" style="width:16px;color:var(--gt-pink)"></i> Recently Sold</a></li>
+            <li><a href="../gallery.html"><i class="fas fa-images me-1" style="width:16px;color:var(--gt-pink)"></i> Gallery</a></li>
+          </ul>
+          <div class="gt-mega-head"><i class="fas fa-layer-group"></i> Shop by Model</div>
+          <ul class="gt-mega-list">
+            <li><a href="../cars/ford-ecosport-2017.html">Ford EcoSport</a></li>
+            <li><a href="../cars/ford-territory-titanium-2022.html">Ford Territory</a></li>
+            <li><a href="../cars/ford-everest-trend-2015.html">Ford Everest</a></li>
+            <li><a href="../cars-for-sale.html">All Ford Models</a></li>
+          </ul>
+        </div>
+        <div class="gt-mega-col">
+          <div class="gt-mega-head"><i class="fas fa-handshake"></i> Buying Assistance</div>
+          <ul class="gt-mega-list">
+            <li><a href="../financing.html"><i class="fas fa-file-invoice me-1" style="width:16px;color:var(--gt-pink)"></i> Financing</a><small>In-house &amp; bank loans</small></li>
+            <li><a href="../automotive-guides.html"><i class="fas fa-book me-1" style="width:16px;color:var(--gt-pink)"></i> Buying Guides</a><small>Checklists you can trust</small></li>
+            <li><a href="../sold-vehicles.html"><i class="fas fa-truck me-1" style="width:16px;color:var(--gt-pink)"></i> Nationwide Delivery</a><small>Island-wide</small></li>
+            <li><a href="../contact.html"><i class="fas fa-calendar-check me-1" style="width:16px;color:var(--gt-pink)"></i> Schedule Test Drive</a></li>
+          </ul>
+        </div>
+        <div class="gt-mega-divider"></div>
+        
+        <a class="gt-feature" href="../cars/ford-ecosport-new-look-2020.html">
+          <img class="gt-feature-img" src="../images/ford-ecosport-2020-trend-ruby-red-new-arrival.webp" alt="Ford EcoSport New Look 2020" loading="lazy">
+          <div class="gt-feature-body">
+            <span class="vt">FEATURED VEHICLE</span>
+            <h4>Ford EcoSport New Look 2020</h4>
+            
+            <span class="avail">&#9679; Available now</span>
+            <span class="gt-feature-cta">View Vehicle <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+        </li>
+        <li class="gt-item">
+          <a class="gt-link" href="../sell-car.html" aria-haspopup="true">Sell a Car <i class="fas fa-chevron-down chev"></i></a>
+          <div class="gt-panel gt-dropdown" role="menu">
+      <ul class="gt-dd-list">
+        <li><a href="../sell-car.html"><span class="gt-ic"><i class="fas fa-car"></i></span><div>Sell Your Car<small>Quick, fair value</small></div></a></li>
+        <li><a href="../sell-car.html#appraisal"><span class="gt-ic"><i class="fas fa-search-dollar"></i></span><div>Request Cash Offer<small>Appraisal in 24h</small></div></a></li>
+        <li><a href="../sell-car.html#trade"><span class="gt-ic"><i class="fas fa-exchange-alt"></i></span><div>Trade-In<small>Upgrade your ride</small></div></a></li>
+        <li><a href="../sell-car.html#how"><span class="gt-ic"><i class="fas fa-list-check"></i></span><div>How It Works<small>3 simple steps</small></div></a></li>
       </ul>
+      <a href="../sell-car.html#appraisal" class="gt-feature-cta" style="display:block;text-align:center;margin:12px;padding:12px;text-decoration:none">Get an Appraisal</a>
+    </div>
+        </li>
+        <li class="gt-item">
+          <a class="gt-link" href="../ford-repair.html" aria-haspopup="true">Ford Repair <i class="fas fa-chevron-down chev"></i></a>
+          <div class="gt-panel" role="menu">
+      <div class="gt-mega-wrap">
+        <div class="gt-mega-col">
+          <div class="gt-mega-head"><i class="fas fa-wrench"></i> Repair by Model</div>
+          <ul class="gt-mega-list">
+            <li><a href="../ford-repair.html">EcoSport</a></li>
+            <li><a href="../ford-repair.html">Fiesta</a></li>
+            <li><a href="../ford-repair.html">Focus</a></li>
+            <li><a href="../ford-repair.html">Territory</a></li>
+            <li><a href="../ford-repair.html">Ranger &amp; Everest</a></li>
+          </ul>
+        </div>
+        <div class="gt-mega-col">
+          <div class="gt-mega-head"><i class="fas fa-microchip"></i> Repair Services</div>
+          <ul class="gt-mega-list">
+            <li><a href="../ford-repair.html#diagnostics"><i class="fas fa-stethoscope me-1" style="width:16px;color:var(--gt-pink)"></i> Ford Diagnostics</a></li>
+            <li><a href="../ford-repair.html#trans"><i class="fas fa-cogs me-1" style="width:16px;color:var(--gt-pink)"></i> Transmission / DPS6</a></li>
+            <li><a href="../ford-repair.html#engine"><i class="fas fa-tachometer-alt me-1" style="width:16px;color:var(--gt-pink)"></i> Engine Overhaul</a></li>
+            <li><a href="../ford-repair.html#ecu"><i class="fas fa-microchip me-1" style="width:16px;color:var(--gt-pink)"></i> ECU / ABS / TCM</a></li>
+            <li><a href="../ford-repair.html#pms"><i class="fas fa-shield-alt me-1" style="width:16px;color:var(--gt-pink)"></i> Preventive Maintenance</a></li>
+          </ul>
+        </div>
+        <div class="gt-mega-divider"></div>
+        <div class="gt-mega-media">
+          <img src="../images/video-focus-pms.webp" alt="Ford repair workshop" loading="lazy">
+          <div class="overlay">Independent Ford specialists<br><a href="../book-repair.html" style="color:#fff;text-decoration:underline;font-size:.8rem">Book a Repair &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+        </li>
+        <li class="gt-item">
+          <a class="gt-link" href="../vlogs/" aria-haspopup="true">Explore <i class="fas fa-chevron-down chev"></i></a>
+          <div class="gt-panel" role="menu">
+      <div class="gt-mega-wrap">
+        <div class="gt-mega-col">
+          <div class="gt-mega-head"><i class="fas fa-users"></i> Customer Experiences</div>
+          <ul class="gt-mega-list">
+            <li><a href="../happy-customers.html"><i class="fas fa-smile me-1" style="width:16px;color:var(--gt-pink)"></i> Happy Customers</a></li>
+            <li><a href="../customer-reviews.html"><i class="fas fa-star me-1" style="width:16px;color:var(--gt-pink)"></i> Customer Reviews</a></li>
+            <li><a href="../sold-vehicles.html"><i class="fas fa-tag me-1" style="width:16px;color:var(--gt-pink)"></i> Sold Vehicles</a></li>
+          </ul>
+        </div>
+        <div class="gt-mega-col">
+          <div class="gt-mega-head"><i class="fas fa-newspaper"></i> Vlogs &amp; Stories</div>
+          <ul class="gt-mega-list">
+            <li><a href="../vlogs/"><i class="fas fa-play me-1" style="width:16px;color:var(--gt-pink)"></i> Latest Vlogs</a></li>
+            <li><a href="../vlogs/"><i class="fas fa-car me-1" style="width:16px;color:var(--gt-pink)"></i> Car Reviews</a></li>
+            <li><a href="../automotive-guides.html"><i class="fas fa-book me-1" style="width:16px;color:var(--gt-pink)"></i> Automotive Guides</a></li>
+          </ul>
+          <div class="gt-mega-head"><i class="fas fa-building"></i> About</div>
+          <ul class="gt-mega-list">
+            <li><a href="../about.html">About GTACarsPH</a></li>
+            <li><a href="../contact.html">Contact &amp; Location</a></li>
+          </ul>
+        </div>
+        <div class="gt-mega-divider"></div>
+        
+      </div>
+    </div>
+        </li>
+      </ul>
+      <button class="gt-inquire" aria-haspopup="dialog" aria-expanded="false"><i class="fas fa-comments"></i> Inquire Now</button>
     </div>
   </nav>
+  <!-- ===== MOBILE BAR ===== -->
+  <header class="gt-mobilebar">
+    <a href="../index.html" class="gt-logo"><img src="../logo.jpg?v=4" alt="GTACarsPH Logo" class="gt-logo-img"><span class="gt-logo-text">GTACarsPH<small>BUY · SELL · REPAIR</small></span></a>
+    <a href="tel:+639606303785" class="gt-mobile-call" aria-label="Call GTACarsPH"><i class="fas fa-phone"></i></a>
+    <button class="gt-toggle" data-drawer-open aria-label="Open menu" aria-haspopup="true" aria-controls="gtDrawer"><span></span><span></span><span></span></button>
+  </header>
+  
+    <div id="gtInquirePanel" class="gt-inquire-panel" role="dialog" aria-label="Inquire now">
+      <h3>How can we help?</h3>
+      <p class="qi-sub">Choose how you'd like to reach us.</p>
+      <ul class="gt-qi-list">
+        <li><a href="../cars-for-sale.html"><span class="qi-ic"><i class="fas fa-car"></i></span> Buy a Car</a></li>
+        <li><a href="../ford-repair.html"><span class="qi-ic"><i class="fas fa-wrench"></i></span> Book Ford Repair</a></li>
+        <li><a href="../sell-car.html"><span class="qi-ic"><i class="fas fa-tag"></i></span> Sell My Car</a></li>
+        <li><a href="../financing.html"><span class="qi-ic"><i class="fas fa-file-invoice"></i></span> Ask About Financing</a></li>
+      </ul>
+      <div class="gt-qi-divider"></div>
+      <a href="https://m.me/GTACARSPH" target="_blank" rel="noopener" class="gt-qi-call"><i class="fab fa-facebook-messenger"></i> Message GTACarsPH</a>
+      <div style="height:8px"></div>
+      <a href="tel:+639606303785" class="gt-qi-call" style="background:linear-gradient(135deg,var(--gt-navy),var(--gt-blue))"><i class="fas fa-phone"></i> Call GTACarsPH</a>
+    </div>
+  
+    <div id="gtDrawer" class="gt-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
+      <div class="gt-drawer-head">
+        <a href="../index.html" class="logo"><img src="../logo.jpg?v=4" alt="GTACarsPH Logo" class="gt-logo-img"></a>
+        <button class="gt-drawer-close" data-drawer-close aria-label="Close menu"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="gt-drawer-body">
+        <!-- Buy a Car -->
+        <div class="gt-drawer-cat">
+          <button class="gt-drawer-cat-btn" aria-haspopup="true"><span class="dc-ic"><i class="fas fa-car"></i></span> Buy a Car <i class="fas fa-chevron-down chev"></i></button>
+          <ul class="gt-drawer-sub">
+            <li><a href="../cars-for-sale.html">All Available Cars<small>Real units, real prices</small></a></li>
+            <li><a href="../sold-vehicles.html">Recently Sold<small>Delivered vehicles</small></a></li>
+            <li><a href="../financing.html">Financing<small>Loans made easy</small></a></li>
+            <li><a href="../automotive-guides.html">Buying Guides<small>Checklists you trust</small></a></li>
+          </ul>
+        </div>
+        <!-- Sell a Car -->
+        <div class="gt-drawer-cat">
+          <button class="gt-drawer-cat-btn" aria-haspopup="true"><span class="dc-ic"><i class="fas fa-tag"></i></span> Sell a Car <i class="fas fa-chevron-down chev"></i></button>
+          <ul class="gt-drawer-sub">
+            <li><a href="../sell-car.html">Sell Your Car<small>Quick, fair value</small></a></li>
+            <li><a href="../sell-car.html#appraisal">Request Cash Offer</a></li>
+            <li><a href="../sell-car.html#trade">Trade-In</a></li>
+          </ul>
+        </div>
+        <!-- Ford Repair -->
+        <div class="gt-drawer-cat">
+          <button class="gt-drawer-cat-btn" aria-haspopup="true"><span class="dc-ic"><i class="fas fa-wrench"></i></span> Ford Repair <i class="fas fa-chevron-down chev"></i></button>
+          <ul class="gt-drawer-sub">
+            <li><a href="../ford-repair.html">Repair Services<small>A to Z Ford care</small></a></li>
+            <li><a href="../ford-repair.html#trans">Transmission / DPS6</a></li>
+            <li><a href="../ford-repair.html#ecu">ECU / ABS / TCM</a></li>
+            <li><a href="../ford-repair.html#pms">Preventive Maintenance</a></li>
+            <li><a href="../book-repair.html">Book Ford Repair</a></li>
+          </ul>
+        </div>
+        <!-- Explore -->
+        <div class="gt-drawer-cat">
+          <button class="gt-drawer-cat-btn" aria-haspopup="true"><span class="dc-ic"><i class="fas fa-compass"></i></span> Explore <i class="fas fa-chevron-down chev"></i></button>
+          <ul class="gt-drawer-sub">
+            <li><a href="../happy-customers.html">Happy Customers<small>Real stories</small></a></li>
+            <li><a href="../customer-reviews.html">Reviews</a></li>
+            <li><a href="../sold-vehicles.html">Sold Vehicles</a></li>
+            <li><a href="../vlogs/">Vlogs &amp; Stories<small>New!</small></a></li>
+            <li><a href="../about.html">About Us</a></li>
+          </ul>
+        </div>
+        <a href="../index.html" class="gt-drawer-simple"><i class="fas fa-home"></i> Home</a>
+        <a href="../contact.html" class="gt-drawer-cta"><i class="fas fa-comments"></i> Contact Us</a>
+      </div>
+      <div class="gt-drawer-foot">
+        <a href="https://m.me/GTACARSPH" target="_blank" rel="noopener"><i class="fab fa-facebook-messenger"></i> Messenger</a>
+        <a href="tel:+639606303785"><i class="fas fa-phone"></i> 0960 630 3785</a>
+      </div>
+    </div>
+  <div id="gtBackdrop" class="gt-backdrop"></div>
 
-<section class="page-banner"><div class="container">
+<section id="main" class="page-banner"><div class="container">
   <h1>Used Ford Territory Titanium 2022 for Sale</h1>
   <p>GTACarsPH - Trusted Used Ford Dealer &amp; Independent Ford Specialist in Manila</p>
 </div></section>
@@ -160,7 +354,7 @@
   <div class="footer-bottom-links"><a href="../privacy-policy.html">Privacy Policy</a><a href="../sitemap.xml">Sitemap</a></div>
 </div></div></footer>
 
-<script src="../script.js?v=18"></script>
+<script src="../script.js?v=19"></script>
 <div class="sticky-action-bar">
   <a href="tel:+639606303785" class="sticky-action sticky-call" data-tracking="call"><i class="fas fa-phone"></i><span>Call</span></a>
   <a href="https://m.me/GTACARSPH" target="_blank" class="sticky-action sticky-msg" data-tracking="messenger"><i class="fab fa-facebook-messenger"></i><span>Messenger</span></a>

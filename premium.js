@@ -1,0 +1,206 @@
+/* ============================================================
+   GTACarsPH — PREMIUM NAVIGATION SYSTEM
+   Animated indicator · mega menus · mobile drawer · inquire dialog
+   Keyboard + focus + reduced-motion + touch aware.
+   Load AFTER the nav markup is present. Idempotent (safe re-init).
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var root = 'data-gt-nav';   // attribute on the nav/root element
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') { fn(); }
+    else { document.addEventListener('DOMContentLoaded', fn); }
+  }
+
+  /* ---- Animated active/hover indicator ---- */
+  function initIndicator(nav) {
+    var row = nav.querySelector('.gt-links');
+    var ua = function () {
+      var u = document.createElement('span');
+      u.className = 'gt-indicator';
+      u.setAttribute('aria-hidden', 'true');
+      return u;
+    };
+    var ink = ua();
+    row.appendChild(ink);
+    // met: '.active' is set by the build generator per-page.
+    var active = row.querySelector('.gt-link.active');
+    var apply = function (el) {
+      if (!el) { ink.style.visibility = 'hidden'; return; }
+      var r = el.getBoundingClientRect();
+      var or = row.getBoundingClientRect();
+      ink.style.visibility = 'visible';
+      ink.style.width = r.width + 'px';
+      ink.style.transform = 'translateX(' + (r.left - or.left) + 'px)';
+    };
+    // Hover: move indicator to hovered link; leave: back to active
+    row.querySelectorAll('.gt-link').forEach(function (l) {
+      l.addEventListener('mouseenter', function () { apply(l); });
+    });
+    nav.addEventListener('mouseleave', function () { if (!active) { ink.style.visibility = 'hidden'; } else { apply(active); } });
+    if (active) apply(active);
+    if (!active) { ink.style.visibility = 'hidden'; }
+    window.addEventListener('resize', function () { apply(active); });
+    return { setActive: apply };
+  }
+
+  /* ---- Open/close helpers ---- */
+  function closeAllMenus(nav) {
+    nav.querySelectorAll('.gt-item.open').forEach(function (i) { i.classList.remove('open'); });
+    var bp = document.getElementById('gtBackdrop');
+    if (bp) { bp.classList.remove('open'); bp.classList.remove('inquire-blur'); }
+    var ip = document.getElementById('gtInquirePanel');
+    if (ip) { ip.classList.remove('open'); }
+    var dl = document.querySelector('.gt-drawer.open');
+    if (dl) { dl.classList.remove('open'); document.body.classList.remove('gt-noscroll'); var t = document.querySelector('.gt-toggle, .gt-drawer, [data-drawer-close]'); }
+  }
+
+  function openMenu(item, nav) {
+    closeAllMenus(nav);
+    item.classList.add('open');
+    var bp = document.getElementById('gtBackdrop');
+    if (bp) { bp.classList.add('open'); }
+  }
+
+  function initMegaMenus(nav) {
+    nav.querySelectorAll('.gt-item').forEach(function (item) {
+      var link = item.querySelector('.gt-link');
+      if (!link || link.getAttribute('data-no-menu') === 'true') return;
+      var hasPanel = item.querySelector('.gt-panel');
+      // Toggle on click (works for touch + keyboard + mouse)
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (item.classList.contains('open')) { closeAllMenus(nav); }
+        else { openMenu(item, nav); }
+      });
+      // Keep focus within the open panel (Escape to close)
+      link.setAttribute('aria-expanded', 'false');
+      item.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { closeAllMenus(nav); link.focus(); }
+        });
+      });
+      if (hasPanel) { link.setAttribute('aria-haspopup', 'true'); }
+    });
+    // Clicking a child link in a dropdown navigates normally (default) — fine.
+  }
+
+  /* ---- Inquire dialog ---- */
+  function initInquire(nav) {
+    var btn = nav.querySelector('.gt-inquire');
+    var ip = document.getElementById('gtInquirePanel');
+    if (!btn || !ip) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = ip.classList.contains('open');
+      closeAllMenus(nav);
+      if (!open) {
+        ip.classList.add('open');
+        var bp = document.getElementById('gtBackdrop');
+        if (bp) { bp.classList.add('open'); bp.classList.add('inquire-blur'); }
+        btn.setAttribute('aria-expanded', 'true');
+      } else { btn.setAttribute('aria-expanded', 'false'); }
+    });
+    // Escape closes
+    [btn, ...ip.querySelectorAll('a')].forEach(function (el) {
+      el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAllMenus(nav); btn.focus(); } });
+    });
+  }
+
+  /* ---- Mobile drawer ---- */
+  function initMobile(nav) {
+    var toggles = document.querySelectorAll('[data-drawer-open]');
+    var closeBtns = document.querySelectorAll('[data-drawer-close]');
+    var body = document.body;
+    toggles.forEach(function (t) {
+      t.setAttribute('aria-expanded', 'false');
+      t.setAttribute('aria-controls', 'gtDrawer');
+      t.addEventListener('click', function () {
+        var dl = document.getElementById('gtDrawer');
+        if (!dl) return;
+        var opening = !dl.classList.contains('open');
+        closeAllMenus(nav);
+        if (opening) { dl.classList.add('open'); body.classList.add('gt-noscroll'); t.setAttribute('aria-expanded','true'); }
+        else { dl.classList.remove('open'); body.classList.remove('gt-noscroll'); t.setAttribute('aria-expanded','false'); }
+      });
+    });
+    closeBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var dl = document.getElementById('gtDrawer');
+        if (dl) { dl.classList.remove('open'); body.classList.remove('gt-noscroll'); }
+        var t = document.querySelector('[data-drawer-open]'); if (t) { t.setAttribute('aria-expanded','false'); t.focus(); }
+      });
+    });
+    // Accordion categories in drawer
+    document.querySelectorAll('.gt-drawer-cat').forEach(function (cat) {
+      var btn = cat.querySelector('.gt-drawer-cat-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var was = cat.classList.contains('open');
+        // close others
+        document.querySelectorAll('.gt-drawer-cat.open').forEach(function (o) { if (o !== cat) { o.classList.remove('open'); } });
+        if (was) { cat.classList.remove('open'); } else { cat.classList.add('open'); }
+      });
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    // Escape / focus management
+    document.getElementById('gtDrawer').addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var dl = document.getElementById('gtDrawer');
+        dl.classList.remove('open'); body.classList.remove('gt-noscroll');
+        var t = document.querySelector('[data-drawer-open]'); if (t) { t.setAttribute('aria-expanded','false'); t.focus(); }
+      }
+    });
+  }
+
+  /* ---- Backdrop click = close everything ---- */
+  function initBackdrop(nav) {
+    var bp = document.getElementById('gtBackdrop');
+    if (!bp) return;
+    bp.addEventListener('click', function () { closeAllMenus(nav); });
+  }
+
+  /* ---- Scroll-aware compact _style_ (capsule stays; we just update class + body padding fallback) ---- */
+  function initScroll(nav) {
+    var onScroll = function () {
+      var y = window.scrollY || document.documentElement.scrollTop;
+      if (y > 24) { nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---- Outside click closes mega/inquire (clicking elsewhere) ---- */
+  function initOutside(nav) {
+    document.addEventListener('click', function (e) {
+      // Ignore clicks that belong to the premium chrome itself:
+      // desktop nav, mobile bar, drawer, inquire panel, toggle, drawer toggles.
+      if (e.target.closest('.gt-nav, .gt-mobilebar, #gtDrawer, #gtInquirePanel, #gtBackdrop, [data-drawer-open], [data-drawer-close]')) {
+        return;
+      }
+      closeAllMenus(nav);
+    });
+  }
+
+  ready(function () {
+    // Handle multiple nav instances (desktop + mobilebar share ids via data attr)
+    var navs = document.querySelectorAll('.gt-nav');
+    navs.forEach(function (nav) {
+      initScroll(nav);          // scroll class
+      if (nav.querySelector('.gt-links')) {
+        initIndicator(nav);     // animated indicator (desktop)
+        initMegaMenus(nav);     // mega dropdowns
+      }
+      initInquire(nav);
+      initBackdrop(nav);
+    });
+    initMobile(document.querySelector('.gt-nav') || document);
+    initOutside(document.querySelector('.gt-nav') || document);
+    // Global Escape anywhere closes everything
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeAllMenus(document.querySelector('.gt-nav') || document); }
+    });
+  });
+})();
