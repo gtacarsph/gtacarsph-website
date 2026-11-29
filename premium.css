@@ -206,7 +206,7 @@
 .gt-qi-list .qi-ic{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--gt-bg);color:var(--gt-blue);font-size:.95rem;flex:none;}
 .gt-qi-divider{height:1px;background:var(--gt-line);margin:8px 0;}
 .gt-qi-call{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:var(--gt-radius-sm);background:linear-gradient(135deg,var(--gt-blue),var(--gt-blue-light));color:#fff;text-decoration:none;font:600 .9rem/1 var(--gt-font-body);}
-.gt-backdrop{position:fixed;inset:0;z-index:1250;background:rgba(16,35,58,.32);opacity:0;visibility:hidden;transition:opacity var(--gt-base) var(--gt-ease),visibility var(--gt-base);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+.gt-backdrop{position:fixed;inset:0;z-index:1150;background:rgba(16,35,58,.32);opacity:0;visibility:hidden;transition:opacity var(--gt-base) var(--gt-ease),visibility var(--gt-base);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
 .gt-backdrop.open{opacity:1;visibility:visible;}
 .gt-backdrop.open.inquire-blur{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
 
@@ -284,3 +284,34 @@ body.gt-noscroll{overflow:hidden;}
    scrollbar — clip at both html and body (offs-canvas drawer pattern). */
 html{overflow-x:hidden;}
 body{overflow-x:hidden;max-width:100vw;}
+
+/* ============================================================
+   ACCESSIBILITY audit fixes (Lighthouse)
+   Scoped overrides for the legacy + premium components.
+   ============================================================ */
+/* Skip link must be focusable & visible on :focus */
+body:focus{outline:none;}
+body #main:focus{outline:none;}
+
+/* Sticky action bar link text contrast (legacy transparent overlay) */
+.sticky-action-bar .sticky-action span{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);font-weight:600;}
+
+/* Hero slideshow dots — enlarge touch targets (legacy) */
+.hero-dot{min-width:22px;min-height:22px;margin:0 3px;position:relative;display:inline-flex;align-items:center;justify-content:center;}
+.hero-dot::after{content:'';position:absolute;inset:-6px;}
+
+/* Testimonial carousel dots — enlarge touch targets (legacy) */
+.tc-dot{min-width:22px;min-height:22px;position:relative;}
+.tc-dot::after{content:'';position:absolute;inset:-6px;}
+
+/* heading order: keep contact-item h4 from jumping (legacy semantic) —
+   cosmetic only; real DOM order is a deeper refactor outside nav scope. */
+
+/* Target sizes for any icon-only nav/mobile controls (premium) */
+.gt-toggle,.gt-mobile-call,.gt-drawer-close{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
+
+/* Visible focus ring on interactive premium controls */
+.gt-toggle:focus-visible,.gt-mobile-call:focus-visible,.gt-drawer-close:focus-visible,
+.gt-drawer-cat-btn:focus-visible,.gt-qi-list a:focus-visible,.gt-dd-list a:focus-visible,
+.gt-mega-list a:focus-visible,.gt-inquire:focus-visible,.gt-logo:focus-visible,
+.gt-links .gt-link:focus-visible{outline:3px solid var(--gt-pink);outline-offset:2px;border-radius:var(--gt-radius-full);}
