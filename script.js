@@ -166,6 +166,14 @@ document.addEventListener('DOMContentLoaded', () => {
     return '';
   }
 
+  function carSlug(car) {
+    return (car.brand + ' ' + car.model + ' ' + (car.year||'')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  }
+
+  function carPermalink(car) {
+    return `/cars/${carSlug(car)}.html`;
+  }
+
   function carCardHTML(car, opts) {
     const { showLink = true } = opts || {};
     const status = car.status || 'available';
@@ -177,9 +185,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const badge = status === 'sold'
       ? '<span class="car-card-badge sold">SOLD</span>'
       : '<span class="car-card-badge available">AVAILABLE</span>';
+    const permalink = carPermalink(car);
     const inquireHref = `${SITE.messenger}?ref=car-${car.id}`;
     const linkBlock = showLink
       ? `<div class="car-card-actions">
+            <a href="${permalink}" class="btn btn-outline-gold btn-sm"><i class="fas fa-eye"></i> View Details</a>
             <a href="${inquireHref}" target="_blank" class="btn btn-primary btn-sm" data-inquire="${car.id}"><i class="fab fa-facebook-messenger"></i> Inquire</a>
             <a href="tel:${SITE.phone}" class="btn btn-secondary btn-sm"><i class="fas fa-phone"></i> Call</a>
           </div>`
@@ -188,10 +198,10 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="car-card animate-on-scroll ${status}">
         <div class="car-card-image">
           ${car.photos && car.photos.length
-            ? `<picture>
+            ? `<a href="${permalink}"><picture>
                 <source srcset="${car.photos[0]}" type="image/webp">
-                <img src="${car.photos[0].replace(/\.webp$/, '.jpg')}" alt="${car.brand} ${car.model} ${car.year}" loading="lazy">
-              </picture>`
+                <img src="${car.photos[0].replace(/\.webp$/, '.jpg')}" alt="${car.brand} ${car.model} ${car.year} - GTACarsPH" loading="lazy">
+              </picture></a>`
             : `<div class="car-card-image-placeholder">
                 <i class="fas fa-car-side"></i>
                 <span>Photos on request</span>
@@ -200,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${badge}
         </div>
         <div class="car-card-body">
-          <h3 class="car-card-title">${car.brand || ''} ${car.model || ''} ${car.year || ''}</h3>
+          <h3 class="car-card-title"><a href="${permalink}">${car.brand || ''} ${car.model || ''} ${car.year || ''}</a></h3>
           ${priceHTML}
           <div class="car-card-specs">
             ${car.year ? `<span class="car-card-spec"><i class="fas fa-calendar"></i> ${car.year}</span>` : ''}
