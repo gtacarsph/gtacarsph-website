@@ -1,0 +1,175 @@
+/* ============================================================
+   GTACarsPH — PREMIUM CONTENT DESIGN SYSTEM (v1)
+   Modern · Sleek · Elegant   (Tailwind-modern aesthetic)
+   Applied as an override layer on top of styles.css.
+   Scoped so it never conflicts with legacy classes.
+   Load AFTER styles.css && premium.css.
+   ============================================================ */
+
+/* ---------- Base polish ---------- */
+:root{
+  --pc-primary:#002D72; --pc-primary2:#006BB7; --pc-sky:#10a0e0;
+  --pc-pink:#f00070; --pc-grad:linear-gradient(120deg,var(--pc-primary2) 0%,var(--pc-sky) 55%,var(--pc-pink) 120%);
+  --pc-grad-soft:linear-gradient(120deg,rgba(0,107,183,.12),rgba(16,160,224,.10));
+  --pc-ink:#0b1530; --pc-card:rgba(255,255,255,.92);
+  --pc-ring:1px solid rgba(0,45,114,.08);
+  --pc-ease:cubic-bezier(.22,1,.36,1);
+}
+
+section, .section{ position:relative; }
+
+/* Subtle premium texture behind content sections */
+.section::before,
+.hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    radial-gradient(circle at 85% 12%, rgba(0,107,183,.06), transparent 42%),
+    radial-gradient(circle at 8% 88%, rgba(240,0,112,.05), transparent 40%);
+}
+
+/* ---------- Section headers ---------- */
+.section-header{ position:relative; z-index:1; }
+.section-label{
+  letter-spacing:4px; font-size:.72rem; font-weight:800; text-transform:uppercase;
+  background:var(--pc-grad-soft); color:var(--pc-brand,var(--pc-primary2));
+  padding:.55rem 1.1rem; border-radius:999px; border:1px solid rgba(0,107,183,.16);
+  display:inline-flex; align-items:center; gap:.5rem;
+}
+.section-label::before{ content:"◆"; font-size:.5rem; color:var(--pc-pink); }
+.centered .section-label{ margin-bottom:1rem; }
+.section-title{
+  font:800 clamp(1.9rem,3.4vw,3rem)/1.08 var(--font-heading);
+  letter-spacing:-.01em; color:var(--pc-ink);
+}
+.section-title .gold-text{
+  background:var(--pc-grad); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent; font-weight:800;
+}
+.section-divider{ height:4px; border-radius:2px; background:var(--pc-grad); width:64px; }
+
+/* ---------- Buttons ---------- */
+.btn{ border-radius:14px; font-weight:700; letter-spacing:.2px; position:relative; overflow:hidden; }
+.btn-primary{
+  background:linear-gradient(120deg,var(--pc-primary) 0%,var(--pc-primary2) 60%,var(--pc-sky) 130%);
+  box-shadow:0 12px 28px -8px rgba(0,107,183,.55);
+}
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 36px -10px rgba(0,107,183,.65); }
+.btn-primary::after{
+  content:""; position:absolute; top:0; left:-80%; width:60%; height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-24deg); transition:left .7s var(--pc-ease);
+}
+.btn-primary:hover::after{ left:130%; }
+.btn-secondary,.btn-outline-gold{
+  background:rgba(255,255,255,.7); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border:1.5px solid rgba(0,107,183,.35); color:var(--pc-primary);
+}
+.btn-secondary:hover,.btn-outline-gold:hover{ border-color:var(--pc-sky); background:var(--pc-grad-soft); }
+
+/* ---------- Cards: refined, glassy, elevated ---------- */
+.car-card, .feature-card, .service-card, .form-card, .testimonial-card{
+  background:var(--pc-card); border-radius:20px; border:var(--pc-ring);
+  box-shadow:0 1px 2px rgba(16,21,58,.04),0 12px 32px -16px rgba(16,21,58,.12);
+  overflow:hidden; position:relative;
+}
+.car-card::before,.feature-card::before,.service-card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:3px;
+  background:var(--pc-grad); opacity:0; transition:opacity .35s var(--pc-ease);
+}
+.car-card:hover,.feature-card:hover,.service-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 2px 4px rgba(16,21,58,.05),0 28px 60px -24px rgba(0,45,114,.35);
+  border-color:rgba(0,107,183,.22);
+}
+.car-card:hover::before,.feature-card:hover::before,.service-card:hover::before{ opacity:1; }
+
+.car-card-image{ height:230px; }
+.car-card-badge{
+  border-radius:10px; font-weight:800; letter-spacing:1px; padding:.4rem .9rem;
+  box-shadow:0 6px 16px -4px rgba(0,0,0,.35); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+}
+.car-card-badge.available{ background:linear-gradient(120deg,#059669,#34d399); }
+.car-card-badge.sold{ background:linear-gradient(120deg,#dc2626,#f87171); }
+.car-card-price{ font-size:1.45rem; background:var(--pc-grad); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
+.feature-card,.service-card{ border-radius:22px; padding:2.2rem; }
+.service-card{ border-radius:22px; }
+.service-card h3,.feature-card h3{ font-family:var(--font-heading); font-weight:800; }
+.service-card .service-icon,.feature-card .feature-icon{
+  border-radius:16px; box-shadow:0 8px 20px -8px rgba(0,107,183,.5); margin-bottom:.2rem;
+}
+
+/* ---------- Hero: cinematic ---------- */
+.hero{ background:#fff; }
+.hero-content{ z-index:2; }
+.hero-badge{
+  border-radius:12px; background:rgba(255,255,255,.7); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border:1px solid rgba(0,107,183,.2); box-shadow:0 8px 24px -12px rgba(0,45,114,.3); font-weight:700;
+}
+.hero-title{ font-weight:900; letter-spacing:-.01em; }
+.hero-title .gold-text{ background:var(--pc-grad); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.hero-description{ color:#3a4a60; }
+.hero-stats{ border-top:1px solid rgba(0,45,114,.1); gap:2.5rem; }
+.hero-stat-value{
+  font-size:2.15rem; background:var(--pc-grad); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; font-weight:900;
+}
+.hero-stat-label{ font-weight:600; letter-spacing:.3px; }
+.hero-dot{ background:rgba(0,45,114,.25); backdrop-filter:blur(2px); }
+.hero-dot.active{ background:var(--pc-grad); width:26px; border-radius:4px; }
+
+/* ---------- Stats bar ---------- */
+.stats-bar{
+  background:linear-gradient(120deg,#002D72 0%,#005ba8 55%,#0b6fb3 130%);
+  border-radius:24px; box-shadow:0 24px 60px -24px rgba(0,45,114,.6); position:relative; overflow:hidden;
+}
+.stats-bar::after{
+  content:""; position:absolute; top:-60%; right:-10%; width:55%; height:200%; pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 60%); transform:rotate(12deg);
+}
+.stats-bar-number{ font-size:2.5rem; font-weight:900; }
+
+/* ---------- Testimonials ---------- */
+.testimonial-card{
+  border-left:3px solid var(--pc-sky);
+}
+.testimonial-text{ font-size:.98rem; }
+.testimonial-avatar{
+  background:var(--pc-grad); color:#fff; font-weight:700; box-shadow:0 6px 14px -4px rgba(0,107,183,.5);
+}
+.testimonial-card::after{
+  content:"\201C"; position:absolute; top:1rem; right:1.4rem; font-size:4rem; line-height:1;
+  background:var(--pc-grad-soft); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; opacity:.6; pointer-events:none;
+}
+
+/* ---------- Forms ---------- */
+.form-card{ border-radius:24px; }
+.form-input,.form-select,.form-textarea{
+  border-radius:14px; border:1.5px solid rgba(0,45,114,.14); background:#fbfcfe; transition:border-color .2s var(--pc-ease),box-shadow .2s var(--pc-ease);
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--pc-sky); box-shadow:0 0 0 4px rgba(16,160,224,.14); background:#fff;
+}
+
+/* ---------- Contact ---------- */
+.contact-icon{ border-radius:14px; background:var(--pc-grad-soft); color:var(--pc-primary); box-shadow:inset 0 0 0 1px rgba(0,107,183,.12); }
+.contact-item h4{ font-family:var(--font-heading); font-weight:800; font-size:.95rem; letter-spacing:.5px; }
+
+/* ---------- Footer ---------- */
+.footer{ background:linear-gradient(160deg,#00112e 0%,#002D72 70%,#003d8a 100%); position:relative; overflow:hidden; }
+.footer::before{
+  content:""; position:absolute; top:-10%; right:-5%; width:50%; height:140%; pointer-events:none;
+  background:radial-gradient(circle,rgba(16,160,224,.14),transparent 62%);
+}
+.footer h4{ letter-spacing:3px; }
+.footer-social a{ border-radius:12px; background:rgba(255,255,255,.08); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.footer-social a:hover{ background:var(--pc-grad); transform:translateY(-3px); }
+
+/* ---------- Collapsible details / misc ---------- */
+.news-card, .blog-card, .guide-card{ border-radius:20px; overflow:hidden; border:var(--pc-ring); box-shadow:0 12px 32px -18px rgba(16,21,58,.14); transition:transform .35s var(--pc-ease),box-shadow .35s var(--pc-ease); }
+.news-card:hover, .blog-card:hover, .guide-card:hover{ transform:translateY(-6px); box-shadow:0 24px 48px -20px rgba(0,45,114,.3); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none!important; transition:none!important; }
+  .btn-primary::after{ display:none; }
+}
