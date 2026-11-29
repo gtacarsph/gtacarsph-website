@@ -173,3 +173,97 @@ section, .section{ position:relative; }
   *{ animation:none!important; transition:none!important; }
   .btn-primary::after{ display:none; }
 }
+
+
+/* ============================================================
+   v2 — HERO GRADIENT · DARK MODE · 3D TILT · EXTRA MOTION
+   ============================================================ */
+
+/* ---------- Hero headline gradient (accent words) ---------- */
+.hero-title{
+  background:linear-gradient(115deg,#001b4d 0%,#002D72 32%,#006BB7 62%,#10a0e0 88%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#002D72;
+}
+.hero-title .gold-text{
+  background:linear-gradient(120deg,#f00070 0%,#ff5c97 45%,#10a0e0 120%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+/* ---------- Cards 3D hover tilt (desktop, no reduced motion) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .car-card.pm-tilt,.feature-card.pm-tilt,.service-card.pm-tilt{
+    transform-style:preserve-3d; transition:transform .25s var(--pc-ease),box-shadow .3s var(--pc-ease),border-color .3s var(--pc-ease); will-change:transform;
+  }
+  .car-card.pm-tilt:hover,.feature-card.pm-tilt:hover,.service-card.pm-tilt:hover{ box-shadow:0 4px 8px rgba(16,21,58,.06),0 40px 80px -28px rgba(0,45,114,.45); }
+}
+
+/* ---------- Scroll-reveal (safe net: JS force-shows after 900ms) ---------- */
+.pm-reveal{ opacity:0; transform:translateY(26px); transition:opacity .6s var(--pc-ease),transform .6s var(--pc-ease); }
+.pm-reveal.pm-in{ opacity:1; transform:none; }
+.pm-reveal.pm-delay-1{ transition-delay:.08s; }
+.pm-reveal.pm-delay-2{ transition-delay:.16s; }
+.pm-reveal.pm-delay-3{ transition-delay:.24s; }
+.pm-reveal.pm-delay-4{ transition-delay:.32s; }
+
+/* ---------- DARK MODE ---------- */
+html[data-theme="dark"] body{
+  background:#0b1220; color:#dbe4f0;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --pc-ink:#eaf2ff; --pc-primary:#7fb2ff; --pc-primary2:#4d9dff; --pc-sky:#38b6ff; --pc-pink:#ff5c97;
+  --pc-grad:linear-gradient(120deg,#4d9dff 0%,#38b6ff 55%,#ff5c97 120%);
+  --pc-card:rgba(20,32,54,.92); --pc-ring:1px solid rgba(120,160,220,.16);
+  --blue-dark:#d6e6ff; --blue:#7fb2ff; --blue-light:#4d9dff;
+}
+html[data-theme="dark"] .car-card,
+html[data-theme="dark"] .feature-card,
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .form-card,
+html[data-theme="dark"] .testimonial-card,
+html[data-theme="dark"] .news-card,
+html[data-theme="dark"] .blog-card,
+html[data-theme="dark"] .guide-card,
+html[data-theme="dark"] .car-card-image-placeholder{
+  background:var(--pc-card); color:#c6d4e8;
+}
+html[data-theme="dark"] .car-card-title,
+html[data-theme="dark"] .feature-card h3,
+html[data-theme="dark"] .service-card h3,
+html[data-theme="dark"] .section-title{ color:#eaf2ff; }
+html[data-theme="dark"] .car-card-spec,
+html[data-theme="dark"] .feature-card p,
+html[data-theme="dark"] .service-card p,
+html[data-theme="dark"] .car-card-subtitle,
+html[data-theme="dark"] .section-subtitle{ color:#9db1cc; }
+html[data-theme="dark"] .section-label{ background:rgba(77,157,255,.14); border-color:rgba(77,157,255,.3); color:#8fc3ff; }
+html[data-theme="dark"] .form-input,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .form-textarea{ background:#101b2e; border-color:rgba(120,160,220,.18); color:#dbe4f0; }
+html[data-theme="dark"] .form-input:focus,
+html[data-theme="dark"] .form-select:focus,
+html[data-theme="dark"] .form-textarea:focus{ border-color:#38b6ff; box-shadow:0 0 0 4px rgba(56,182,255,.18); }
+html[data-theme="dark"] .contact-item h4{ color:#eaf2ff; }
+html[data-theme="dark"] .testimonials{ background:#0d1626; }
+html[data-theme="dark"] .hero{ background:linear-gradient(180deg,#0d1626 0%,#0b1220 100%); }
+html[data-theme="dark"] .hero-badge{ background:rgba(20,32,54,.7); border-color:rgba(77,157,255,.3); color:#dbe4f0; }
+html[data-theme="dark"] .hero-description{ color:#a8bcd6; }
+html[data-theme="dark"] .hero-stat-value{ color:#4d9dff; }
+html[data-theme="dark"] .hero-dot{ background:rgba(120,160,220,.3); }
+html[data-theme="dark"] .btn-secondary,html[data-theme="dark"] .btn-outline-gold{ background:rgba(20,32,54,.7); color:#cfdff5; border-color:rgba(120,160,220,.3); }
+html[data-theme="dark"] .footer{ background:linear-gradient(160deg,#050a14 0%,#0a1526 60%,#0d1f3a 100%); }
+html[data-theme="dark"] section:not(.hero)::before{ opacity:.5; }
+
+/* ---------- Dark toggle button (injected by JS) ---------- */
+.pm-theme-btn{
+  width:38px;height:38px;min-width:38px;border-radius:10px;border:1px solid rgba(0,107,183,.25);
+  background:rgba(255,255,255,.6);color:var(--pc-primary2);display:grid;place-items:center;cursor:pointer;
+  font-size:1rem;transition:transform .2s var(--pc-ease),background .2s var(--pc-ease),box-shadow .2s var(--pc-ease);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin-right:6px;
+}
+.pm-theme-btn:hover{ transform:translateY(-2px); box-shadow:0 8px 20px -8px rgba(0,107,183,.5); }
+html[data-theme="dark"] .pm-theme-btn{ background:rgba(20,32,54,.7); color:#ffd76a; border-color:rgba(120,160,220,.25); }
+html[data-theme="dark"] .pm-theme-btn .fa-sun{ display:inline; }
+html[data-theme="dark"] .pm-theme-btn .fa-moon{ display:none; }
+.pm-theme-btn .fa-sun{ display:none; }
+
