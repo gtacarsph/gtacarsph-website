@@ -401,3 +401,29 @@ p{ color:var(--pc-text); }
   .featured-grid{ grid-template-columns:1fr; }         /* single column on phones */
 }
 
+/* ---------- Refinement 3.0 DARK-MODE heading fix ---------- */
+/* The 3.0 block redefines --pc-ink AFTER the dark block, so re-assert
+   light headings when in dark theme. */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] .hero-title,
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .car-card-title,
+html[data-theme="dark"] .feature-card h3,
+html[data-theme="dark"] .service-card h3{ color:#eaf2ff; }
+html[data-theme="dark"] p,
+html[data-theme="dark"] .section-subtitle,
+html[data-theme="dark"] .car-card-subtitle,
+html[data-theme="dark"] .feature-card p,
+html[data-theme="dark"] .service-card p{ color:#9db1cc; }
+html[data-theme="dark"] .car-card-price,
+html[data-theme="dark"] .hero-stat-value{ color:#4d9dff; }
+html[data-theme="dark"] .gt-nav-inner{ background:rgba(15,24,42,.92); border-color:rgba(120,160,220,.2); }
+html[data-theme="dark"] .gt-link{ color:#c9d8ee; }
+html[data-theme="dark"] .gt-link:hover,
+html[data-theme="dark"] .gt-link.active{ color:#fff; }
+
