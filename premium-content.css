@@ -476,7 +476,6 @@ html[data-theme="dark"] .gt-link.active{ color:#fff; }
 .contact-item a[href^="tel"],
 .contact-item a[href^="viber:"],
 .contact-item a[href*="m.me"],
-.gt-qi-call,
 .sticky-call a,
 .footer a[href^="tel"]{
   display:inline-flex; align-items:center; min-height:44px; padding:.5rem .25rem .5rem 0;

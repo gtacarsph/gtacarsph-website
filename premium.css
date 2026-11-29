@@ -213,7 +213,10 @@
 .gt-qi-list a:hover{background:var(--gt-pink-soft);color:var(--gt-blue);}
 .gt-qi-list .qi-ic{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--gt-bg);color:var(--gt-blue);font-size:.95rem;flex:none;}
 .gt-qi-divider{height:1px;background:var(--gt-line);margin:8px 0;}
-.gt-qi-call{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:var(--gt-radius-sm);background:linear-gradient(135deg,var(--gt-blue),var(--gt-blue-light));color:#fff;text-decoration:none;font:600 .9rem/1 var(--gt-font-body);}
+.gt-qi-call{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 14px;border-radius:var(--gt-radius-sm);background:linear-gradient(135deg,var(--gt-blue),var(--gt-blue-light));color:#fff;text-decoration:none;font:600 .9rem/1 var(--gt-font-body);box-sizing:border-box;text-align:center;transition:transform var(--gt-base) var(--gt-ease),box-shadow var(--gt-base) var(--gt-ease),filter var(--gt-base) var(--gt-ease);}
+.gt-qi-call:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(11,107,196,.32);filter:brightness(1.04);}
+.gt-qi-call + .gt-qi-call{margin-top:8px;}
+.gt-qi-call-navy{background:linear-gradient(135deg,var(--gt-navy),var(--gt-blue))!important;}
 .gt-backdrop{position:fixed;inset:0;z-index:1150;background:rgba(16,35,58,.32);opacity:0;visibility:hidden;transition:opacity var(--gt-base) var(--gt-ease),visibility var(--gt-base);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
 .gt-backdrop.open{opacity:1;visibility:visible;}
 .gt-backdrop.open.inquire-blur{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
@@ -323,3 +326,17 @@ body #main:focus{outline:none;}
 .gt-drawer-cat-btn:focus-visible,.gt-qi-list a:focus-visible,.gt-dd-list a:focus-visible,
 .gt-mega-list a:focus-visible,.gt-inquire:focus-visible,.gt-logo:focus-visible,
 .gt-links .gt-link:focus-visible{outline:3px solid var(--gt-pink);outline-offset:2px;border-radius:var(--gt-radius-full);}
+/* ------------------------------------------------------------------
+   DEFENSIVE LAYOUT GUARDS
+   Prevent off-screen fixed elements (mobile drawer) and hero ken-burns
+   transforms from creating a phantom horizontal scrollbar on mobile.
+   Nav is position:fixed (not sticky), so body overflow-x:hidden is safe.
+   ------------------------------------------------------------------ */
+html, body{overflow-x:hidden;max-width:100
+/* ------------------------------------------------------------------
+   DEFENSIVE LAYOUT GUARDS
+   Prevent off-screen fixed elements (mobile drawer) and hero ken-burns
+   transforms from creating a phantom horizontal scrollbar on mobile.
+   Nav is position:fixed (not sticky), so body overflow-x:hidden is safe.
+   ------------------------------------------------------------------ */
+html, body{overflow-x:hidden;max-width:100%;}
