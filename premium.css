@@ -184,7 +184,7 @@
 .gt-feature-img{height:130px;width:100%;object-fit:cover;display:block;}
 .gt-feature-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1;}
 .gt-feature-body .vt{font:600 .8rem/1 var(--gt-font-body);color:var(--gt-blue);letter-spacing:.4px;}
-.gt-feature-body h4{margin:0;font:600 1.05rem/1.15 var(--gt-font-head);color:var(--gt-navy);}
+.gt-feature-title{margin:0;display:block;font:600 1.05rem/1.15 var(--gt-font-head);color:var(--gt-navy);}
 .gt-feature-body .avail{font-size:.72rem;font-weight:600;color:var(--gt-pink);}
 .gt-feature-cta{margin-top:auto;align-self:flex-start;padding:8px 14px;border-radius:var(--gt-radius-full);background:var(--gt-blue);color:#fff;font:600 .78rem/1 var(--gt-font-body);}
 

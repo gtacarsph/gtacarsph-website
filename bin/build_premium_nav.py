@@ -96,7 +96,7 @@ def mega_car_columns(pre, active):
           <img class="gt-feature-img" src="{photo}" alt="{name}" loading="lazy">
           <div class="gt-feature-body">
             <span class="vt">FEATURED VEHICLE</span>
-            <h4>{name}</h4>
+            <span class="gt-feature-title">{name}</span>
             {price_html}
             <span class="avail">&#9679; Available now</span>
             <span class="gt-feature-cta">View Vehicle <i class="fas fa-arrow-right"></i></span>
@@ -107,7 +107,7 @@ def mega_car_columns(pre, active):
         feat = '''
         <div class="gt-feature" style="text-decoration:none;cursor:default">
           <div class="gt-feature-body"><span class="vt">FEATURED VEHICLE</span>
-            <h4>New arrivals land fast</h4><p style="font-size:.8rem;color:var(--gt-muted)">Message us for current units.</p>
+            <span class="gt-feature-title">New arrivals land fast</span><p style="font-size:.8rem;color:var(--gt-muted)">Message us for current units.</p>
             <span class="gt-feature-cta" style="text-decoration:none">View Inventory <i class="fas fa-arrow-right"></i></span>
           </div>
         </div>'''
