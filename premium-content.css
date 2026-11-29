@@ -267,3 +267,8 @@ html[data-theme="dark"] .pm-theme-btn .fa-sun{ display:inline; }
 html[data-theme="dark"] .pm-theme-btn .fa-moon{ display:none; }
 .pm-theme-btn .fa-sun{ display:none; }
 
+/* ---------- Dark hero slideshow dim + crisp ---------- */
+html[data-theme="dark"] .hero-slide::after{
+  background:linear-gradient(90deg, rgba(9,15,28,0.94) 0%, rgba(9,15,28,0.82) 46%, rgba(9,15,28,0.55) 100%);
+}
+
