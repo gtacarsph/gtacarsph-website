@@ -397,6 +397,14 @@ def main():
                 if 'premium.js' not in d2 and 'premium.js?' not in d2:
                     jsline = '  <script src="{0}premium.js?v={1}" defer></script>\n'.format(pre, JS_V)
                     d2 = re.sub(r'(</head>)', jsline + r'\1', d2, count=1, flags=re.S)
+            # ensure #main skip-link target exists (accepted focusable pattern)
+            if 'id="main"' not in d2:
+                main_anchor = '<div id="main" tabindex="-1" style="position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden" aria-hidden="true"></div>\n'
+                bm = re.search(r'(<body[^>]*>)', d2)
+                if bm:
+                    d2 = d2[:bm.end()] + '\n' + main_anchor + d2[bm.end():]
+                else:
+                    d2 = main_anchor + d2
             if d2 != d:
                 changes.append((rel, 'CSS/JSLINK'))
                 if apply: open(p,'w',encoding='utf-8').write(d2)
@@ -417,17 +425,15 @@ def main():
         inj = css_inject_html(pre)
         if 'premium.css' not in d2:
             d2 = re.sub(r'(</head>)', inj + r'\1', d2, count=1, flags=re.S)
-        # 3) add #main anchor on body if absent (for skip link) — add id to existing <main> if present else first section
-        if 'id="main"' not in d2 and '<main' not in d2:
-            m = re.search(r'(<section[^>]*>)', d2)
-            if m:
-                seg = m.group(1)
-                if 'id=' not in seg:
-                    d2 = d2.replace(seg, seg.replace('<section', '<section id="main"'), 1)
-        elif '<main' in d2 and 'id="main"' not in d2:
-            m = re.search(r'(<main[^>]*)>', d2)
-            if m and 'id=' not in m.group(1):
-                d2 = d2.replace(m.group(1) + '>', m.group(1) + ' id="main">', 1)
+        # 3) ensure a focusable #main target exists for the skip link
+        if 'id="main"' not in d2:
+            # insert an invisible focusable anchor right after <body> open
+            main_anchor = '<div id="main" tabindex="-1" style="position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden" aria-hidden="true"></div>\n'
+            body_open = re.search(r'(<body[^>]*>)', d2)
+            if body_open:
+                d2 = d2[:body_open.end()] + '\n' + main_anchor + d2[body_open.end():]
+            else:
+                d2 = main_anchor + d2
         if d2 != d:
             changes.append((rel, 'CHANGED'))
             if apply:
