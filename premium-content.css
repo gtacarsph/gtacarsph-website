@@ -427,3 +427,48 @@ html[data-theme="dark"] .gt-link{ color:#c9d8ee; }
 html[data-theme="dark"] .gt-link:hover,
 html[data-theme="dark"] .gt-link.active{ color:#fff; }
 
+/* ============================================================
+   Refinement 3.0 — MOTION SYSTEM (consistent timing)
+   Micro 150-250ms · transitions 200-350ms · reveals 350-550ms
+   stagger 45-60ms · respects prefers-reduced-motion
+   ============================================================ */
+:root{
+  --pm-fast:150ms; --pm-mid:240ms; --pm-slow:420ms;
+  --pm-ease:cubic-bezier(.22,1,.36,1);
+}
+/* Card micro-interactions: subtle, no neighbor shift */
+.car-card,.feature-card,.service-card,.testimonial-card,.news-card,.blog-card{
+  transition:transform var(--pm-fast) var(--pm-ease),box-shadow var(--pm-mid) var(--pm-ease),
+             border-color var(--pm-mid) var(--pm-ease),opacity var(--pm-mid) var(--pm-ease);
+}
+.car-card:hover,.feature-card:hover,.service-card:hover{ transform:translateY(-4px); }
+.car-card-image img{ transition:transform var(--pm-mid) var(--pm-ease); }
+.car-card:hover .car-card-image img{ transform:scale(1.04); }
+
+/* Buttons: refined CTA response */
+.btn{ transition:transform var(--pm-fast) var(--pm-ease),box-shadow var(--pm-mid) var(--pm-ease),background var(--pm-mid) var(--pm-ease),color var(--pm-mid) var(--pm-ease); }
+.btn-primary::after{ transition:left .55s var(--pm-ease); }
+
+/* Section reveal: fade + 18px rise, 420ms */
+.pm-reveal{ transition:opacity .42s var(--pm-ease),transform .42s var(--pm-ease); transform:translateY(18px); }
+.pm-reveal.pm-in{ transform:none; }
+/* Stagger grid children ~50ms — reveal cards sequentially */
+.featured-grid .car-card,.featured-grid > *{ transition-delay:0ms; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation:none!important; transition:none!important; }
+  .pm-reveal{ opacity:1!important; transform:none!important; }
+}
+
+/* Staggered card entrance (avoid transform to not clash with 3D tilt inline styles) */
+.pm-reveal.pm-in > .featured-grid > *,
+.pm-reveal.pm-in > .testimonials-grid > *{ animation:pmFadeIn .45s var(--pm-ease) backwards; }
+.pm-reveal.pm-in > .featured-grid > *:nth-child(1),.pm-reveal.pm-in > .testimonials-grid > *:nth-child(1){ animation-delay:.04s; }
+.pm-reveal.pm-in > .featured-grid > *:nth-child(2),.pm-reveal.pm-in > .testimonials-grid > *:nth-child(2){ animation-delay:.09s; }
+.pm-reveal.pm-in > .featured-grid > *:nth-child(3),.pm-reveal.pm-in > .testimonials-grid > *:nth-child(3){ animation-delay:.14s; }
+.pm-reveal.pm-in > .featured-grid > *:nth-child(4),.pm-reveal.pm-in > .testimonials-grid > *:nth-child(4){ animation-delay:.19s; }
+.pm-reveal.pm-in > .featured-grid > *:nth-child(5),.pm-reveal.pm-in > .testimonials-grid > *:nth-child(5){ animation-delay:.24s; }
+.pm-reveal.pm-in > .featured-grid > *:nth-child(6),.pm-reveal.pm-in > .testimonials-grid > *:nth-child(6){ animation-delay:.29s; }
+@keyframes pmFadeIn{ from{ opacity:0; transform:translateY(14px) scale(.99); } to{ opacity:1; transform:none; } }
+
