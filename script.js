@@ -198,9 +198,9 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="car-card animate-on-scroll ${status}">
         <div class="car-card-image">
           ${car.photos && car.photos.length
-            ? `<a href="${permalink}"><picture>
+            ? `<a href="${permalink}" aria-label="${car.brand} ${car.model} ${car.year} — view details"><picture>
                 <source srcset="${car.photos[0]}" type="image/webp">
-                <img src="${car.photos[0].replace(/\.webp$/, '.jpg')}" alt="${car.brand} ${car.model} ${car.year} - GTACarsPH" loading="lazy">
+                <img src="${car.photos[0].replace(/\.webp$/, '.jpg')}" alt="${car.brand} ${car.model} ${car.year} — GTACarsPH" loading="lazy">
               </picture></a>`
             : `<div class="car-card-image-placeholder">
                 <i class="fas fa-car-side"></i>
