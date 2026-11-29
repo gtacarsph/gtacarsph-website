@@ -491,3 +491,5 @@ a[href^="tel"]:not(.btn):not(.floating-btn):not(.gt-qi-call):not(.sticky-action)
   display:inline-flex; align-items:center; min-height:44px;
 }
 
+
+.ci-label{font-family:var(--font-heading);font-size:1rem;font-weight:700;color:var(--pc-ink);margin-bottom:.3rem;}
