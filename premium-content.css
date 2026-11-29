@@ -472,3 +472,17 @@ html[data-theme="dark"] .gt-link.active{ color:#fff; }
 .pm-reveal.pm-in > .featured-grid > *:nth-child(6),.pm-reveal.pm-in > .testimonials-grid > *:nth-child(6){ animation-delay:.29s; }
 @keyframes pmFadeIn{ from{ opacity:0; transform:translateY(14px) scale(.99); } to{ opacity:1; transform:none; } }
 
+/* ---------- Accessible touch targets (tel links 44px) ---------- */
+.contact-item a[href^="tel"],
+.contact-item a[href^="viber:"],
+.contact-item a[href*="m.me"],
+.gt-qi-call,
+.sticky-call a,
+.footer a[href^="tel"]{
+  display:inline-flex; align-items:center; min-height:44px; padding:.5rem .25rem .5rem 0;
+}
+/* keep footer tight but reachable */
+.footer .footer-links a, .footer-bottom-links a{ min-height:44px; display:inline-flex; align-items:center; }
+/* fix heading whitespace change from span replacement */
+.gt-feature-title{ display:block; }
+
