@@ -484,13 +484,17 @@ h1, h2, h3, h4, h5, h6 {
   .sell-layout { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 768px) {
-  :root { --section-py: 4rem; --nav-height: 64px; }
+@media (max-width: 1000px) {
+  /* Nav collapses to hamburger before 10 items overflow on smaller desktop/laptop */
   .menu-toggle { display: flex; }
   .nav-links { position: fixed; top: 0; right: -100%; width: 80%; max-width: 320px; height: 100vh; background: #fff; flex-direction: column; padding: 5rem 2rem 2rem; transition: right 0.4s; border-left: 1px solid var(--border-light); gap: 0.5rem; align-items: stretch; z-index: 1000; }
   .nav-links.open { right: 0; }
   .nav-links a { padding: 0.75rem 1rem; font-size: 1rem; }
   .nav-cta { text-align: center; margin-top: 1rem; }
+}
+
+@media (max-width: 768px) {
+  :root { --section-py: 4rem; --nav-height: 64px; }
   .hero-title { font-size: clamp(1.8rem, 8vw, 2.4rem); }
   .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
   .hero-stat-value { font-size: 1.5rem; }
