@@ -387,6 +387,22 @@ def main():
         p = os.path.join(ROOT, rel)
         pre = pre_for(rel)
         d = open(p, encoding='utf-8', errors='ignore').read()
+        # ---- idempotent: if premium nav already present, only ensure CSS/JS link ----
+        if re.search(r'class="gt-nav', d):
+            d2 = d
+            if 'premium.css' not in d2:
+                d2 = re.sub(r'(</head>)', css_inject_html(pre) + r'\1', d2, count=1, flags=re.S)
+            else:
+                # ensure premium.js link also present even if css already there
+                if 'premium.js' not in d2 and 'premium.js?' not in d2:
+                    jsline = '  <script src="{0}premium.js?v={1}" defer></script>\n'.format(pre, JS_V)
+                    d2 = re.sub(r'(</head>)', jsline + r'\1', d2, count=1, flags=re.S)
+            if d2 != d:
+                changes.append((rel, 'CSS/JSLINK'))
+                if apply: open(p,'w',encoding='utf-8').write(d2)
+            else:
+                changes.append((rel, 'ok(have nav)'))
+            continue
         new_nav = build_for(rel)
         # 1) replace legacy nav block if present
         if re.search(r'<nav[^>]*class="navbar".*?</nav>', d, re.S):

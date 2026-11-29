@@ -216,10 +216,11 @@
 .gt-drawer{
   position:fixed;inset:0 0 0 auto;z-index:2000;width:min(380px,92vw);height:100%;
   background:var(--gt-surface);box-shadow:var(--gt-shadow-lg);
-  transform:translateX(105%);transition:transform var(--gt-slow) var(--gt-ease-spring);
+  transform:translateX(105%);visibility:hidden;
+  transition:transform var(--gt-slow) var(--gt-ease-spring),visibility 0s linear var(--gt-slow);
   display:flex;flex-direction:column;overflow:hidden;
 }
-.gt-drawer.open{transform:translateX(0);}
+.gt-drawer.open{transform:translateX(0);visibility:visible;transition:transform var(--gt-slow) var(--gt-ease-spring);}
 .gt-drawer-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--gt-line);}
 .gt-drawer-head .logo{margin-right:auto;}
 .gt-drawer-close{width:38px;height:38px;display:grid;place-items:center;border:none;border-radius:50%;background:var(--gt-bg);color:var(--gt-navy);font-size:1.1rem;cursor:pointer;}
@@ -278,3 +279,8 @@
 
 /* ensure fixed body doesn't scroll when drawer/dialog open */
 body.gt-noscroll{overflow:hidden;}
+
+/* Off-canvas drawer + legacy wide cards must never create a horizontal
+   scrollbar — clip at both html and body (offs-canvas drawer pattern). */
+html{overflow-x:hidden;}
+body{overflow-x:hidden;max-width:100vw;}
