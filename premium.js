@@ -84,7 +84,7 @@
       }
       function closeSoon() {
         if (openTimer) { clearTimeout(openTimer); openTimer = null; }
-        closeTimer = setTimeout(function () { closeAllMenus(nav); }, 150);
+        closeTimer = setTimeout(function () { closeAllMenus(nav); }, 280);
       }
       item.addEventListener('mouseenter', openSoon);
       item.addEventListener('mouseleave', closeSoon);
@@ -115,46 +115,57 @@
     var btn = nav.querySelector('.gt-inquire');
     var ip = document.getElementById('gtInquirePanel');
     if (!btn || !ip) return;
+    // Anchor the panel directly under the button (aligned to its right edge).
+    function positionInquire() {
+      var r = btn.getBoundingClientRect();
+      ip.style.top = (r.bottom + 6) + 'px';
+      ip.style.right = (window.innerWidth - r.right) + 'px';
+      ip.style.left = 'auto';
+    }
+    function openInquire() {
+      closeAllMenus(nav);
+      positionInquire();
+      ip.classList.add('open');
+      var bp = document.getElementById('gtBackdrop');
+      if (bp) { bp.classList.add('open'); bp.classList.add('inquire-blur'); }
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    function closeInquire() {
+      closeAllMenus(nav);
+      btn.setAttribute('aria-expanded', 'false');
+    }
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      var open = ip.classList.contains('open');
-      closeAllMenus(nav);
-      if (!open) {
-        ip.classList.add('open');
-        var bp = document.getElementById('gtBackdrop');
-        if (bp) { bp.classList.add('open'); bp.classList.add('inquire-blur'); }
-        btn.setAttribute('aria-expanded', 'true');
-      } else { btn.setAttribute('aria-expanded', 'false'); }
+      if (ip.classList.contains('open')) { closeInquire(); }
+      else { openInquire(); }
     });
-    // Hover (desktop): auto-open the panel under the button; keep open while
-    // inside the panel; close when the user leaves both.
+    // Hover (desktop): auto-open under the button; keep open while inside the
+    // panel; close when the user leaves both. Longer grace so the cursor has
+    // time to cross from button to panel (no re-hover needed).
     var qOpenTimer = null, qCloseTimer = null;
     function qOpenSoon() {
       if (qCloseTimer) { clearTimeout(qCloseTimer); qCloseTimer = null; }
       qOpenTimer = setTimeout(function () {
-        if (!ip.classList.contains('open')) {
-          closeAllMenus(nav);
-          ip.classList.add('open');
-          var bp2 = document.getElementById('gtBackdrop');
-          if (bp2) { bp2.classList.add('open'); bp2.classList.add('inquire-blur'); }
-          btn.setAttribute('aria-expanded', 'true');
-        }
+        if (!ip.classList.contains('open')) { openInquire(); }
       }, 120);
     }
     function qCloseSoon() {
       if (qOpenTimer) { clearTimeout(qOpenTimer); qOpenTimer = null; }
       qCloseTimer = setTimeout(function () {
-        closeAllMenus(nav);
-        btn.setAttribute('aria-expanded', 'false');
-      }, 150);
+        closeInquire();
+      }, 280);
     }
     btn.addEventListener('mouseenter', qOpenSoon);
     btn.addEventListener('mouseleave', qCloseSoon);
     ip.addEventListener('mouseenter', qOpenSoon);
     ip.addEventListener('mouseleave', qCloseSoon);
+    // Re-anchor on resize (panel stays glued to the button).
+    window.addEventListener('resize', function () {
+      if (ip.classList.contains('open')) { positionInquire(); }
+    });
     // Escape closes
     [btn, ...ip.querySelectorAll('a')].forEach(function (el) {
-      el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAllMenus(nav); btn.focus(); } });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeInquire(); btn.focus(); } });
     });
   }
 
