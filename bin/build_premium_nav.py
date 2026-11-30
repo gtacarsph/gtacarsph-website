@@ -17,8 +17,8 @@ Usage:
 import os, re, sys, json, glob, subprocess, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_V = 1
-JS_V  = 1
+CSS_V = 12
+JS_V  = 6
 
 # ------------------------- helpers -------------------------
 def pre_for(path):

@@ -73,41 +73,57 @@
       // Links WITHOUT a panel (e.g. "Home") must navigate normally — calling
       // preventDefault() on them froze the Home button.
       if (!hasPanel) return;   // <-- fix: let plain links navigate
-      // Hover (desktop): auto-open after a short delay, close when the user
-      // leaves the item + panel. Click still works (touch/keyboard).
-      var hoverTimer = null;
-      var openTimer = null;
-      var closeTimer = null;
-      function openSoon() {
-        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-        openTimer = setTimeout(function () { openMenu(item, nav); }, 120);
-      }
-      function closeSoon() {
-        if (openTimer) { clearTimeout(openTimer); openTimer = null; }
-        closeTimer = setTimeout(function () { closeAllMenus(nav); }, 280);
-      }
-      item.addEventListener('mouseenter', openSoon);
-      item.addEventListener('mouseleave', closeSoon);
-      item.querySelector('.gt-panel').addEventListener('mouseenter', function () {
-        openSoon(); // keep open while inside the panel
-      });
-      item.querySelector('.gt-panel').addEventListener('mouseleave', closeSoon);
-      // Toggle on click (works for touch + keyboard + mouse)
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (item.classList.contains('open')) { closeAllMenus(nav); }
-        else { openMenu(item, nav); }
-      });
-      // Keep focus within the open panel (Escape to close)
+      if (hasPanel) { link.setAttribute('aria-haspopup', 'true'); }
       link.setAttribute('aria-expanded', 'false');
       item.querySelectorAll('a').forEach(function (a) {
         a.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') { closeAllMenus(nav); link.focus(); }
         });
       });
-      if (hasPanel) { link.setAttribute('aria-haspopup', 'true'); }
     });
-    // Clicking a child link in a dropdown navigates normally (default) — fine.
+
+    /* ---- Delegated hover (robust) ----
+       Instead of per-item mouseenter/mouseleave (which breaks when an open
+       mega panel overlaps a neighbouring item), resolve which .gt-item the
+       cursor is truly over via closest('.gt-item') on a bubbling mouseover.
+       This way moving straight from Buy a Car to Sell a Car opens Sell with
+       NO re-hover, even when the wide Buy panel is still open. */
+    var hoveredItem = null;
+    var openTimer = null, closeTimer = null;
+    function clearTimers() {
+      if (openTimer) { clearTimeout(openTimer); openTimer = null; }
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    }
+    function resolveItem(e) {
+      var t = e.target;
+      if (!t || !t.closest) return null;
+      var item = t.closest('.gt-item');
+      if (!item) return null;
+      if (!item.querySelector('.gt-panel')) return null; // no menu → skip
+      return item;
+    }
+    nav.addEventListener('mouseover', function (e) {
+      var item = resolveItem(e);
+      if (item) {
+        clearTimers();
+        if (item !== hoveredItem) {
+          hoveredItem = item;
+          openTimer = setTimeout(function () { openMenu(item, nav); }, 90);
+        }
+      }
+    });
+    nav.addEventListener('mouseleave', function (e) {
+      // If the inquire panel is open, the nav must NOT auto-close anything:
+      // the panel lives OUTSIDE <nav> and manages its own hover open/close,
+      // and leaving the nav toward it crosses a small gap. Closing here would
+      // shut the panel while the cursor is still moving into it.
+      var ip = document.getElementById('gtInquirePanel');
+      if (ip && ip.classList.contains('open')) return;
+      closeTimer = setTimeout(function () {
+        hoveredItem = null;
+        closeAllMenus(nav);
+      }, 200);
+    });
   }
 
   /* ---- Inquire dialog ---- */
