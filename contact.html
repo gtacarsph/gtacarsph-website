@@ -1,6 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) - GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3X4WWVKSN0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3X4WWVKSN0');
+
+  // ---- Lead tracking: tel / messenger / viber / whatsapp / mailto / form ----
+  (function () {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="tel:"],a[href*="m.me"],a[href*="viber:"],a[href*="wa.me"],a[href*="mailto:"],a[href*="api.whatsapp.com"]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      var m;
+      if (h.indexOf('tel:') === 0) m = 'call';
+      else if (h.indexOf('m.me') > -1 || h.indexOf('messenger') > -1) m = 'messenger';
+      else if (h.indexOf('viber') > -1) m = 'viber';
+      else if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) m = 'whatsapp';
+      else if (h.indexOf('mailto:') === 0) m = 'email';
+      else m = 'external';
+      gtag('event', 'generate_lead', { event_category: 'engagement', event_label: m, value: 1 });
+    });
+    document.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (f && f.tagName && f.tagName.toLowerCase() === 'form') {
+        gtag('event', 'generate_lead', { event_category: 'form', event_label: 'inquiry', value: 1 });
+      }
+    });
+  })();
+</script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact GTACarsPH | Ford Dealer & Repair Shop in Metro Manila</title>
