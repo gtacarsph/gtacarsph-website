@@ -69,6 +69,10 @@
       var link = item.querySelector('.gt-link');
       if (!link || link.getAttribute('data-no-menu') === 'true') return;
       var hasPanel = item.querySelector('.gt-panel');
+      // Only hijack the click for items that actually have a mega panel.
+      // Links WITHOUT a panel (e.g. "Home") must navigate normally — calling
+      // preventDefault() on them froze the Home button.
+      if (!hasPanel) return;   // <-- fix: let plain links navigate
       // Toggle on click (works for touch + keyboard + mouse)
       link.addEventListener('click', function (e) {
         e.preventDefault();
