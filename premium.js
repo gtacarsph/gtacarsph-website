@@ -73,6 +73,25 @@
       // Links WITHOUT a panel (e.g. "Home") must navigate normally — calling
       // preventDefault() on them froze the Home button.
       if (!hasPanel) return;   // <-- fix: let plain links navigate
+      // Hover (desktop): auto-open after a short delay, close when the user
+      // leaves the item + panel. Click still works (touch/keyboard).
+      var hoverTimer = null;
+      var openTimer = null;
+      var closeTimer = null;
+      function openSoon() {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        openTimer = setTimeout(function () { openMenu(item, nav); }, 120);
+      }
+      function closeSoon() {
+        if (openTimer) { clearTimeout(openTimer); openTimer = null; }
+        closeTimer = setTimeout(function () { closeAllMenus(nav); }, 150);
+      }
+      item.addEventListener('mouseenter', openSoon);
+      item.addEventListener('mouseleave', closeSoon);
+      item.querySelector('.gt-panel').addEventListener('mouseenter', function () {
+        openSoon(); // keep open while inside the panel
+      });
+      item.querySelector('.gt-panel').addEventListener('mouseleave', closeSoon);
       // Toggle on click (works for touch + keyboard + mouse)
       link.addEventListener('click', function (e) {
         e.preventDefault();
@@ -107,6 +126,32 @@
         btn.setAttribute('aria-expanded', 'true');
       } else { btn.setAttribute('aria-expanded', 'false'); }
     });
+    // Hover (desktop): auto-open the panel under the button; keep open while
+    // inside the panel; close when the user leaves both.
+    var qOpenTimer = null, qCloseTimer = null;
+    function qOpenSoon() {
+      if (qCloseTimer) { clearTimeout(qCloseTimer); qCloseTimer = null; }
+      qOpenTimer = setTimeout(function () {
+        if (!ip.classList.contains('open')) {
+          closeAllMenus(nav);
+          ip.classList.add('open');
+          var bp2 = document.getElementById('gtBackdrop');
+          if (bp2) { bp2.classList.add('open'); bp2.classList.add('inquire-blur'); }
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      }, 120);
+    }
+    function qCloseSoon() {
+      if (qOpenTimer) { clearTimeout(qOpenTimer); qOpenTimer = null; }
+      qCloseTimer = setTimeout(function () {
+        closeAllMenus(nav);
+        btn.setAttribute('aria-expanded', 'false');
+      }, 150);
+    }
+    btn.addEventListener('mouseenter', qOpenSoon);
+    btn.addEventListener('mouseleave', qCloseSoon);
+    ip.addEventListener('mouseenter', qOpenSoon);
+    ip.addEventListener('mouseleave', qCloseSoon);
     // Escape closes
     [btn, ...ip.querySelectorAll('a')].forEach(function (el) {
       el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAllMenus(nav); btn.focus(); } });

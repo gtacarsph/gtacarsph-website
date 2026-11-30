@@ -197,7 +197,7 @@
    INQUIRE dialog
    ============================================================ */
 .gt-inquire-panel{
-  position:fixed;z-index:1300;top:96px;right:clamp(12px,3vw,28px);
+  position:fixed;z-index:1300;top:68px;right:clamp(8px,2vw,18px);
   width:320px;max-width:calc(100vw - 24px);
   background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   border:1px solid var(--gt-line);border-radius:var(--gt-radius-lg);box-shadow:var(--gt-shadow-lg);
