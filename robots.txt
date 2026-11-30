@@ -1,12 +1,5 @@
 User-agent: *
 Allow: /
 
-# Draft blog posts (noindex already set)
-Disallow: /blog/ecosport-heater-hose-fix.html
-Disallow: /blog/dps6-shudder-fix.html
-Disallow: /blog/used-ford-buying-checklist.html
-Disallow: /blog/ecosport-resale-value.html
-Disallow: /blog/territory-common-issues.html
-
 Sitemap: https://www.gtacarsph.com/sitemap.xml
 Sitemap: https://www.gtacarsph.com/image-sitemap.xml
