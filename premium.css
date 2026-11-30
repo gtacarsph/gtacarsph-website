@@ -340,3 +340,9 @@ html, body{overflow-x:hidden;max-width:100
    Nav is position:fixed (not sticky), so body overflow-x:hidden is safe.
    ------------------------------------------------------------------ */
 html, body{overflow-x:hidden;max-width:100%;}
+
+/* Latest Stories footer strip (injected by premium.js) */
+.gt-latest-stories{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:14px;font-size:.86rem;}
+.gt-latest-stories strong{font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gt-gold,#c9a227);}
+.gt-latest-stories a{color:#cfd8e3;text-decoration:none;transition:color .15s;}
+.gt-latest-stories a:hover{color:#fff;text-decoration:underline;}

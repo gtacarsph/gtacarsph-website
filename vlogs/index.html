@@ -1,38 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-PH">
 <head>
-<!-- Google tag (gtag.js) - GA4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3X4WWVKSN0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3X4WWVKSN0');
-
-  // ---- Lead tracking: tel / messenger / viber / whatsapp / mailto / form ----
-  (function () {
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href^="tel:"],a[href*="m.me"],a[href*="viber:"],a[href*="wa.me"],a[href*="mailto:"],a[href*="api.whatsapp.com"]') : null;
-      if (!a) return;
-      var h = a.getAttribute('href') || '';
-      var m;
-      if (h.indexOf('tel:') === 0) m = 'call';
-      else if (h.indexOf('m.me') > -1 || h.indexOf('messenger') > -1) m = 'messenger';
-      else if (h.indexOf('viber') > -1) m = 'viber';
-      else if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) m = 'whatsapp';
-      else if (h.indexOf('mailto:') === 0) m = 'email';
-      else m = 'external';
-      gtag('event', 'generate_lead', { event_category: 'engagement', event_label: m, value: 1 });
-    });
-    document.addEventListener('submit', function (e) {
-      var f = e.target;
-      if (f && f.tagName && f.tagName.toLowerCase() === 'form') {
-        gtag('event', 'generate_lead', { event_category: 'form', event_label: 'inquiry', value: 1 });
-      }
-    });
-  })();
-</script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vlogs &amp; Stories | GTACarsPH</title>
@@ -40,8 +8,8 @@
   <link rel="canonical" href="https://www.gtacarsph.com/vlogs/">
   <meta name="geo.region" content="PH-00">
   <meta name="geo.placename" content="San Juan City, Metro Manila, Philippines">
-  <meta name="geo.position" content="14.6095568;121.0272982">
-  <meta name="ICBM" content="14.6095568, 121.0272982">
+  <meta name="geo.position" content="14.6038;121.0302">
+  <meta name="ICBM" content="14.6038, 121.0302">
   <meta property="og:title" content="Vlogs &amp; Stories | GTACarsPH">
   <meta property="og:description" content="Original automotive stories from GTACarsPH.">
   <meta property="og:type" content="website">
@@ -75,6 +43,12 @@
     .vcard-body h3 {font-family:'Barlow Condensed';color:var(--blue-dark);font-size:1.25rem}
     .vcard-body h3 a{text-decoration:none;color:inherit}
     .vcard-body p {font-size:.88rem;color:#555;margin:6px 0}
+    .tag-cloud {background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:28px}
+    .tag-cloud h3 {font-family:'Barlow Condensed';color:var(--blue-dark);font-size:1.3rem;margin-bottom:12px}
+    .tag-row {display:flex;flex-wrap:wrap;gap:8px}
+    .tag-chip {display:inline-block;background:rgba(0,107,183,.08);color:var(--blue);border:1px solid rgba(0,107,183,.25);border-radius:20px;padding:5px 14px;font-size:.82rem;text-decoration:none;transition:background .15s}
+    .tag-chip:hover {background:var(--blue);color:#fff}
+    .all-tags {display:inline-block;margin-top:14px;color:var(--blue-light);font-size:.85rem;text-decoration:none;font-weight:600}
     .search {width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:8px;margin-bottom:20px;font-size:1rem}
     .empty {color:#888;text-align:center;padding:30px}
     @media(max-width:640px){
@@ -82,10 +56,8 @@
       .featured img {height:200px}
     }
   </style>
-  <link rel="stylesheet" href="../premium.css?v=12">
-  <link rel="stylesheet" href="../premium-content.css?v=10">
-  <script src="../premium.js?v=1" defer></script>
-  <script src="../premium-content.js?v=2" defer></script>
+  <link rel="stylesheet" href="../premium.css?v=13">
+  <script src="../premium.js?v=8" defer></script>
 </head>
 <body>
 <div id="main" tabindex="-1" style="position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden" aria-hidden="true"></div>
@@ -219,8 +191,8 @@
         <div class="gt-mega-divider"></div>
         
         <div class="gt-mega-media">
-          <img src="/images/vlogs/inside-gtacarsph-ford/thumb.webp" alt="Inside Gtacarsph Ford" loading="lazy">
-          <div class="overlay">Latest Story<br><a href="inside-gtacarsph-ford/" style="color:#fff;text-decoration:underline;font-size:.8rem">Inside Gtacarsph Ford</a></div>
+          <img src="/images/vlogs/ford-ecosport-repair-story-what-we-found/thumb.webp" alt="Ford EcoSport Timing Belt at Water Pump — Ano ang Nakita Namin" loading="lazy">
+          <div class="overlay">Latest Story<br><a href="../vlogs/ford-ecosport-repair-story-what-we-found/" style="color:#fff;text-decoration:underline;font-size:.8rem">Ford EcoSport Timing Belt at Water Pump — Ano ang Nakita Namin</a></div>
         </div>
       </div>
     </div>
@@ -247,12 +219,12 @@
       </ul>
       <div class="gt-qi-divider"></div>
       <a href="https://m.me/GTACARSPH" target="_blank" rel="noopener" class="gt-qi-call"><i class="fab fa-facebook-messenger"></i> Message GTACarsPH</a>
-      <a href="tel:+639053684532" class="gt-qi-call gt-qi-call-navy"><i class="fas fa-phone"></i> Call GTACarsPH</a>
+            <a href="tel:+639****3785" class="gt-qi-call gt-qi-call-navy"><i class="fas fa-phone"></i> Call GTACarsPH</a>
     </div>
   
     <div id="gtDrawer" class="gt-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
       <div class="gt-drawer-head">
-        <a href="../index.html" class="logo" aria-label="GTACarsPH Logo"><img src="../logo.jpg?v=4" alt="GTACarsPH Logo" class="gt-logo-img"></a>
+        <a href="../index.html" class="logo"><img src="../logo.jpg?v=4" alt="GTACarsPH Logo" class="gt-logo-img"></a>
         <button class="gt-drawer-close" data-drawer-close aria-label="Close menu"><i class="fas fa-times"></i></button>
       </div>
       <div class="gt-drawer-body">
@@ -302,7 +274,7 @@
       </div>
       <div class="gt-drawer-foot">
         <a href="https://m.me/GTACARSPH" target="_blank" rel="noopener"><i class="fab fa-facebook-messenger"></i> Messenger</a>
-        <a href="tel:+639053684532"><i class="fas fa-phone"></i> 0905-368-4532</a>
+        <a href="tel:+639606303785"><i class="fas fa-phone"></i> 0960 630 3785</a>
       </div>
     </div>
   <div id="gtBackdrop" class="gt-backdrop"></div>
@@ -315,18 +287,28 @@
       <button class="tab active" data-cat="all" onclick="filterTabs('all')">All Stories</button>
       <button class="tab" data-cat="happy-customers">Happy Customers</button><button class="tab" data-cat="car-releasing">Car Releasing</button><button class="tab" data-cat="nationwide-deliveries">Nationwide Deliveries</button><button class="tab" data-cat="car-reviews">Car Reviews</button><button class="tab" data-cat="vehicle-walkarounds">Vehicle Walkarounds</button><button class="tab" data-cat="newly-arrived">Newly Arrived</button><button class="tab" data-cat="ford-repair">Ford Repair</button><button class="tab" data-cat="automotive-diagnostics">Automotive Diagnostics</button><button class="tab" data-cat="behind-the-scenes">Behind The Scenes</button><button class="tab" data-cat="car-buying-tips">Car Buying Tips</button>
     </div>
-          <a href="/vlogs/inside-gtacarsph-ford/" class="featured">
-        <img src="/images/vlogs/inside-gtacarsph-ford/hero.webp" alt="Inside GTACarsPH — Ford">
+          <a href="/vlogs/ford-ecosport-repair-story-what-we-found/" class="featured">
+        <img src="/images/vlogs/ford-ecosport-repair-story-what-we-found/hero.webp" alt="Ford EcoSport Timing Belt at Water Pump — Ano ang Nakita Namin">
         <div class="featured-body">
-          <span class="cat">Behind The Scenes</span>
-          <h2>Inside GTACarsPH — Ford</h2>
-          <p>A real behind the scenes story from GTACarsPH — Ford featured. Read more on our blog.</p>
-          <span class="vmeta">2026-11-29 · 3 min read</span>
+          <span class="cat">Ford Repair</span>
+          <h2>Ford EcoSport Timing Belt at Water Pump — Ano ang Nakita Namin</h2>
+          <p>Ford EcoSport timing belt na halos maputol: water pump, tensioner at hose replacement — kumpletong pagawaan ng Ford Repair PH sa San Juan. No fix, no pay.</p>
+          <span class="vmeta">2026-11-30 · 5 min read</span>
         </div>
       </a>
     <div class="grid" id="vgrid">
-      <p class="empty">New stories are being prepared soon.</p>
+          <article class="vcard">
+      <a href="/vlogs/ford-repair-story-what-we-found/"><img src="/images/vlogs/ford-repair-story-what-we-found/thumb.webp" alt="Ford EcoSport DCT, PCM, ABS — Kumpletong Ayos" loading="lazy"></a>
+      <div class="vcard-body">
+        <span class="cat">Ford Repair</span>
+        <h3><a href="/vlogs/ford-repair-story-what-we-found/">Ford EcoSport DCT, PCM, ABS — Kumpletong Ayos</a></h3>
+        <p>Kumpletong ayos ng Ford EcoSport: DCT o DPS6 clutch, PCM at ABS modules — engine overhaul, module programming at calibration ng Ford Repair PH sa San Juan. No fix, no pay.</p>
+        <span class="vmeta">2026-11-30 · 5 min read</span>
+      </div>
+    </article>
+
     </div>
+    <div class="tag-cloud"><h3>Browse by Topic</h3><div class="tag-row"><a class="tag-chip" href="/vlogs/tag/ford-repair/">ford repair (2)</a><a class="tag-chip" href="/vlogs/tag/ford/">ford (2)</a><a class="tag-chip" href="/vlogs/tag/abs/">abs (2)</a><a class="tag-chip" href="/vlogs/tag/timing-belt/">timing belt (2)</a><a class="tag-chip" href="/vlogs/tag/water-pump/">water pump (2)</a><a class="tag-chip" href="/vlogs/tag/clutch/">clutch (2)</a><a class="tag-chip" href="/vlogs/tag/transmission/">transmission (2)</a><a class="tag-chip" href="/vlogs/tag/engine-repair/">engine repair (1)</a><a class="tag-chip" href="/vlogs/tag/cooling-system/">cooling system (1)</a><a class="tag-chip" href="/vlogs/tag/pms/">pms (1)</a><a class="tag-chip" href="/vlogs/tag/ecosport/">ecosport (1)</a><a class="tag-chip" href="/vlogs/tag/dct/">dct (1)</a><a class="tag-chip" href="/vlogs/tag/pcm/">pcm (1)</a></div><a class="all-tags" href="/vlogs/tags.html">All Tags →</a></div>
   </div>
   <script>
     function filterTabs(cat){
@@ -342,6 +324,6 @@
       });
     }
   </script>
-  <footer style="text-align:center;padding:20px;color:#888;font-size:.82rem">© 2026-11-29 GTACarsPH · <a href="/privacy-policy.html">Privacy</a></footer>
+  <footer style="text-align:center;padding:20px;color:#888;font-size:.82rem">© 2026-11-30 GTACarsPH · <a href="/privacy-policy.html">Privacy</a></footer>
 </body>
 </html>

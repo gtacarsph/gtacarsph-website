@@ -278,5 +278,27 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { closeAllMenus(document.querySelector('.gt-nav') || document); }
     });
+    // ---- Latest Stories strip in the footer (sitewide, data-driven) ----
+    var f = document.querySelector('footer');
+    if (f && !f.querySelector('[data-latest-stories]') && !document.body.classList.contains('gt-vlog-page')) {
+      fetch('/vlogs/vlogs-index.json', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (items) {
+          if (!items || !items.length || !f.querySelector('footer')) { return; }
+          var top = items.slice(0, 3);
+          var links = top.map(function (v) {
+            var t = (v.title || '').replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; });
+            return '<a href="/vlogs/' + encodeURIComponent(v.slug) + '/" class="gt-latest-link">' + t + '</a>';
+          }).join('');
+          var block = document.createElement('div');
+          block.setAttribute('data-latest-stories', '1');
+          block.className = 'gt-latest-stories';
+          block.innerHTML = '<strong>Latest Stories</strong> ' + links;
+          // insert before the first child of the last footer section
+          var wrap = f.querySelector('.footer-bottom') || f;
+          wrap.insertBefore(block, wrap.firstChild);
+        })
+        .catch(function () { /* silent — footer strip is progressive enhancement */ });
+    }
   });
 })();

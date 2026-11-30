@@ -17,8 +17,8 @@ Usage:
 import os, re, sys, json, glob, subprocess, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_V = 12
-JS_V  = 7
+CSS_V = 13
+JS_V  = 8
 
 # ------------------------- helpers -------------------------
 def pre_for(path):
@@ -191,7 +191,7 @@ def mega_explore(pre, active, vlog=None):
         vlog_html = '''
         <div class="gt-mega-media">
           <img src="{img}" alt="{title}" loading="lazy">
-          <div class="overlay">Latest Story<br><a href="vlogshref" style="color:#fff;text-decoration:underline;font-size:.8rem">{title}</a></div>
+          <div class="overlay">Latest Story<br><a href="{vlogshref}" style="color:#fff;text-decoration:underline;font-size:.8rem">{title}</a></div>
         </div>'''.format(img=vlog['img'], title=esc(vlog['title']), vlogshref=pre+'vlogs/'+vlog['slug']+'/')
     elif vlog:
         vlog_html = ''
@@ -404,6 +404,11 @@ def main():
                     d2 = d2[:bm.end()] + '\n' + main_anchor + d2[bm.end():]
                 else:
                     d2 = main_anchor + d2
+            # ALWAYS refresh CSS/JS cache-bust versions (idempotent pages keep
+            # stale ?v= numbers forever otherwise — this is what kept the
+            # homepage on premium.js?v=7 / premium.css?v=12 after a bump)
+            d2 = re.sub(r'(premium\.css)\?v=\d+', r'\1?v=' + str(CSS_V), d2)
+            d2 = re.sub(r'(premium\.js)\?v=\d+', r'\1?v=' + str(JS_V), d2)
             if d2 != d:
                 changes.append((rel, 'CSS/JSLINK'))
                 if apply: open(p,'w',encoding='utf-8').write(d2)
