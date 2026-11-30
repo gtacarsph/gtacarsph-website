@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
       webhookContact: '',  // real n8n webhook URL — set when available; empty = fall back to Messenger
       webhookSell: '',     // real n8n webhook URL — set when available; empty = fall back to Messenger
       messenger: 'https://m.me/GTACARSPH',
-      phone: '+639606303785',
+      phone: '+639053684532',
       privacy: 'privacy-policy.html'
   };
 
