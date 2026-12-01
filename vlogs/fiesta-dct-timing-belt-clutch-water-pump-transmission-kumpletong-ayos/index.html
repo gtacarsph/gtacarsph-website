@@ -1,56 +1,27 @@
 <!DOCTYPE html>
 <html lang="en-PH">
 <head>
-<!-- Google tag (gtag.js) - GA4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3X4WWVKSN0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3X4WWVKSN0');
-
-  // ---- Lead tracking: tel / messenger / viber / whatsapp / mailto / form ----
-  (function () {
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[href^="tel:"],a[href*="m.me"],a[href*="viber:"],a[href*="wa.me"],a[href*="mailto:"],a[href*="api.whatsapp.com"]') : null;
-      if (!a) return;
-      var h = a.getAttribute('href') || '';
-      var m;
-      if (h.indexOf('tel:') === 0) m = 'call';
-      else if (h.indexOf('m.me') > -1 || h.indexOf('messenger') > -1) m = 'messenger';
-      else if (h.indexOf('viber') > -1) m = 'viber';
-      else if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) m = 'whatsapp';
-      else if (h.indexOf('mailto:') === 0) m = 'email';
-      else m = 'external';
-      gtag('event', 'generate_lead', { event_category: 'engagement', event_label: m, value: 1 });
-    });
-    document.addEventListener('submit', function (e) {
-      var f = e.target;
-      if (f && f.tagName && f.tagName.toLowerCase() === 'form') {
-        gtag('event', 'generate_lead', { event_category: 'form', event_label: 'inquiry', value: 1 });
-      }
-    });
-  })();
-</script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inside GTACarsPH — Ford | GTACarsPH</title>
-  <meta name="description" content="A real behind the scenes story from GTACarsPH — Ford featured. Read more on our blog.">
-  <link rel="canonical" href="https://www.gtacarsph.com/vlogs/inside-gtacarsph-ford/">
+  <title>Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos | GTACarsPH</title>
+  <meta name="description" content="A real ford repair story from GTACarsPH — Fiesta featured. Read more on our blog.">
+  <link rel="canonical" href="https://www.gtacarsph.com/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/">
   <meta name="geo.region" content="PH-00">
   <meta name="geo.placename" content="San Juan City, Metro Manila, Philippines">
-  <meta name="geo.position" content="14.6095568;121.0272982">
-  <meta name="ICBM" content="14.6095568, 121.0272982">
-  <meta property="og:title" content="Inside GTACarsPH — Ford | GTACarsPH">
-  <meta property="og:description" content="A real behind the scenes story from GTACarsPH — Ford featured. Read more on our blog.">
-  <meta property="og:image" content="https://www.gtacarsph.com/images/vlogs/inside-gtacarsph-ford/hero.webp">
-  <meta property="og:url" content="https://www.gtacarsph.com/vlogs/inside-gtacarsph-ford/">
+  <meta name="geo.position" content="14.6038;121.0302">
+  <meta name="ICBM" content="14.6038, 121.0302">
+  <meta property="og:title" content="Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos | GTACarsPH">
+  <meta property="og:description" content="A real ford repair story from GTACarsPH — Fiesta featured. Read more on our blog.">
+  <meta property="og:image" content="https://www.gtacarsph.com/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/hero.webp">
+  <meta property="og:url" content="https://www.gtacarsph.com/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_PH">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="/premium.css?v=13">
   <style>
@@ -62,9 +33,19 @@
     h1 { font-family:'Barlow Condensed'; font-size:2.2rem; line-height:1.15; color:var(--blue-dark); margin:14px 0 8px; }
     .meta { color:#666; font-size:.85rem; margin-bottom:20px; }
     .meta span { margin-right:14px; }
+    .tag-row { margin:12px 0 16px; display:flex; flex-wrap:wrap; gap:6px; }
+    .tag-chip { display:inline-block; background:rgba(0,107,183,.08); color:var(--blue); border:1px solid rgba(0,107,183,.25); border-radius:20px; padding:3px 12px; font-size:.78rem; text-decoration:none; transition:background .15s; }
+    .tag-chip:hover { background:var(--blue); color:#fff; }
     .hero { width:100%; border-radius:10px; margin-bottom:24px; }
     .body p { margin-bottom:16px; }
     .body h2 { font-family:'Barlow Condensed'; color:var(--blue); margin:26px 0 10px; font-size:1.5rem; }
+    .body h3 { font-family:'Barlow Condensed'; color:var(--blue-dark); margin:20px 0 8px; font-size:1.2rem; }
+    .body ul { margin:0 0 16px 22px; }
+    .body li { margin-bottom:6px; }
+    .body blockquote { border-left:4px solid var(--blue-light); background:rgba(0,107,183,.06); margin:16px 0; padding:12px 16px; border-radius:6px; color:#333; }
+    .faq-block { margin-top:26px; }
+    .faq-item { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; margin-bottom:10px; }
+    .faq-q { margin-bottom:4px; color:var(--blue-dark); }
     .article-shot { margin:20px 0; }
     .article-shot img { width:100%; border-radius:8px; }
     .article-shot figcaption { font-size:.82rem; color:#666; margin-top:6px; }
@@ -213,8 +194,8 @@
         <div class="gt-mega-divider"></div>
         
         <div class="gt-mega-media">
-          <img src="/images/vlogs/inside-gtacarsph-ford/thumb.webp" alt="Inside Gtacarsph Ford" loading="lazy">
-          <div class="overlay">Latest Story<br><a href="./" style="color:#fff;text-decoration:underline;font-size:.8rem">Inside Gtacarsph Ford</a></div>
+          <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/thumb.webp" alt="Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos" loading="lazy">
+          <div class="overlay">Latest Story<br><a href="../../vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/" style="color:#fff;text-decoration:underline;font-size:.8rem">Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos</a></div>
         </div>
       </div>
     </div>
@@ -241,12 +222,12 @@
       </ul>
       <div class="gt-qi-divider"></div>
       <a href="https://m.me/GTACARSPH" target="_blank" rel="noopener" class="gt-qi-call"><i class="fab fa-facebook-messenger"></i> Message GTACarsPH</a>
-      <a href="tel:+639053684532" class="gt-qi-call gt-qi-call-navy"><i class="fas fa-phone"></i> Call GTACarsPH</a>
+            <a href="tel:+639****3785" class="gt-qi-call gt-qi-call-navy"><i class="fas fa-phone"></i> Call GTACarsPH</a>
     </div>
   
     <div id="gtDrawer" class="gt-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
       <div class="gt-drawer-head">
-        <a href="../../index.html" class="logo" aria-label="GTACarsPH Logo"><img src="../../logo.jpg?v=4" alt="GTACarsPH Logo" class="gt-logo-img"></a>
+        <a href="../../index.html" class="logo"><img src="../../logo.jpg?v=4" alt="GTACarsPH Logo" class="gt-logo-img"></a>
         <button class="gt-drawer-close" data-drawer-close aria-label="Close menu"><i class="fas fa-times"></i></button>
       </div>
       <div class="gt-drawer-body">
@@ -296,99 +277,121 @@
       </div>
       <div class="gt-drawer-foot">
         <a href="https://m.me/GTACARSPH" target="_blank" rel="noopener"><i class="fab fa-facebook-messenger"></i> Messenger</a>
-        <a href="tel:+639053684532"><i class="fas fa-phone"></i> 0905-368-4532</a>
+        <a href="tel:+639606303785"><i class="fas fa-phone"></i> 0960 630 3785</a>
       </div>
     </div>
   <div id="gtBackdrop" class="gt-backdrop"></div>
   <div class="gt-wrap">
     <nav class="nav-links" style="margin-bottom:14px"><a href="/vlogs/">← All Vlogs &amp; Stories</a></nav>
-    <span class="cat">Behind The Scenes</span>
-    <h1>Inside GTACarsPH — Ford</h1>
+    <span class="cat">Ford Repair</span>
+    <h1>Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos</h1>
     <div class="meta">
-      <span><i class="fas fa-user"></i> GTACarsPH</span>
-      <span><i class="fas fa-calendar"></i> 2026-11-29</span>
-      <span><i class="fas fa-clock"></i> 3 min read · 661 words</span>
+      <span><i class="fas fa-user"></i> Raffa Arellano</span>
+      <span><i class="fas fa-calendar"></i> 2026-12-01</span>
+      <span><i class="fas fa-clock"></i> 5 min read · 952 words</span>
     </div>
-    <img class="hero" src="/images/vlogs/inside-gtacarsph-ford/hero.webp" alt="Inside GTACarsPH — Ford" loading="lazy">
+<div class="tag-row"><a class="tag-chip" href="/vlogs/tag/ford-repair/">ford repair</a><a class="tag-chip" href="/vlogs/tag/fiesta/">fiesta</a><a class="tag-chip" href="/vlogs/tag/ford/">ford</a><a class="tag-chip" href="/vlogs/tag/dct/">dct</a><a class="tag-chip" href="/vlogs/tag/timing-belt/">timing belt</a><a class="tag-chip" href="/vlogs/tag/water-pump/">water pump</a><a class="tag-chip" href="/vlogs/tag/clutch/">clutch</a><a class="tag-chip" href="/vlogs/tag/transmission/">transmission</a><a class="tag-chip" href="/vlogs/tag/cooling-system/">cooling system</a><a class="tag-chip" href="/vlogs/tag/repair/">repair</a></div>
+    <img class="hero" src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/hero.webp" alt="Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos" loading="eager" fetchpriority="high">
     <div class="body">
-<p>There is something quietly fascinating about what happens before the camera actually rolls, especially when the subject is a Ford vehicle that deserves to be shown in its best light. In the world of automotive content, the footage you see on screen is only the final layer of a process that starts with something far less glamorous: calibration. Behind the scenes, before the car even enters the frame, the production team runs through a series of technical checks that ensure every color, every angle, and every second of video is captured accurately. The test pattern you might glimpse in raw footage, with its vertical bars of red, green, yellow, blue, magenta, and cyan, is not a glitch or an artistic choice. It is a standard reference tool used by video professionals to align cameras, balance white levels, and confirm that the colors being recorded are true to life. The central crosshair helps with framing, while the timer and frame counter ticking away in the corner tell the editor exactly where they are in the sequence. It is meticulous work, but it is exactly the kind of discipline that separates a polished vehicle feature from a rushed, amateur clip.</p>
-<p>For a Ford specialist workshop like the one connected to GTACarsPH, this level of attention to detail is not just about aesthetics. It reflects the same mindset applied to the vehicles themselves. When a Ford comes in for a feature shoot, the goal is to present it honestly and accurately, whether it is a rugged pickup, a versatile SUV, or a daily driver that has seen its share of city traffic. The calibration process ensures that the paint color you see on your screen is the paint color you will see in person, that the interior lighting does not wash out the dashboard details, and that the overall presentation matches the real condition of the unit. This matters because buyers and enthusiasts rely on these videos to make informed decisions. A car that looks dramatically different on video than in person is a disservice to everyone involved. So the time spent on test patterns and frame counters is time well spent, even if it never makes the final cut.</p>
-<p>The footage itself, with its sequence of frames and the audible cue of a bell marking the start of a take, gives us a small window into the rhythm of a production day. Each frame is a deliberate step, a moment of preparation that builds toward the actual reveal of the Ford vehicle. It is easy to forget, when watching a smooth final edit, that every shot required setup, adjustment, and verification. The team behind the scenes is constantly checking their equipment, reviewing the monitor, and making sure that nothing is left to chance. This is the unglamorous but essential side of automotive media, and it is worth appreciating, especially for those who are thinking of selling or buying a vehicle and want the documentation to be as reliable as possible.</p>
-<p>At GTACarsPH, the same care that goes into video production also goes into the dealership experience. As a connected Ford specialist workshop, the team understands these vehicles inside and out, from routine maintenance to more involved repairs. Whether you are looking for a pre-owned Ford that has been thoroughly inspected or you simply want expert advice on your current unit, the approach is consistent: honest, detailed, and backed by real knowledge. The behind-the-scenes footage is a reminder that what you see is built on a foundation of preparation and precision, and that is exactly the standard you can expect when you deal with people who genuinely know their craft.</p>
-<p>If you are curious about the Ford vehicles we feature, or if you have questions about your own unit, do not hesitate to reach out. Browse our available listings, send us a message, or drop by the shop for a visit. We would be happy to walk you through everything, on camera and off.</p>
+<blockquote><strong>Quick Answer:</strong> Kapag kumakalabog o umaalog ang shift ng Ford Fiesta mo, malaki ang chance na ang DCT transmission ang may problema — madalas dahil sa worn-out na clutch o shift forks. Sa ganitong kaso, kailangan i-pulldown ang transmission, linisin ang housing, at palitan ang mga sira na parts. Sa amin, gumamit kami ng LUK brand na clutch at shift forks, plus 2 liters ng DCT fluid. Ito ang totoong proseso, step by step.</blockquote>
+<p>May humming o grinding sound ba kapag nag-shift ka? O parang may kalampag sa ilalim ng sasakyan mo kapag umaarangkada?</p>
+<p>Ganyan din ang pinagdaanan ng isang Ford Fiesta na dumating sa amin sa San Juan. Hindi basta basta ang sira — kailangan talagang buksan ang transmission para makita ang totoong problema.</p>
+<p>      <figure class="article-shot">
+        <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/hero.webp" alt="Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos" loading="lazy">
+        <figcaption>Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos</figcaption>
+      </figure></p>
+<h2>Bakit kailangan i-pulldown ang transmission ng Ford Fiesta?</h2>
+<p>Kapag may sira sa loob ng DCT (Dual Clutch Transmission), hindi mo ito makikita sa labas. Kailangan ibaba ang buong transmission para ma-access ang mga internal parts. Sa kasong ito, naka-pulldown na ang transmission at nililinis na ang housing — may mga kalawang na nakita na kailangang i-address.</p>
+<p>Ang DCT ng Fiesta ay kilala sa pagiging sensitive sa maintenance. Kapag napabayaan, nagkakaroon ng problema sa clutch engagement at shift forks. Ang resulta? Yung mga pangit na tunog at hindi smooth na shifting na nararamdaman mo.</p>
+<p>      <figure class="article-shot">
+        <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/shot_1.webp" alt="Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos" loading="lazy">
+        <figcaption>Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos</figcaption>
+      </figure></p>
+<h2>Anong mga parts ang pinapalitan sa DCT ng Fiesta?</h2>
+<p>Ito ang mga parts na pinalitan sa Fiesta na ito:</p>
+<ul>
+  <li>LUK brand na clutch (brand new, original)</li>
+  <li>Shift fork A at B</li>
+  <li>Clutch release bearing</li>
+  <li>DCT fluid (2 liters)</li>
+</ul>
+<p>Ginamit namin ang LUK dahil ito ang OEM supplier ng Ford para sa DCT components. Hindi kami nagtitipid dito — pagdating sa transmission, ang maling parts ay mas malaking sakit ng ulo.</p>
+<p>      <figure class="article-shot">
+        <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/shot_2.webp" alt="Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos" loading="lazy">
+        <figcaption>Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos</figcaption>
+      </figure></p>
+<h2>Magkano ang DCT fluid at gaano kadalas dapat palitan?</h2>
+<p>Ang DCT fluid ay hindi tulad ng regular na ATF. May specific na specification ito na kailangan sundin. Sa Fiesta na ito, 2 liters ang kailangan. Ang presyo ay depende sa brand at supplier, pero importante na tama ang spec na gagamitin.</p>
+<p>Kung hindi ka sigurado kung kailan huling nagpalit ng DCT fluid ang Fiesta mo, mas mabuting ipa-check mo na. Ang lumang fluid ay nagiging sanhi ng overheating at premature wear ng clutch.</p>
+<p>      <figure class="article-shot">
+        <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/shot_3.webp" alt="Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos" loading="lazy">
+        <figcaption>Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos</figcaption>
+      </figure></p>
+<blockquote><strong>Totoong kaso:</strong> Fiesta na may grinding shift at kalampag → i-pulldown ang transmission → nakita ang kalawang at worn clutch parts → pinalitan ang LUK clutch, shift forks, at release bearing, plus bagong DCT fluid.</blockquote>
+<h2>Ano pa ang ginagawa habang nakababa ang transmission?</h2>
+<p>Habang nakababa ang transmission, sinabayan na namin ang ibang maintenance work. Sa Fiesta na ito, may mga naunang trabaho na:</p>
+<ul>
+  <li>Timing belt at tensioner — pinalitan na</li>
+  <li>Water pump — nakabit na</li>
+  <li>Timing set — tapos na</li>
+</ul>
+<p>Susunod naman ang spark plugs, cooling system, reservoir tank (brand new), at radiator. Para bang isang full service na — habang nakabukas ang makina, sulitin na ang oras para i-check lahat.</p>
+<p>      <figure class="article-shot">
+        <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/shot_4.webp" alt="Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos" loading="lazy">
+        <figcaption>Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos</figcaption>
+      </figure></p>
+<h2>Kailan mo kailangan itong repair na ito?</h2>
+<p>Kung may napapansin kang alinman sa mga sintomas na ito, huwag ipagpaliban ang check-up:</p>
+<ul>
+  <li>Grinding o humming sound kapag nag-shift</li>
+  <li>Delay sa pag-engage ng gears</li>
+  <li>Jerking o vibration habang umaandar</li>
+  <li>Check engine light na may transmission-related codes</li>
+</ul>
+<p>Ang DCT ng Fiesta ay hindi katulad ng conventional automatic. Kailangan nito ng tamang maintenance at tamang parts. Kung taga-QC ka o nearby areas, mga 15 minuto lang from Greenhills ang shop namin.</p>
+<p>      <figure class="article-shot">
+        <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/shot_5.webp" alt="Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos" loading="lazy">
+        <figcaption>Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos</figcaption>
+      </figure></p>
+<h2>Paano namin inayos ang Fiesta na ito?</h2>
+<p>Una, inalis namin ang transmission at nilinis ang housing. Nakita namin ang mga kalawang at signs of wear sa clutch at shift forks. Pinalitan namin ang lahat ng sira na parts gamit ang LUK brand. Pagkatapos, naglagay ng fresh DCT fluid at binalik ang transmission.</p>
+<p>Hindi natapos doon — may mga kasunod pang trabaho tulad ng spark plugs at cooling system. Para kaming nag-general overhaul pero focused sa mga critical areas.</p>
+<p>      <figure class="article-shot">
+        <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/shot_6.webp" alt="Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos" loading="lazy">
+        <figcaption>Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos</figcaption>
+      </figure></p>
+<h2>Ano ang matututunan mo dito?</h2>
+<p>Ang Ford Fiesta ay isang magandang sasakyan, pero kailangan nito ng tamang maintenance. Ang DCT transmission nito ay hindi katulad ng ibang automatic — kailangan ng specific na fluid at tamang parts. Huwag magtipid sa clutch at transmission parts.</p>
+<p>Kung may nararamdaman kang kakaiba sa shifting ng Fiesta mo, dalhin mo na agad. Ang maliit na problema kapag pinabayaan, nagiging malaking gastos.</p>
+<p>      <figure class="article-shot">
+        <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/shot_7.webp" alt="Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos" loading="lazy">
+        <figcaption>Still from the video — fiesta dct, timing belt, clutch, water pump, transmission — kumpletong ayos</figcaption>
+      </figure></p>
+<p>Kung nasa Metro Manila ka, lalo na sa San Juan, QC, Mandaluyong, o Pasig area, malapit lang kami. Ipa-check natin ang transmission mo bago pa lumala.</p>
+<p>Book a free diagnostic — sabihin mo lang na narinig mo ang kwento ng Fiesta na ito.</p>
+<p>At kung naghahanap ka naman ng maayos na Ford unit na hindi mo kailangang i-overhaul agad, <a href="/cars-for-sale.html">Browse available Ford units</a> sa GTACarsPH.</p>
+<h2>FAQ</h2>
+    <div class="faq-block">
+      <h2>Madalas Itanong</h2>
+      <div class="faq-item">
+        <p class="faq-q"><strong>Gaano katagal ang pagpapalit ng clutch sa Ford Fiesta?</strong></p>
+        <p class="faq-a">Depende sa kondisyon, pero aabutin ng isa hanggang dalawang araw ng trabaho. Kasama na dito ang pag-pulldown ng transmission, paglilinis, at pagbabalik ng lahat ng parts.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><strong>Bakit LUK brand ang ginamit at hindi ibang brand?</strong></p>
+        <p class="faq-a">Ang LUK ang OEM supplier ng Ford para sa DCT components. Kapag gumamit ka ng hindi original na brand, malaki ang chance na hindi magtagal o hindi mag-perform nang tama.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><strong>Kailangan ba palitan ang DCT fluid tuwing may clutch replacement?</strong></p>
+        <p class="faq-a">Oo, dapat. Kapag nakababa na ang transmission, sayang kung hindi mo sasamantalahin na maglagay ng fresh fluid. Ang lumang fluid ay maaaring may contaminants na makakaapekto sa bagong clutch.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><strong>Normal ba na may kalawang sa transmission housing?</strong></p>
+        <p class="faq-a">Hindi dapat. Ang kalawang ay sign ng moisture na pumasok sa system. Kung hindi ito aasikasuhin, maaaring kumalat at makasira ng ibang internal parts.</p>
+      </div>
     </div>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/hero.webp" alt="Inside GTACarsPH — Ford — photo 1" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 1</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_1.webp" alt="Inside GTACarsPH — Ford — photo 2" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 2</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_2.webp" alt="Inside GTACarsPH — Ford — photo 3" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 3</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_3.webp" alt="Inside GTACarsPH — Ford — photo 4" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 4</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_4.webp" alt="Inside GTACarsPH — Ford — photo 5" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 5</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_5.webp" alt="Inside GTACarsPH — Ford — photo 6" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 6</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_6.webp" alt="Inside GTACarsPH — Ford — photo 7" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 7</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_7.webp" alt="Inside GTACarsPH — Ford — photo 8" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 8</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_8.webp" alt="Inside GTACarsPH — Ford — photo 9" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 9</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_9.webp" alt="Inside GTACarsPH — Ford — photo 10" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 10</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_10.webp" alt="Inside GTACarsPH — Ford — photo 11" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 11</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_11.webp" alt="Inside GTACarsPH — Ford — photo 12" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 12</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_12.webp" alt="Inside GTACarsPH — Ford — photo 13" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 13</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_13.webp" alt="Inside GTACarsPH — Ford — photo 14" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 14</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_14.webp" alt="Inside GTACarsPH — Ford — photo 15" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 15</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_15.webp" alt="Inside GTACarsPH — Ford — photo 16" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 16</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_16.webp" alt="Inside GTACarsPH — Ford — photo 17" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 17</figcaption>
-      </figure>
-      <figure class="article-shot">
-        <img src="/images/vlogs/inside-gtacarsph-ford/shot_17.webp" alt="Inside GTACarsPH — Ford — photo 18" loading="lazy">
-        <figcaption>Inside GTACarsPH — Ford — photo 18</figcaption>
-      </figure>
+
+    </div>
         <div class="cta">
       <h3>Interested in this story?</h3>
       <p style="margin-bottom:4px">Message the GTACarsPH team for inquiries.</p>
@@ -406,10 +409,18 @@
       </div>
     </div>
 
+    <div class="rel">
+      <h3>More Stories</h3>
+      <div class="rel-grid">
+<a class="rel-card" href="/vlogs/category/ford-repair/"><span>All Ford Repair Stories →</span></a>
+<a class="rel-card" href="/vlogs/ecosport-timing-belt-water-pump-nakita-namin/"><span>Ford EcoSport Timing Belt at Water Pump — Ano ang Nakita Namin</span></a>
+<a class="rel-card" href="/vlogs/ecosport-dct-pcm-abs-kumpletong-ayos/"><span>Ford EcoSport DCT, PCM, ABS — Kumpletong Ayos</span></a>
+      </div>
+    </div>
     <footer style="margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-size:.82rem;color:#666">
-      © 2026-11-29 GTACarsPH · <a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/privacy-policy.html">Privacy</a>
+      © 2026-12-01 GTACarsPH · <a href="/">Home</a> · <a href="/about.html">About</a> · <a href="/privacy-policy.html">Privacy</a>
     </footer>
   </div>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Inside GTACarsPH \u2014 Ford", "description": "A real behind the scenes story from GTACarsPH \u2014 Ford featured. Read more on our blog.", "image": "/images/vlogs/inside-gtacarsph-ford/hero.webp", "author": {"@type": "Organization", "name": "GTACarsPH", "url": "https://www.gtacarsph.com"}, "publisher": {"@type": "Organization", "name": "GTACarsPH", "url": "https://www.gtacarsph.com"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://www.gtacarsph.com/vlogs/inside-gtacarsph-ford/", "articleSection": "Behind The Scenes"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "Article", "headline": "Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission \u2014 Kumpletong Ayos", "description": "A real ford repair story from GTACarsPH \u2014 Fiesta featured. Read more on our blog.", "image": "/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/hero.webp", "author": {"@type": "Person", "name": "Raffa Arellano", "url": "https://www.gtacarsph.com/about.html", "jobTitle": "Owner, Ford Repair PH / GTACARS PH"}, "publisher": {"@type": "Organization", "name": "GTACarsPH", "url": "https://www.gtacarsph.com"}, "datePublished": "2026-12-01", "dateModified": "2026-12-01", "mainEntityOfPage": "https://www.gtacarsph.com/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/", "articleSection": "Ford Repair", "keywords": "ford-repair, fiesta, ford, dct, timing-belt, water-pump, clutch, transmission, cooling-system, repair", "inLanguage": "en-PH"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gtacarsph.com"}, {"@type": "ListItem", "position": 2, "name": "Vlogs & Stories", "item": "https://www.gtacarsph.com/vlogs/"}, {"@type": "ListItem", "position": 3, "name": "Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission \u2014 Kumpletong Ayos", "item": "https://www.gtacarsph.com/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gaano katagal ang pagpapalit ng clutch sa Ford Fiesta?", "acceptedAnswer": {"@type": "Answer", "text": "Depende sa kondisyon, pero aabutin ng isa hanggang dalawang araw ng trabaho. Kasama na dito ang pag-pulldown ng transmission, paglilinis, at pagbabalik ng lahat ng parts."}}, {"@type": "Question", "name": "Bakit LUK brand ang ginamit at hindi ibang brand?", "acceptedAnswer": {"@type": "Answer", "text": "Ang LUK ang OEM supplier ng Ford para sa DCT components. Kapag gumamit ka ng hindi original na brand, malaki ang chance na hindi magtagal o hindi mag-perform nang tama."}}, {"@type": "Question", "name": "Kailangan ba palitan ang DCT fluid tuwing may clutch replacement?", "acceptedAnswer": {"@type": "Answer", "text": "Oo, dapat. Kapag nakababa na ang transmission, sayang kung hindi mo sasamantalahin na maglagay ng fresh fluid. Ang lumang fluid ay maaaring may contaminants na makakaapekto sa bagong clutch."}}, {"@type": "Question", "name": "Normal ba na may kalawang sa transmission housing?", "acceptedAnswer": {"@type": "Answer", "text": "Hindi dapat. Ang kalawang ay sign ng moisture na pumasok sa system. Kung hindi ito aasikasuhin, maaaring kumalat at makasira ng ibang internal parts."}}]}]}</script>
 </body>
 </html>
