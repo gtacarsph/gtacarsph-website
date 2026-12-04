@@ -160,11 +160,11 @@ def mega_repair(pre, active):
         <div class="gt-mega-col">
           <div class="gt-mega-head"><i class="fas fa-wrench"></i> Repair by Model</div>
           <ul class="gt-mega-list">
-            <li><a href="{p}ford-repair.html">EcoSport</a></li>
-            <li><a href="{p}ford-repair.html">Fiesta</a></li>
-            <li><a href="{p}ford-repair.html">Focus</a></li>
-            <li><a href="{p}ford-repair.html">Territory</a></li>
-            <li><a href="{p}ford-repair.html">Ranger &amp; Everest</a></li>
+            <li><a href="{p}ford-ecosport-repair.html">EcoSport</a></li>
+            <li><a href="{p}ford-fiesta-repair.html">Fiesta</a></li>
+            <li><a href="{p}ford-focus-repair.html">Focus</a></li>
+            <li><a href="{p}ford-territory-repair.html">Territory</a></li>
+            <li><a href="{p}ford-ranger-everest-repair.html">Ranger &amp; Everest</a></li>
           </ul>
         </div>
         <div class="gt-mega-col">
