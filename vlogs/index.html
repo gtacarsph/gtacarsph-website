@@ -27,33 +27,45 @@
     .wrap {max-width:960px;margin:0 auto;padding:24px 20px 60px}
     h1 {font-family:'Barlow Condensed';font-size:2.4rem;color:var(--blue-dark);margin-bottom:6px}
     .sub {color:#666;margin-bottom:20px}
-    .featured {display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;text-decoration:none;color:inherit}
+    .featured {display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:24px;text-decoration:none;color:inherit;box-shadow:0 2px 18px rgba(0,45,114,.06);transition:box-shadow .2s}
+    .featured:hover {box-shadow:0 8px 30px rgba(0,45,114,.14)}
     .featured img {width:100%;height:100%;object-fit:cover}
-    .featured-body {padding:22px}
-    .featured-body h2 {font-family:'Barlow Condensed';color:var(--blue-dark);font-size:1.7rem}
+    .featured-body {padding:26px;display:flex;flex-direction:column;justify-content:center}
+    .featured-body h2 {font-family:'Barlow Condensed';color:var(--blue-dark);font-size:2rem;line-height:1.1;margin-bottom:10px}
     .cat {display:inline-block;background:var(--blue-light);color:#fff;font:700 .7rem 'Barlow Condensed';text-transform:uppercase;padding:3px 8px;border-radius:3px;margin-bottom:8px}
     .vmeta {color:#888;font-size:.8rem}
-    .tabs {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-    .tab {background:var(--bg-card);border:1px solid var(--border);padding:8px 14px;border-radius:20px;cursor:pointer;font-family:'Barlow Condensed';font-weight:600;color:var(--blue)}
+    .tabs {display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+    .tab {background:var(--bg-card);border:1px solid var(--border);padding:8px 16px;border-radius:20px;cursor:pointer;font-family:'Barlow Condensed';font-weight:600;color:var(--blue);transition:background .15s,color .15s,border-color .15s}
+    .tab:hover {border-color:var(--blue-light)}
     .tab.active {background:var(--blue);color:#fff}
-    .grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-    .vcard {background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-    .vcard img {width:100%;height:160px;object-fit:cover}
-    .vcard-body {padding:14px}
-    .vcard-body h3 {font-family:'Barlow Condensed';color:var(--blue-dark);font-size:1.25rem}
+    .grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+    .vcard {background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+    .vcard:hover {transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,45,114,.12)}
+    .vcard-media {position:relative;display:block;overflow:hidden}
+    .vcard-media img {width:100%;height:190px;object-fit:cover;transition:transform .4s ease}
+    .vcard:hover .vcard-media img {transform:scale(1.05)}
+    .vcard-cat {position:absolute;top:10px;left:10px;background:rgba(0,29,77,.82);color:#fff;font:700 .66rem 'Barlow Condensed';text-transform:uppercase;padding:4px 10px;border-radius:20px;letter-spacing:.04em;backdrop-filter:blur(4px)}
+    .vcard-body {padding:16px;display:flex;flex-direction:column;flex:1}
+    .vcard-body h3 {font-family:'Barlow Condensed';color:var(--blue-dark);font-size:1.3rem;line-height:1.15;margin-bottom:8px}
     .vcard-body h3 a{text-decoration:none;color:inherit}
-    .vcard-body p {font-size:.88rem;color:#555;margin:6px 0}
-    .tag-cloud {background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:28px}
+    .vcard-body p {font-size:.88rem;color:#555;margin:0 0 12px;flex:1;line-height:1.5}
+    .vcard-meta {display:flex;gap:14px;color:#888;font-size:.78rem;border-top:1px solid var(--border);padding-top:10px}
+    .loadmore-wrap {text-align:center;margin-top:28px}
+    .loadmore {background:var(--blue);color:#fff;border:0;padding:12px 34px;border-radius:30px;font-family:'Barlow Condensed';font-weight:700;font-size:1.05rem;cursor:pointer;transition:background .15s,transform .15s}
+    .loadmore:hover {background:var(--blue-dark);transform:translateY(-2px)}
+    .tag-cloud {background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:32px}
     .tag-cloud h3 {font-family:'Barlow Condensed';color:var(--blue-dark);font-size:1.3rem;margin-bottom:12px}
     .tag-row {display:flex;flex-wrap:wrap;gap:8px}
     .tag-chip {display:inline-block;background:rgba(0,107,183,.08);color:var(--blue);border:1px solid rgba(0,107,183,.25);border-radius:20px;padding:5px 14px;font-size:.82rem;text-decoration:none;transition:background .15s}
     .tag-chip:hover {background:var(--blue);color:#fff}
     .all-tags {display:inline-block;margin-top:14px;color:var(--blue-light);font-size:.85rem;text-decoration:none;font-weight:600}
-    .search {width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:8px;margin-bottom:20px;font-size:1rem}
+    .search {width:100%;max-width:520px;display:block;margin:0 auto 20px;padding:13px 18px;border:1px solid var(--border);border-radius:30px;font-size:1rem;text-align:center;background:var(--bg-card);transition:border-color .15s,box-shadow .15s}
+    .search:focus {outline:none;border-color:var(--blue-light);box-shadow:0 0 0 3px rgba(0,107,183,.12)}
     .empty {color:#888;text-align:center;padding:30px}
     @media(max-width:640px){
       .featured {grid-template-columns:1fr}
       .featured img {height:200px}
+      .grid {grid-template-columns:1fr}
     }
   </style>
   <link rel="stylesheet" href="../premium.css?v=13">
@@ -142,7 +154,7 @@
             <li><a href="../ford-fiesta-repair.html">Fiesta</a></li>
             <li><a href="../ford-focus-repair.html">Focus</a></li>
             <li><a href="../ford-territory-repair.html">Territory</a></li>
-            <li><a href="../ford-repair.html">Ranger &amp; Everest</a></li>
+            <li><a href="../ford-ranger-everest-repair.html">Ranger &amp; Everest</a></li>
           </ul>
         </div>
         <div class="gt-mega-col">
@@ -191,8 +203,8 @@
         <div class="gt-mega-divider"></div>
         
         <div class="gt-mega-media">
-          <img src="/images/vlogs/ecosport-dct-pcm-abs-kumpletong-ayos/thumb.webp" alt="Ecosport Dct, Pcm, Abs, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos" loading="lazy">
-          <div class="overlay">Latest Story<br><a href="../vlogs/ecosport-dct-pcm-abs-kumpletong-ayos/" style="color:#fff;text-decoration:underline;font-size:.8rem">Ecosport Dct, Pcm, Abs, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos</a></div>
+          <img src="/images/vlogs/inside-gtacarsph-ford/thumb.webp" alt="Inside GTACarsPH — Ford" loading="lazy">
+          <div class="overlay">Latest Story<br><a href="../vlogs/inside-gtacarsph-ford/" style="color:#fff;text-decoration:underline;font-size:.8rem">Inside GTACarsPH — Ford</a></div>
         </div>
       </div>
     </div>
@@ -287,63 +299,337 @@
       <button class="tab active" data-cat="all" onclick="filterTabs('all')">All Stories</button>
       <button class="tab" data-cat="happy-customers">Happy Customers</button><button class="tab" data-cat="car-releasing">Car Releasing</button><button class="tab" data-cat="nationwide-deliveries">Nationwide Deliveries</button><button class="tab" data-cat="car-reviews">Car Reviews</button><button class="tab" data-cat="vehicle-walkarounds">Vehicle Walkarounds</button><button class="tab" data-cat="newly-arrived">Newly Arrived</button><button class="tab" data-cat="ford-repair">Ford Repair</button><button class="tab" data-cat="automotive-diagnostics">Automotive Diagnostics</button><button class="tab" data-cat="behind-the-scenes">Behind The Scenes</button><button class="tab" data-cat="car-buying-tips">Car Buying Tips</button>
     </div>
-          <a href="/vlogs/ecosport-dct-pcm-abs-kumpletong-ayos/" class="featured">
-        <img src="/images/vlogs/ecosport-dct-pcm-abs-kumpletong-ayos/hero.webp" alt="Ecosport Dct, Pcm, Abs, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos">
+          <a href="/vlogs/ford-story-gtacarsph/" class="featured">
+        <img src="/images/vlogs/ford-story-gtacarsph/hero.webp" alt="Ford Story — GTACarsPH">
         <div class="featured-body">
-          <span class="cat">Ford Repair</span>
-          <h2>Ecosport Dct, Pcm, Abs, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos</h2>
-          <p>Tapos bigla itong nawala — kasama ang traction control light.</p>
-          <span class="vmeta">2026-12-01 · 4 min read</span>
+          <span class="cat">Car Releasing</span>
+          <h2>Ford Story — GTACarsPH</h2>
+          <p>At GTACarsPH, we got a closer look at this Ford vehicle — documented here as part of our vehicle releasing coverage.</p>
+          <span class="vmeta">2026-12-04 · 1 min read</span>
         </div>
       </a>
     <div class="grid" id="vgrid">
-          <article class="vcard">
-      <a href="/vlogs/ecosport-timing-belt-water-pump-nakita-namin/"><img src="/images/vlogs/ecosport-timing-belt-water-pump-nakita-namin/hero.webp" alt="EcoSport Abs, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos" loading="lazy"></a>
+          <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/2013-ford-fiesta-ano-ang-nakita-namin-sa-pagawaan/">
+        <img src="/images/vlogs/2013-ford-fiesta-ano-ang-nakita-namin-sa-pagawaan/thumb.webp" alt="2013 Ford Fiesta — Ano ang Nakita Namin sa Pagawaan" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
       <div class="vcard-body">
-        <span class="cat">Ford Repair</span>
-        <h3><a href="/vlogs/ecosport-timing-belt-water-pump-nakita-namin/">EcoSport Abs, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos</a></h3>
+        <h3><a href="/vlogs/2013-ford-fiesta-ano-ang-nakita-namin-sa-pagawaan/">2013 Ford Fiesta — Ano ang Nakita Namin sa Pagawaan</a></h3>
+        <p>May dumating sa amin na Ford Fiesta 2013 na may problema sa TCM.</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 03, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/ford-check-engine-clutch-at-engine/">
+        <img src="/images/vlogs/ford-check-engine-clutch-at-engine/thumb.webp" alt="Ford Check Engine — Clutch at Engine" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/ford-check-engine-clutch-at-engine/">Ford Check Engine — Clutch at Engine</a></h3>
+        <p>May check engine light na kumikislap tuwing i-re-rev mo ang Fiesta mo?</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 03, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/2015-ecosport-ano-ang-nakita-namin-sa-pagawaan/">
+        <img src="/images/vlogs/2015-ecosport-ano-ang-nakita-namin-sa-pagawaan/thumb.webp" alt="2015 EcoSport — Ano ang Nakita Namin sa Pagawaan" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/2015-ecosport-ano-ang-nakita-namin-sa-pagawaan/">2015 EcoSport — Ano ang Nakita Namin sa Pagawaan</a></h3>
+        <p>May dumating sa amin isang araw — isang EcoSport na inaalok ng first owner nito.</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 03, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="vehicle-walkarounds">
+      <a class="vcard-media" href="/vlogs/2012-s-fiesta-walkaround/">
+        <img src="/images/vlogs/2012-s-fiesta-walkaround/thumb.webp" alt="2012 S Fiesta — Walkaround" loading="lazy">
+        <span class="vcard-cat">Vehicle Walkarounds</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/2012-s-fiesta-walkaround/">2012 S Fiesta — Walkaround</a></h3>
+        <p>May kakaibang lakas sa pag-idle ang 2012 Ford Fiesta S na ito.</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 03, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/focus-sensor/">
+        <img src="/images/vlogs/focus-sensor/thumb.webp" alt="Focus Sensor" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/focus-sensor/">Focus Sensor</a></h3>
+        <p>Hindi namin alam kung gaano katagal nang ganyan ang tubo, pero isang bagay ang sigurado — hindi namin ito ipap</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 03, 2026</span>
+          <span><i class="fas fa-clock"></i> 6 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="car-releasing">
+      <a class="vcard-media" href="/vlogs/ford-focus-story-gtacarsph/">
+        <img src="/images/vlogs/ford-focus-story-gtacarsph/thumb.webp" alt="Ford Focus Story — GTACarsPH" loading="lazy">
+        <span class="vcard-cat">Car Releasing</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/ford-focus-story-gtacarsph/">Ford Focus Story — GTACarsPH</a></h3>
+        <p>Ganyan ang eksena sa shop namin — "Ginawa niyo akong Type S na wiper ah, ingay," sabi ng kasama namin habang n</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 03, 2026</span>
+          <span><i class="fas fa-clock"></i> 4 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/2014-fiesta-abs-at-transmission/">
+        <img src="/images/vlogs/2014-fiesta-abs-at-transmission/thumb.webp" alt="2014 Fiesta ABS at Transmission" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/2014-fiesta-abs-at-transmission/">2014 Fiesta ABS at Transmission</a></h3>
+        <p>May Fiesta ka bang hindi nag-i-indicate ng "S" kapag nilagay mo sa Sport mode?</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 4 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/2014-fiesta-transmission/">
+        <img src="/images/vlogs/2014-fiesta-transmission/thumb.webp" alt="2014 Fiesta Transmission" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/2014-fiesta-transmission/">2014 Fiesta Transmission</a></h3>
+        <p>Tapos biglang may message sa dash — "Transmission malfunction."</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/focus-check-engine-transmission-at-engine/">
+        <img src="/images/vlogs/focus-check-engine-transmission-at-engine/thumb.webp" alt="Focus Check Engine — Transmission at Engine" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/focus-check-engine-transmission-at-engine/">Focus Check Engine — Transmission at Engine</a></h3>
+        <p>May humming ka ba na naririnig sa transmission kapag nag-shift ang Focus mo?</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/fiesta-abs-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/">
+        <img src="/images/vlogs/fiesta-abs-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/thumb.webp" alt="2017 EcoSport ABS, Timing Belt at Clutch" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/fiesta-abs-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/">2017 EcoSport ABS, Timing Belt at Clutch</a></h3>
+        <p>May Ford Fiesta ka bang may transmission issue, yung tipong nag-aalangan nang umarangkada o may kakaibang kaba</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 2 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/ecosport-dct-pcm-abs-kumpletong-ayos/">
+        <img src="/images/vlogs/ecosport-dct-pcm-abs-kumpletong-ayos/hero.webp" alt="EcoSport Check Engine — DCT, PCM at ABS" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/ecosport-dct-pcm-abs-kumpletong-ayos/">EcoSport Check Engine — DCT, PCM at ABS</a></h3>
+        <p>Tapos bigla itong nawala — kasama ang traction control light.</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 4 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/ecosport-timing-belt-water-pump-nakita-namin/">
+        <img src="/images/vlogs/ecosport-timing-belt-water-pump-nakita-namin/hero.webp" alt="EcoSport ABS, Timing Belt at Clutch" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/ecosport-timing-belt-water-pump-nakita-namin/">EcoSport ABS, Timing Belt at Clutch</a></h3>
         <p>Ganyan ang sinabi ng customer habang pinapakita sa amin ang video ng kanyang EcoSport.</p>
-        <span class="vmeta">2026-12-01 · 5 min read</span>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
       </div>
     </article>
-
-    <article class="vcard">
-      <a href="/vlogs/ecosport-clutch-transmission-kumpletong-ayos/"><img src="/images/vlogs/ecosport-clutch-transmission-kumpletong-ayos/hero.webp" alt="Ecosport Clutch, Transmission — Kumpletong Ayos" loading="lazy"></a>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/">
+        <img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/thumb.webp" alt="Fiesta DCT, Timing Belt at Clutch" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
       <div class="vcard-body">
-        <span class="cat">Ford Repair</span>
-        <h3><a href="/vlogs/ecosport-clutch-transmission-kumpletong-ayos/">Ecosport Clutch, Transmission — Kumpletong Ayos</a></h3>
-        <p>May Ford EcoSport na namamatay habang nagmamaneho, tapos walang code na lumalabas sa scanner?</p>
-        <span class="vmeta">2026-12-01 · 5 min read</span>
-      </div>
-    </article>
-
-    <article class="vcard">
-      <a href="/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/"><img src="/images/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/thumb.webp" alt="Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos" loading="lazy"></a>
-      <div class="vcard-body">
-        <span class="cat">Ford Repair</span>
-        <h3><a href="/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/">Fiesta Dct, Timing Belt, Clutch, Water Pump, Transmission — Kumpletong Ayos</a></h3>
+        <h3><a href="/vlogs/fiesta-dct-timing-belt-clutch-water-pump-transmission-kumpletong-ayos/">Fiesta DCT, Timing Belt at Clutch</a></h3>
         <p>O parang may kalampag sa ilalim ng sasakyan mo kapag umaarangkada?</p>
-        <span class="vmeta">2026-12-01 · 5 min read</span>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
       </div>
     </article>
-
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/ecosport-transmission-kumpletong-ayos/">
+        <img src="/images/vlogs/ecosport-transmission-kumpletong-ayos/thumb.webp" alt="2017 Ford Transmission" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/ecosport-transmission-kumpletong-ayos/">2017 Ford Transmission</a></h3>
+        <p>May dumi pa rin sa office nung mga unang araw pagkatapos ng New Year.</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/ecosport-clutch-kumpletong-ayos/">
+        <img src="/images/vlogs/ecosport-clutch-kumpletong-ayos/thumb.webp" alt="2017 EcoSport Clutch at Engine" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/ecosport-clutch-kumpletong-ayos/">2017 EcoSport Clutch at Engine</a></h3>
+        <p>Ganyan ang pinagdaanan ng 2017 unit na kinuha natin from Bulacan.</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 4 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/ecosport-clutch-transmission-kumpletong-ayos/">
+        <img src="/images/vlogs/ecosport-clutch-transmission-kumpletong-ayos/hero.webp" alt="EcoSport Stalling — Clutch, Transmission at Alternator" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/ecosport-clutch-transmission-kumpletong-ayos/">EcoSport Stalling — Clutch, Transmission at Alternator</a></h3>
+        <p>May Ford EcoSport na namamatay habang nagmamaneho, tapos walang code na lumalabas sa scanner?</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 5 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/ford-ano-ang-nakita-namin-sa-pagawaan/">
+        <img src="/images/vlogs/ford-ano-ang-nakita-namin-sa-pagawaan/thumb.webp" alt="Ford Battery" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/ford-ano-ang-nakita-namin-sa-pagawaan/">Ford Battery</a></h3>
+        <p>At GTACarsPH, we got a closer look at this Ford vehicle — documented here as part of our ford repair story cov</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 1 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="newly-arrived">
+      <a class="vcard-media" href="/vlogs/2017-ecosport-black-edition-manual-new-arrival/">
+        <img src="/images/vlogs/2017-ecosport-black-edition-manual-new-arrival/hero.webp" alt="2017 Black Edition Manual EcoSport — New Arrival" loading="lazy">
+        <span class="vcard-cat">Newly Arrived</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/2017-ecosport-black-edition-manual-new-arrival/">2017 Black Edition Manual EcoSport — New Arrival</a></h3>
+        <p>Halos lahat ng EcoSport na nakikita mo sa kalsada, automatic.</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 3 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/focus-ano-ang-nakita-namin-sa-pagawaan/">
+        <img src="/images/vlogs/focus-ano-ang-nakita-namin-sa-pagawaan/thumb.webp" alt="Focus — Ano ang Nakita Namin sa Pagawaan" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/focus-ano-ang-nakita-namin-sa-pagawaan/">Focus — Ano ang Nakita Namin sa Pagawaan</a></h3>
+        <p>At GTACarsPH, we got a closer look at this Focus — documented here as part of our ford repair story coverage.</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 1 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="ford-repair">
+      <a class="vcard-media" href="/vlogs/2012-ecosport-overheating-ano-ang-ginawa-namin-sa-pagawaan/">
+        <img src="/images/vlogs/2012-ecosport-overheating-ano-ang-ginawa-namin-sa-pagawaan/thumb.webp" alt="2012 EcoSport Overheating — Ano ang Ginawa Namin sa Pagawaan" loading="lazy">
+        <span class="vcard-cat">Ford Repair</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/2012-ecosport-overheating-ano-ang-ginawa-namin-sa-pagawaan/">2012 EcoSport Overheating — Ano ang Ginawa Namin sa Pagawaan</a></h3>
+        <p>May red na Fiesta na naka-park sa harap namin, kaka-release lang ng papers, at may nakasulat na pangalan ng ba</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 4 min</span>
+        </div>
+      </div>
+    </article>
+    <article class="vcard" data-cat="vehicle-walkarounds">
+      <a class="vcard-media" href="/vlogs/2012-s-automatic-fiesta-walkaround/">
+        <img src="/images/vlogs/2012-s-automatic-fiesta-walkaround/thumb.webp" alt="2012 S Automatic Fiesta — Walkaround" loading="lazy">
+        <span class="vcard-cat">Vehicle Walkarounds</span>
+      </a>
+      <div class="vcard-body">
+        <h3><a href="/vlogs/2012-s-automatic-fiesta-walkaround/">2012 S Automatic Fiesta — Walkaround</a></h3>
+        <p>Ganyan kalakas ang laban namin sa marketplace — hindi dahil pinakamura kami, kundi dahil sinisigurado naming g</p>
+        <div class="vcard-meta">
+          <span><i class="fas fa-calendar-day"></i> Dec 02, 2026</span>
+          <span><i class="fas fa-clock"></i> 4 min</span>
+        </div>
+      </div>
+    </article>
     </div>
-    <div class="tag-cloud"><h3>Browse by Topic</h3><div class="tag-row"><a class="tag-chip" href="/vlogs/tag/ford-repair/">ford repair (1)</a><a class="tag-chip" href="/vlogs/tag/fiesta/">fiesta (1)</a><a class="tag-chip" href="/vlogs/tag/ford/">ford (1)</a><a class="tag-chip" href="/vlogs/tag/dct/">dct (1)</a><a class="tag-chip" href="/vlogs/tag/timing-belt/">timing belt (1)</a><a class="tag-chip" href="/vlogs/tag/water-pump/">water pump (1)</a><a class="tag-chip" href="/vlogs/tag/clutch/">clutch (1)</a><a class="tag-chip" href="/vlogs/tag/transmission/">transmission (1)</a><a class="tag-chip" href="/vlogs/tag/cooling-system/">cooling system (1)</a><a class="tag-chip" href="/vlogs/tag/repair/">repair (1)</a></div><a class="all-tags" href="/vlogs/tags.html">All Tags →</a></div>
+    <div class="loadmore-wrap" id="loadmore-wrap"><button class="loadmore" id="loadmore">I-load pa ang mga kwento</button></div>
+    <div class="tag-cloud"><h3>Browse by Topic</h3><div class="tag-row"><a class="tag-chip" href="/vlogs/tag/ford/">ford (13)</a><a class="tag-chip" href="/vlogs/tag/ford-repair/">ford repair (9)</a><a class="tag-chip" href="/vlogs/tag/repair/">repair (9)</a><a class="tag-chip" href="/vlogs/tag/fiesta/">fiesta (4)</a><a class="tag-chip" href="/vlogs/tag/transmission/">transmission (4)</a><a class="tag-chip" href="/vlogs/tag/san-juan/">san juan (3)</a><a class="tag-chip" href="/vlogs/tag/engine-repair/">engine repair (3)</a><a class="tag-chip" href="/vlogs/tag/focus/">focus (3)</a><a class="tag-chip" href="/vlogs/tag/car-releasing/">car releasing (2)</a><a class="tag-chip" href="/vlogs/tag/pms/">pms (2)</a><a class="tag-chip" href="/vlogs/tag/ecosport/">ecosport (2)</a><a class="tag-chip" href="/vlogs/tag/vehicle-walkarounds/">vehicle walkarounds (2)</a><a class="tag-chip" href="/vlogs/tag/vehicle-inspection/">vehicle inspection (2)</a><a class="tag-chip" href="/vlogs/tag/abs/">abs (2)</a><a class="tag-chip" href="/vlogs/tag/ford-fiesta/">ford fiesta (1)</a><a class="tag-chip" href="/vlogs/tag/clutch/">clutch (1)</a><a class="tag-chip" href="/vlogs/tag/pcm/">pcm (1)</a><a class="tag-chip" href="/vlogs/tag/diagnostics/">diagnostics (1)</a><a class="tag-chip" href="/vlogs/tag/ford-focus/">ford focus (1)</a><a class="tag-chip" href="/vlogs/tag/overheating/">overheating (1)</a></div><a class="all-tags" href="/vlogs/tags.html">All Tags →</a></div>
   </div>
   <script>
-    function filterTabs(cat){
-      document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.cat===cat));
-      document.querySelectorAll('.vcard').forEach(c=>{
-        c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
-      });
-    }
-    function filterCards(){
-      const q=document.getElementById('vsearch').value.toLowerCase();
-      document.querySelectorAll('.vcard').forEach(c=>{
-        c.style.display=c.textContent.toLowerCase().includes(q)?'':'none';
-      });
-    }
+    (function(){
+      const grid = document.getElementById('vgrid');
+      const cards = Array.from(grid.querySelectorAll('.vcard'));
+      const PAGE = 6;           // show 6 at a time (featured + 6 = clean first screen)
+      let shown = Math.min(PAGE, cards.length);
+      const btnWrap = document.getElementById('loadmore-wrap');
+      const btn = document.getElementById('loadmore');
+      function apply(){ cards.forEach((c,i)=>{ c.style.display = i < shown ? '' : 'none'; }); }
+      apply();
+      if (cards.length <= shown && btnWrap) btnWrap.style.display = 'none';
+      if (btn) btn.onclick = function(){ shown = Math.min(shown + PAGE, cards.length); apply(); if (shown >= cards.length && btnWrap) btnWrap.style.display='none'; };
+      // category tabs work on top of load-more (show/hide within visible set)
+      window.filterTabs = function(cat){
+        document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.cat===cat));
+        document.querySelectorAll('.vcard').forEach(c=>{ c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none'; });
+      };
+      window.filterCards = function(){
+        const q=document.getElementById('vsearch').value.toLowerCase();
+        document.querySelectorAll('.vcard').forEach(c=>{ c.style.display=c.textContent.toLowerCase().includes(q)?'':'none'; });
+      };
+    })();
   </script>
-  <footer style="text-align:center;padding:20px;color:#888;font-size:.82rem">© 2026-12-01 GTACarsPH · <a href="/privacy-policy.html">Privacy</a></footer>
+  <footer style="text-align:center;padding:20px;color:#888;font-size:.82rem">© 2026-12-04 GTACarsPH · <a href="/privacy-policy.html">Privacy</a></footer>
 </body>
 </html>
