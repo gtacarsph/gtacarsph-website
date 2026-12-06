@@ -236,7 +236,7 @@ def inquire_panel(pre, active):
       </ul>
       <div class="gt-qi-divider"></div>
       <a href="https://m.me/GTACARSPH" target="_blank" rel="noopener" class="gt-qi-call"><i class="fab fa-facebook-messenger"></i> Message GTACarsPH</a>
-            <a href="tel:+639****3785" class="gt-qi-call gt-qi-call-navy"><i class="fas fa-phone"></i> Call GTACarsPH</a>
+            <a href="tel:+639606303785" class="gt-qi-call gt-qi-call-navy"><i class="fas fa-phone"></i> Call GTACarsPH</a>
     </div>'''.format(p=pre)
 
 def drawer_html(pre, active, vlog=None):
